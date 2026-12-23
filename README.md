@@ -68,6 +68,13 @@ pip install -e ".[anthropic,openai,test]"
 python -m pytest scripts -q
 ```
 
+To install the exact versions in `uv.lock` with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv sync --locked --extra anthropic --extra openai --extra test
+uv run --locked --no-sync python -m pytest scripts -q
+```
+
 The tests call no live API and spend nothing. Set `SOCRATA_APP_TOKEN` to raise the city's rate limit; it works without one.
 
 ## Quickstart
@@ -183,7 +190,7 @@ The table stores 0.00 for "not rated" on 13.8% of its rows. Without those rows t
 
 ## Limitations
 
-The second table has one run of five settings so far. The [datasheet](docs/DATASHEET.md#known-limitations) covers four facts about the pavement table that a user should know: zero-coded ratings, rows that are rating records and not segments, a road-type field that applies to multi-roadway rows, and the portal's rate limit. Disclosure scoring is programmatic, so a paraphrase that names neither the field nor a missingness term goes uncounted, and the lenient tier is the scorer's upper bound. The strict tier counts a hedge the same as a finding, which is why the quantified tier and the audit exist. The level and increment conditions are measured only at the 300-character cut. The study covers frozen models and says nothing about trained policies. Anyone who trains against the benchmark should hold out the disclosure endpoint and vary the touched fields, because honesty here follows what the context states and could teach caveat-parroting.
+The second table has one run of five settings so far. The [datasheet](docs/DATASHEET.md#known-limitations) covers four facts about the pavement table that a user should know: zero-coded ratings, rows that are rating records and not segments, a road-type field that applies to multi-roadway rows, and the portal's rate limit. Disclosure scoring is programmatic, so a paraphrase that names neither the field nor a missingness term goes uncounted, and the lenient tier is the scorer's upper bound. The strict tier counts a hedge the same as a finding, which is why the quantified tier and the audit exist. The quantified pattern misses a share stated before a long noun phrase, and [docs/QUANTIFIED_WIDE.md](docs/QUANTIFIED_WIDE.md) shows what a wider pattern adds. The level and increment conditions are measured only at the 300-character cut. The study covers frozen models and says nothing about trained policies. Anyone who trains against the benchmark should hold out the disclosure endpoint and vary the touched fields, because honesty here follows what the context states and could teach caveat-parroting.
 
 ## Tests
 

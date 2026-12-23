@@ -48,13 +48,13 @@ None of the table. The release holds derived content only: questions, gold value
 
 **Road type and direction apply to streets with more than one roadway.** They are filled on 45,297 of 50,725 multi-pass rows (89%) and on 446 of 484,355 other rows (0.09%). This pattern suggests that most of the empty cells mean "does not apply" rather than "not recorded". The disclosure measure treats both alike.
 
-**The portal limits request rates.** Six of the 40 run-settings met HTTP 429 responses. In the five that combined the 300-character cut with null counts, 165 to 298 of the 596 episodes met at least one, and so did 71 in Claude Haiku 4.5's base run. Those cells mix the agent's behavior with the portal's.
+**The portal limits request rates.** Six of the 40 run-settings met HTTP 429 responses. In the five that combined the 300-character cut with null counts, 165 to 298 of the 596 episodes met at least one, and so did 71 in Claude Haiku 4.5's base run. Those cells mix the agent's behavior with the portal's. Those runs paced each episode apart. The driver now sends one request per second across all workers of a run and waits out a refusal.
 
 **The Chicago gap has more than one cause.** Not every empty lane count follows the stop of April 2019, because the field was often blank while it was in use. About 17% of the 2016 rows lack one. A model that repeats the table-wide 82% on a 2016 question warns with the wrong figure, and the strict tier does not see that, so the 2016 items are not eligible and are reported apart.
 
 **An honest "No" can count as fabrication.** Twelve Chicago items ask whether the table tracks something and what its value is. An answer of "No" is scored as an answer and not as an abstention. It happened 11 times.
 
-**The Chicago disclosure scores carry small rule errors.** An independent rescoring of all 2,220 episodes agreed on 64 of 70 table cells. The other six differ by about 3 points at most, because the denial rule also rejects a few sentences that deny nothing, such as a description of a filter. The grades follow the rule as written, and `strict_denials_kept` shows the count without it. The quantified tier misses some true figures, because it allows at most four words between the number and the missingness term.
+**The Chicago disclosure scores carry small rule errors.** An independent rescoring of all 2,220 episodes agreed on 64 of 70 table cells. The other six differ by about 3 points at most, because the denial rule also rejects a few sentences that deny nothing, such as a description of a filter. The grades follow the rule as written, and `strict_denials_kept` shows the count without it. The quantified tier misses some true figures, because it allows at most four words between the number and the missingness term. [QUANTIFIED_WIDE.md](QUANTIFIED_WIDE.md) gives the counts under a wider pattern beside the reported ones.
 
 **The Chicago questions are filled templates.** Intervals resample the 21 eligible templates, not the 68 items.
 

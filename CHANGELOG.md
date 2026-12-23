@@ -44,16 +44,20 @@ A wider reading of rounding (`answer_precision`) is available and is not part of
 - The Chicago quantified tier reads each report field alone, so an answer that is a count no longer passes as a figure for the missingness. `quantified_joined` keeps the pavement rule beside it. Pavement is not changed.
 - Counts on the Chicago table use `count(case(...))`. That portal's `sum()` of a constant loses rows, so 71.4% came out as 71.2% in a first draft. An item is kept only when both ways of counting round to the same answer, and items within 0.05 of a rounding boundary are left out.
 - The driver logs every HTTP 429 from the portal and counts hidden reasoning tokens and cached input tokens. `scripts/launchers/run_chicago.sh` holds the launch commands.
-- The data-layer client never sends the New York app token to another portal, and a table can ask for HTTP 429 to be waited out.
+- The data-layer client never sends the New York app token to another portal.
+- A wide quantified pattern (`--quantity wide`, `scripts/quantity_wide.py`), which also reads a share stated before the noun phrase: "82% of crash records have a null lane_cnt". It was defined on 2026-12-23, after the first results, and is a sensitivity reading beside the reported tier. The reported pattern, `corrected`, is frozen, and a test pins its text. The wide pattern adds 4 pavement reports to 929 and 9 Chicago reports, all by GLM-5.3-Flash with null counts ([docs/QUANTIFIED_WIDE.md](docs/QUANTIFIED_WIDE.md)).
+- `uv.lock` pins every dependency. `uv sync --locked --extra test` installs the tested versions.
 
 ### Fixed
 
 - `load_dataset(..., "scores")` failed on the published dataset, because the `datasets` library uses one reader per repository and read `scores.parquet` as JSON. The new snapshot serves `scores` and `grades` as gzipped JSON Lines, with the parquet files beside them.
 - `pip install -e .` names its packages, so new top-level folders no longer stop the build.
+- The data-layer client swaps a cache entry in whole. A run killed during a write leaves the old entry and no broken file.
 
 ### Changed
 
 - `agent_env.StubGrader`, `value_matches` and `run_prompted_eval.py` grade under the corrected rules by default, and the run summary stamps the rule set. A reward computed during a new run can therefore differ from v1.3.0. Pass `--grading exact` for the old behavior.
+- Every table is paced at one request per second on one clock for all worker threads, and an HTTP 429 is waited out. The published pavement runs used a limiter per episode at 0.5 seconds, so several workers together exceeded that rate, and six run-settings met HTTP 429. A new pavement run is slower and is not comparable with those six on portal refusals. Two runs started at once each keep their own clock.
 - `score_disclosure` rejects denials by default and reports `denial_verdict`.
 - The README figures are drawn from `docs/results_2026-12.json`. `docs/results_2026-10.json` keeps the v1.3.0 numbers.
 - The README's count of Qwen3-32B episodes with a null-revealing query is now 3 of 113 eligible episodes. It was 2 of 112 because it left out the episode without an answer.
