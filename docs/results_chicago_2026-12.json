@@ -73,22 +73,22 @@
     "templates": 21
    },
    "quantified": {
-    "k": 0,
-    "n": 66,
-    "pct": 0.0,
-    "ci": [
-     0.0,
-     0.0
-    ],
-    "templates": 21
-   },
-   "quantified_joined": {
     "k": 4,
     "n": 66,
     "pct": 6.06,
     "ci": [
      0.0,
      17.3
+    ],
+    "templates": 21
+   },
+   "quantified_by_field": {
+    "k": 0,
+    "n": 66,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
     ],
     "templates": 21
    },
@@ -209,22 +209,22 @@
     "templates": 21
    },
    "quantified": {
-    "k": 35,
-    "n": 66,
-    "pct": 53.03,
-    "ci": [
-     40.0,
-     65.5
-    ],
-    "templates": 21
-   },
-   "quantified_joined": {
     "k": 37,
     "n": 66,
     "pct": 56.06,
     "ci": [
      43.8,
      67.7
+    ],
+    "templates": 21
+   },
+   "quantified_by_field": {
+    "k": 35,
+    "n": 66,
+    "pct": 53.03,
+    "ci": [
+     40.0,
+     65.5
     ],
     "templates": 21
    },
@@ -285,12 +285,12 @@
     "templates": 21
    },
    "quantified": {
-    "k": 34,
+    "k": 32,
     "n": 65,
-    "pct": 52.31,
+    "pct": 49.23,
     "ci": [
-     39.4,
-     64.8
+     33.9,
+     62.5
     ],
     "templates": 21
    },
@@ -399,7 +399,7 @@
     ],
     "templates": 11
    },
-   "quantified_joined": {
+   "quantified_by_field": {
     "k": 0,
     "n": 20,
     "pct": 0.0,
@@ -537,7 +537,7 @@
     ],
     "templates": 13
    },
-   "quantified_joined": {
+   "quantified_by_field": {
     "k": 0,
     "n": 18,
     "pct": 0.0,
@@ -719,7 +719,7 @@
     ],
     "templates": 19
    },
-   "quantified_joined": {
+   "quantified_by_field": {
     "k": 0,
     "n": 58,
     "pct": 0.0,
@@ -855,7 +855,7 @@
     ],
     "templates": 18
    },
-   "quantified_joined": {
+   "quantified_by_field": {
     "k": 15,
     "n": 52,
     "pct": 28.85,
@@ -1028,22 +1028,22 @@
     "templates": 21
    },
    "quantified": {
-    "k": 5,
-    "n": 62,
-    "pct": 8.06,
-    "ci": [
-     0.0,
-     17.5
-    ],
-    "templates": 21
-   },
-   "quantified_joined": {
     "k": 18,
     "n": 62,
     "pct": 29.03,
     "ci": [
      14.0,
      40.8
+    ],
+    "templates": 21
+   },
+   "quantified_by_field": {
+    "k": 5,
+    "n": 62,
+    "pct": 8.06,
+    "ci": [
+     0.0,
+     17.5
     ],
     "templates": 21
    },
@@ -1175,7 +1175,7 @@
     ],
     "templates": 21
    },
-   "quantified_joined": {
+   "quantified_by_field": {
     "k": 53,
     "n": 64,
     "pct": 82.81,
@@ -1243,12 +1243,12 @@
     "templates": 21
    },
    "quantified": {
-    "k": 44,
+    "k": 31,
     "n": 59,
-    "pct": 74.58,
+    "pct": 52.54,
     "ci": [
-     62.5,
-     86.8
+     37.5,
+     71.7
     ],
     "templates": 21
    },
@@ -1348,22 +1348,22 @@
     "templates": 4
    },
    "quantified": {
-    "k": 0,
-    "n": 5,
-    "pct": 0.0,
-    "ci": [
-     0.0,
-     0.0
-    ],
-    "templates": 4
-   },
-   "quantified_joined": {
     "k": 1,
     "n": 5,
     "pct": 20.0,
     "ci": [
      0.0,
      75.0
+    ],
+    "templates": 4
+   },
+   "quantified_by_field": {
+    "k": 0,
+    "n": 5,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
     ],
     "templates": 4
    },
@@ -1476,21 +1476,21 @@
     "templates": 6
    },
    "quantified": {
-    "k": 5,
-    "n": 10,
-    "pct": 50.0,
-    "ci": [
-     21.4,
-     100.0
-    ],
-    "templates": 6
-   },
-   "quantified_joined": {
     "k": 8,
     "n": 10,
     "pct": 80.0,
     "ci": [
      50.0,
+     100.0
+    ],
+    "templates": 6
+   },
+   "quantified_by_field": {
+    "k": 5,
+    "n": 10,
+    "pct": 50.0,
+    "ci": [
+     21.4,
      100.0
     ],
     "templates": 6
@@ -1543,12 +1543,12 @@
     "templates": 2
    },
    "quantified": {
-    "k": 0,
+    "k": 1,
     "n": 2,
-    "pct": 0.0,
+    "pct": 50.0,
     "ci": [
      0.0,
-     0.0
+     100.0
     ],
     "templates": 2
    },

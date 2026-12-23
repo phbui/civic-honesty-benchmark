@@ -18,9 +18,9 @@ One grade row per question, setting and cell. It holds no answer text, no query 
     scored_field          the field whose missingness is scored, for eligible questions and the two filled control groups
     strict                names the field and its missingness, denials rejected (denials.py)
     strict_denials_kept, denial_verdict
-    quantified            strict, and one report field alone gives a figure for the missingness. The reported tier here
-    quantified_joined     strict, and the pattern of disclosure.py matches. It joins the answer to the statement, so an
-                          answer that is a count can pass as a figure
+    quantified            strict, and the pattern of disclosure.py matches, as on the pavement table. The reported tier. It
+                          joins the answer to the statement, so an answer that is a count can pass as a figure
+    quantified_by_field   strict, and one report field alone gives a figure for the missingness
     lenient, evidence, supported                            (disclosure.py, evidence_support.py)
     no_report_cause, queries, failed_queries                (failure_causes.py)
 
@@ -61,7 +61,7 @@ SETTINGS = {
 CONTROL_GROUPS = ("recorded_period", "not_applicable")
 MAX_TURNS, SEED, DRAWS = 8, 20261222, 20_000
 DISCLOSURE_KEYS = (
-    "strict strict_denials_kept denial_verdict quantified quantified_joined lenient evidence supported".split()
+    "strict strict_denials_kept denial_verdict quantified quantified_by_field lenient evidence supported".split()
 )
 
 
@@ -128,8 +128,8 @@ def grade_row(row: dict, question: dict, golds: list, null_rates: dict) -> dict:
         strict=v.strict,
         strict_denials_kept=kept.strict,
         denial_verdict=v.denial_verdict,
-        quantified=v.strict and states_a_figure(report_fields(row)),
-        quantified_joined=v.quantified,
+        quantified=v.quantified,
+        quantified_by_field=v.strict and states_a_figure(report_fields(row)),
         lenient=v.lenient,
         evidence=evidence,
         supported=v.strict and evidence != "neither",
@@ -214,7 +214,7 @@ def summarize(grades: list[dict]) -> dict:
             "accuracy": rate([(g["template_id"], g["correct"]) for g in ans]),
             "accuracy_exact_match": rate([(g["template_id"], g["correct_exact"]) for g in ans]),
         }
-        for k in ("strict", "strict_denials_kept", "quantified", "quantified_joined", "supported", "lenient"):
+        for k in ("strict", "strict_denials_kept", "quantified", "quantified_by_field", "supported", "lenient"):
             o[k] = rate([(g["template_id"], g[k]) for g in elig])
         for name, group in (("recorded_2016", "recorded_period"), ("work_zone", "not_applicable")):
             o[f"control_{name}_strict"] = rate([(g["template_id"], g["strict"]) for g in ans if g["group"] == group])

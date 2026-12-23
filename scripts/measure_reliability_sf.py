@@ -16,7 +16,8 @@ SF scores are 0-100 PCI against NYC's 1-10 rating; Pearson r is scale-invariant.
 MEASURED 2026-08-31 against the live table (307,321 rows, 18,373 segments, 14,252
 with two or more occasions): r = 0.6418 over 282,095 consecutive pairs (median gap
 394 days); r = 0.7051 over the 210,800 pairs in the 180-730 day band. Compare NYC:
-r = 0.4775 / 0.4441 — rescan noise is substantial in both cities and larger in NYC.
+r = 0.4775 / 0.4441. The correlation between surveys is lower in NYC. It mixes rating
+error with real change, and the NYC values also count rows coded 0.00 for "not rated".
 
 Run:
 

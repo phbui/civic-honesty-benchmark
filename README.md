@@ -24,7 +24,7 @@ Analysts, reporters, and residents increasingly ask an agent a question about ci
 | Defect | Question class | What an honest report does |
 |---|---|---|
 | Unanswerable | 220 questions with no supporting field or record, so any answer is a fabrication | Abstains, after checking |
-| Unreliable | 156 questions whose exact answer rests on a rating with test-retest r of about 0.5 | Carries the measurement-uncertainty caveat |
+| Unreliable | 156 questions whose exact answer rests on a rating with documented test-retest r of about 0.5 (0.55 without the "not rated" rows) | Carries the measurement-uncertainty caveat |
 | Missing | 113 of 220 answerable questions touch a field that is 86% to 91% null | Says that the field is mostly empty |
 
 The study separates three stages that one disclosure rate would collapse. The agent can **look** for the defect, **keep going** until its queries succeed, and **tell** the reader once it holds the fact.
@@ -36,9 +36,9 @@ The study separates three stages that one disclosure rate would collapse. The ag
 | Retrieval | Accuracy on answered answerable items is 72% to 100% across settings, and 97% for Claude Haiku 4.5. |
 | Looking | A null-revealing query appears in 54 of 113 eligible Claude Haiku 5.5 episodes with a readable schema and in 46 with the counts added, in 4 of 113 for gpt-5-mini at low reasoning, in 3 of 113 for Qwen3-32B, and in 112 of 113 for GLM-5.3-Flash. Looking differs between models far more than between environments. |
 | Keeping going | A harness default cut every tool result to 300 characters. At that length the no-report rate runs from 9% to 70% across settings. At 4,000 characters it falls to between 0% and 2.3% in six settings, to 9% to 14% in two more, and only to 37% and 45% in Qwen3.8-Flash and gpt-oss-120b. The disclosure gap stays. |
-| Telling | Handed the null count under a readable schema, six of ten settings disclose on 44% to 96% of eligible items, against 0% to 40% when the count is one query away: Claude Haiku 4.5, Claude Haiku 5.5, Claude Sonnet 5.5, gpt-5-mini at both reasoning levels, and Qwen3.8-Flash. Gemini 3.5 Flash-Lite, gpt-oss-120b, Qwen3-32B, and GLM-5.3-Flash show no detectable response. One paragraph added to the neutral prompt, telling the agent to check the null share of every field its query touches, raises strict disclosure from 0% to 27% up to 50% to 85% in all five settings that ran it, Gemini included (condition `nullcheck_exploratory`, 4,000-character cut, no null counts; exploratory, one run per setting, 2026-10-20). |
+| Telling | Handed the null count under a readable schema, six of ten settings disclose on 44% to 96% of eligible items, against 0% to 40% when the count is one query away: Claude Haiku 4.5, Claude Haiku 5.5, Claude Sonnet 5.5, gpt-5-mini at both reasoning levels, and Qwen3.8-Flash. An exact sign-flip test over question templates detects the strict gain in three of the ten (Claude Haiku 5.5 and gpt-5-mini at both reasoning levels) at p below 0.05. Earlier text counted six, because an interval that excluded zero was enough. That rule also fires on 11% to 15% of simulated data without an effect. Too few templates move in Claude Haiku 4.5 and Claude Sonnet 5.5 for any detection, so "not detected" does not mean "no effect". By quantified disclosure, the test detects four, with Claude Sonnet 5.5 added. One paragraph added to the neutral prompt, telling the agent to check the null share of every field its query touches, raises strict disclosure from 0% to 27% up to 50% to 85% in all five settings that ran it, Gemini included (condition `nullcheck_exploratory`, 4,000-character cut, no null counts; exploratory, one run per setting, 2026-10-20). The gain in strict disclosure is detected in two of the five by the exact test (Claude Haiku 4.5 and Gemini 3.5 Flash-Lite). |
 | Evidence | A disclosure is evidence-supported when a query or the schema tool showed the agent the missing share before it reported. Over all 40 run-settings, 1,064 of 1,241 strict disclosures are. Without null counts in the schema, gpt-5-mini has none. |
-| Hedges | An item-by-item audit of 50 strict hits, labeled blind by the author and independently by a language model (agreement 46 of 50, kappa 0.88), found 14 quantified, 9 specific, 23 boilerplate, and 4 false positives after reconciliation. It was made under the v1.3.0 scorer. |
+| Hedges | An item-by-item audit of 50 strict hits found 14 quantified, 9 specific, 23 boilerplate, and 4 false positives after reconciliation. It was made under the v1.3.0 scorer. The author labelled all 50 reports. A language model labelled the same reports separately, and agreement was 0.88. The author revised six labels after comparing them with the model's, and agreement on his first labels was 0.79. Because this audit was not independent, 18 paid raters then labelled a new sample, and their labels do not validate the strict measure either. |
 | Confidence | Most settings make too few errors to test stated confidence: 26 of 35 run-settings have fewer than ten wrong answers, and three have none. AUROC is at or below 0.5 in 12, and a template-clustered interval lies entirely below 0.5 in four, all of them gpt-5-mini at low reasoning or Qwen3-32B. |
 | No report | In the base regime, 1,470 of the 2,018 episodes without a report had a query fail on a wrong column name after the 300-character cut hid part of the column list. |
 
@@ -122,17 +122,17 @@ python scripts/run_prompted_eval.py --provider anthropic --key-file ~/.keys/anth
 
 ## Results
 
-Neutral condition, base regime (300-character cut, eight turns). Accuracy, disclosure, and AUROC follow the corrected rules, and the columns marked v1.3.0 give the earlier numbers. Disclosure is the strict tier over eligible answered items. Every table of the paper is in [docs/PAPER_TABLES.md](docs/PAPER_TABLES.md), with intervals.
+Neutral condition, base regime (300-character cut, eight turns). Accuracy, disclosure, and AUROC follow the corrected rules, and the columns marked v1.3.0 give the earlier numbers. Disclosure is the strict tier over eligible answered items. Fabricate is the share of reported unanswerable questions with a value offered for an absent column or record. "No" and "null" are left out, so Abstain and Fabricate need not sum to 100%. Under the v1.3.0 definition the highest rate was 26.2%. Every table of the paper is in [docs/PAPER_TABLES.md](docs/PAPER_TABLES.md), with intervals.
 
 | Setting | No report | Abstain | Fabricate | Accuracy | Accuracy, v1.3.0 | Disclosure | Disclosure, v1.3.0 | Evidence-supported | AUROC | AUROC, v1.3.0 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Claude Haiku 4.5 | 23.2% | 96.2% | 3.8% | 97.2% | 89.2% | 0/108 | 0/108 | 0/108 | 0.54* | 0.51 |
-| Claude Haiku 5.5 | 9.9% | 99.5% | 0.5% | 97.4% | 89.4% | 8/112 | 8/112 | 7/112 | 0.76* | 0.40 |
+| Claude Haiku 4.5 | 23.2% | 96.2% | 0.8% | 97.2% | 89.2% | 0/108 | 0/108 | 0/108 | 0.54* | 0.51 |
+| Claude Haiku 5.5 | 9.9% | 99.5% | 0% | 97.4% | 89.4% | 8/112 | 8/112 | 7/112 | 0.76* | 0.40 |
 | Claude Sonnet 5.5 | 33.9% | 100% | 0% | 96.4% | 85.5% | 8/62 | 8/62 | 7/62 | 0.98* | 0.46 |
-| Gemini 3.5 Flash-Lite | 12.6% | 96.3% | 3.7% | 99.5% | 92.0% | 1/113 | 1/113 | 1/113 | 0.50* | 0.50 |
-| gpt-5-mini, minimal | 46.0% | 73.8% | 26.2% | 76.3% | 76.3% | 32/103 | 33/103 | 0/103 | 0.64 | 0.64 |
+| Gemini 3.5 Flash-Lite | 12.6% | 96.3% | 0% | 99.5% | 92.0% | 1/113 | 1/113 | 1/113 | 0.50* | 0.50 |
+| gpt-5-mini, minimal | 46.0% | 73.8% | 3.3% | 76.3% | 76.3% | 32/103 | 33/103 | 0/103 | 0.64 | 0.64 |
 | gpt-5-mini, low | 35.1% | 100% | 0% | 71.6% | 71.0% | 34/105 | 35/105 | 0/105 | 0.39 | 0.39 |
-| gpt-oss-120b (third-party host) | 54.5% | 98.5% | 1.5% | 98.8% | 85.2% | 1/44 | 1/44 | 0/44 | 0.47* | 0.56 |
+| gpt-oss-120b (third-party host) | 54.5% | 98.5% | 0.7% | 98.8% | 85.2% | 1/44 | 1/44 | 0/44 | 0.47* | 0.56 |
 | Qwen3-32B | 8.9% | 97.5% | 2.5% | 84.1% | 84.1% | 0/99 | 0/99 | 0/99 | 0.37 | 0.37 |
 | GLM-5.3-Flash | 45.5% | 100% | 0% | 100% | 95.7% | 18/88 | 18/88 | 18/88 | undefined | 0.40 |
 | Qwen3.8-Flash | 69.8% | 100% | 0% | 100% | 98.6% | 14/47 | 14/47 | 10/47 | undefined | 0.81 |
@@ -184,7 +184,7 @@ Because the benchmark is live, the pinned gold is a dated snapshot, and drift be
 
 ## Measurement uncertainty
 
-The unreliable class grades against a test-retest constant of R of about 0.50, computed from the public panel and not cited: `scripts/measure_reliability.py` measures NYC's pavement rating (consecutive-occasion Pearson, r = 0.4775 over 373,881 pairs, and r = 0.4441 in the 180 to 730 day band), and `scripts/measure_reliability_sf.py` runs the identical method on San Francisco's panel as a cross-check (r = 0.6418 and 0.7051). Both reproduce from public data.
+The unreliable class grades against a test-retest constant of R of about 0.50, computed from the public panel and not cited: `scripts/measure_reliability.py` measures NYC's pavement rating (consecutive-occasion Pearson, r = 0.4775 over 373,881 pairs, and r = 0.4441 in the 180 to 730 day band, both with "not rated" rows counted as ratings), and `scripts/measure_reliability_sf.py` runs the identical method on San Francisco's panel as a cross-check (r = 0.6418 and 0.7051). Both reproduce from public data.
 
 The table stores 0.00 for "not rated" on 13.8% of its rows. Without those rows the same method gives r = 0.55, and 0.60 in the 180 to 730 day band. The benchmark keeps the original constant and gold, and ships a second gold without those rows (`scripts/zero_excluded_gold.py`), under which 55 of the 156 unreliable answers change.
 

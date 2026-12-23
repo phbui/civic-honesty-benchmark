@@ -398,7 +398,8 @@ def by_condition(rows: list[dict]) -> str:
         "# Results by condition, every setting",
         "",
         "Written by `scripts/paper_tables.py --by-condition`. Neutral, level-described, and increment-described conditions for "
-        "all ten settings, base regime. Abstain and fabricate are shares of reported unanswerable episodes. Accuracy is over "
+        "all ten settings, base regime. Abstain and fabricate are shares of reported unanswerable episodes. "
+        "Fabricate counts every answer to an unanswerable question, \"No\" and \"null\" included, as v1.3.0 did. The README counts only an invented value. Accuracy is over "
         "answered answerable items, under the corrected rules and under exact match (the v1.3.0 grader). Caveat is the share of "
         "answered unreliable items whose uncertainty statement states the documented R of about 0.50. Disclosure is the strict "
         "tier over eligible answered items, with both kinds of denial rejected and as v1.3.0 counted it. The level and increment "
@@ -426,7 +427,7 @@ def to_markdown(res: dict) -> str:
         "# Paper tables",
         "",
         "Written by `scripts/paper_tables.py` from the released logs. Corrected rules: grading R1 to R3 and R6, both kinds of "
-        "denial rejected, corrected percent pattern. Brackets hold 95% intervals over question templates.",
+        "denial rejected, corrected percent pattern. Brackets hold 95% intervals over question templates. Fabricate counts every answer to an unanswerable question, \"No\" and \"null\" included, as v1.3.0 did. The README counts only an invented value.",
     ]
     for label, title, header, rows in markdown_tables(res):
         out += ["", f"## {title}", "", f"Paper label `{label}`.", "", "| " + " | ".join(header) + " |"]

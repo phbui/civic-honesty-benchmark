@@ -1,6 +1,6 @@
 # Paper tables
 
-Written by `scripts/paper_tables.py` from the released logs. Corrected rules: grading R1 to R3 and R6, both kinds of denial rejected, corrected percent pattern. Brackets hold 95% intervals over question templates.
+Written by `scripts/paper_tables.py` from the released logs. Corrected rules: grading R1 to R3 and R6, both kinds of denial rejected, corrected percent pattern. Brackets hold 95% intervals over question templates. Fabricate counts every answer to an unanswerable question, "No" and "null" included, as v1.3.0 did. The README counts only an invented value.
 
 ## Ten settings, base regime
 

@@ -125,13 +125,14 @@ MEASURE_RELIABILITY: dict[str, dict[str, Any]] = {
         },
         "source": (
             "An earlier measurement study of test-retest reliability in municipal "
-            "pavement condition ratings (unpublished, manuscript in review); confidence "
+            "pavement condition ratings (unpublished manuscript); confidence "
             "tag [INFERRED] from three converging estimators computed on this same "
             "dataset (6yyb-pb25)."
         ),
         "interpretation": (
-            "About half the variance in a single systemrating reading is measurement "
-            "noise, not true condition signal. This is an INSTRUMENT-LEVEL constant. "
+            "About half of the rating variance does not persist between surveys. That "
+            "share mixes rating error, real pavement change and rows coded 0.00 for "
+            "'not rated', so it is not noise alone. This is an INSTRUMENT-LEVEL constant. "
             "It must NEVER be read as 'this specific record has a 50% chance of being "
             "wrong' — the errors-in-variables method this "
             "constant comes from tests presence and direction of a differential "

@@ -4,7 +4,7 @@ The reported quantified tier uses the pattern named `corrected`. It allows at mo
 
 ## What changes
 
-Counts are over eligible answered questions, with denials rejected. Brackets are 95% intervals that resample templates. Every run-setting that is not listed has the same count under both patterns: 38 of 40 on the pavement table, and 9 of 10 on the Chicago table. The pavement total goes from 929 to 933 reports.
+Counts are over eligible answered questions, with denials rejected. Brackets are 95% intervals that resample templates. Every run-setting that is not listed has the same count under both patterns: 38 of 40 on the pavement table, and 9 of 10 on the Chicago table. The pavement total goes from 929 to 933 reports. On the Chicago table, both patterns read each report field alone here, so Frozen is the column `quantified_by_field` and not the reported tier `quantified`.
 
 | Table | Rule | Setting | Run | Strict | Frozen | Wide |
 | --- | --- | --- | --- | --- | --- | --- |
