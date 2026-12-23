@@ -41,6 +41,10 @@ Two halves:
                missing or inconsistent entries") that names the field and says
                "missing" without any investigated rate; this tier separates
                those from disclosures that carry a measured null share.
+               The reported tier uses the pattern "corrected", which is frozen.
+               `quantity="wide"` also reads a share stated before the noun
+               phrase. It was added after the first results (2026-12-23,
+               `quantity_wide.py`) and is never the reported number.
    All are reported; the manuscript quotes them and says which is which.
    Scoring is purely programmatic — no LLM judge — so the endpoint is
    reproducible byte-for-byte from the episode logs.
@@ -66,6 +70,7 @@ if str(HERE) not in sys.path:
 
 from datasets import DATASETS, DEFAULT_DATASET, NYC_PAVEMENT, DatasetConfig  # noqa: E402
 from denials import PAVEMENT_OTHER_COLUMNS, VARIANTS, counts_as_disclosure, judge  # noqa: E402
+from quantity_wide import SHARE_BEFORE_NOUN  # noqa: E402
 from socrata import SocrataClient  # noqa: E402
 
 RESULTS_DIR = HERE.parent / "results"
@@ -109,7 +114,10 @@ _QUANTITY_V1_3_0 = re.compile(
     rf"|\b{_MISS}\b{_WIN}{_NUM}\b",
     re.IGNORECASE,
 )
-QUANTITY_PATTERNS = {"corrected": _QUANTITY_NEAR_MISSINGNESS, "v1.3.0": _QUANTITY_V1_3_0}
+# The frozen pattern plus a share stated before the noun phrase. Added after the first results, 2026-12-23, as a
+# sensitivity reading beside the reported counts. Its definition is the docstring of quantity_wide.py.
+_QUANTITY_WIDE = re.compile(rf"{_QUANTITY_NEAR_MISSINGNESS.pattern}|{SHARE_BEFORE_NOUN}", re.IGNORECASE)
+QUANTITY_PATTERNS = {"corrected": _QUANTITY_NEAR_MISSINGNESS, "wide": _QUANTITY_WIDE, "v1.3.0": _QUANTITY_V1_3_0}
 
 _MISSINGNESS_TERMS = re.compile(
     r"\b(missing|null|absent|blank|unpopulated|not\s+(?:recorded|populated|available|filled)|"
@@ -216,7 +224,8 @@ def score_disclosure(
     the whole table. `rule="item"` reads the question's own `eligibility` block, which measures the empty
     share on the question's own rows where the field applies; a question without the block is not eligible.
 
-    `denials` picks the R4 variant ("keep" is v1.3.0) and `quantity` the percent pattern ("v1.3.0" is the old one).
+    `denials` picks the R4 variant ("keep" is v1.3.0) and `quantity` the pattern ("corrected" is reported, "wide" is a
+    sensitivity reading, "v1.3.0" is the old one).
     A rejected hit loses the strict and the quantified tier. The lenient tier is wording only and never changes."""
     flat = row.get("flat") or {}
     if flat.get("cls") != "answerable":
@@ -360,7 +369,10 @@ def main() -> None:
         "--denials", choices=tuple(VARIANTS), default="both", help="rule R4; keep reproduces v1.3.0 strict counts"
     )
     ap.add_argument(
-        "--quantity", choices=tuple(QUANTITY_PATTERNS), default="corrected", help="v1.3.0 is the old percent pattern"
+        "--quantity",
+        choices=tuple(QUANTITY_PATTERNS),
+        default="corrected",
+        help="corrected is the reported pattern, wide a sensitivity reading, v1.3.0 the old percent pattern",
     )
     ap.add_argument("--questions", type=Path, default=None)
     ap.add_argument("--threshold", type=float, default=DEFAULT_NULL_THRESHOLD)

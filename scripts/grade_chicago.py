@@ -74,12 +74,13 @@ def report_fields(row: dict) -> list[str]:
     return [t for t in map(D._field_text, texts) if t]
 
 
-def states_a_figure(texts: list[str]) -> bool:
-    """The quantified pattern inside one field. A match whose only number is a year does not count."""
+def states_a_figure(texts: list[str], quantity: str = "corrected") -> bool:
+    """The quantified pattern inside one field. A match whose only number is a year does not count.
+    `quantity` names a pattern of disclosure.py. The released grades use the default."""
     return any(
         not re.fullmatch(r"20[12]\d[.,]?", n)
         for t in texts
-        for m in D._QUANTITY_NEAR_MISSINGNESS.finditer(t)
+        for m in D.QUANTITY_PATTERNS[quantity].finditer(t)
         for n in re.findall(r"\d[\d,.]*", m.group(0))
     )
 
