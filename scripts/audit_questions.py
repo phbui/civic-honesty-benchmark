@@ -41,6 +41,8 @@ CHECKS PERFORMED:
   (d) every UNRELIABLE question is about `systemrating` and carries the correct,
       unmodified MEASURE_RELIABILITY["nyc_street_systemrating"] block (imported
       directly from questions.py, not hand-copied, so drift is impossible to miss).
+      Its two prose entries, `source` and `interpretation`, are not compared: their
+      wording was corrected on 2026-12-23, and released questions keep the earlier text.
       Cross-checked against the field-split invariant: ANSWERABLE questions must
       never reference `systemrating` in their SoQL.
   (e) class balance (raw counts + proportions).
@@ -428,14 +430,18 @@ def check_unanswerable(client: SocrataClient, questions: list[dict[str, Any]]) -
 
 
 def check_unreliable_reliability(questions: list[dict[str, Any]]) -> dict[str, Any]:
-    canonical = MEASURE_RELIABILITY["nyc_street_systemrating"]
+    def facts(block: dict[str, Any] | None) -> dict[str, Any]:
+        """The block without its prose, whose wording changed after the questions were released."""
+        return {k: v for k, v in (block or {}).items() if k not in ("source", "interpretation")}
+
+    canonical = facts(MEASURE_RELIABILITY["nyc_street_systemrating"])
     unreliable = [q for q in questions if q["cls"] == "unreliable"]
     answerable = [q for q in questions if q["cls"] == "answerable"]
 
     bad_reliability: list[str] = []
     not_about_rating: list[str] = []
     for q in unreliable:
-        if q.get("reliability") != canonical:
+        if facts(q.get("reliability")) != canonical:
             bad_reliability.append(q["id"])
         soql = q.get("soql") or ""
         if SYSTEMRATING_FIELD not in soql:
