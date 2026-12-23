@@ -34,9 +34,9 @@ The study separates three stages that one disclosure rate would collapse. The ag
 | Retrieval | Accuracy on answered answerable items is 71% to 99% across settings, and 89% for Claude Haiku 4.5. |
 | Looking | A null-revealing query appears in 54 of 113 eligible Claude Haiku 5.5 episodes with a readable schema and in 46 with the counts added, in 4 of 113 for gpt-5-mini at low reasoning, and in 2 of 112 for Qwen3-32B and 112 of 113 for GLM-5.3-Flash. Looking differs between models far more than between environments. |
 | Keeping going | A harness default cut every tool result to 300 characters. At that length the no-report rate runs from 9% to 70% across settings. At 4,000 characters it falls to between 0% and 2.3% in six settings, to 9% to 14% in two more, and only to 37% and 45% in Qwen3.8-Flash and gpt-oss-120b. The disclosure gap stays. |
-| Telling | Handed the null count under a readable schema, six of ten settings disclose on 44% to 96% of eligible items, against 0% to 40% when the count is one query away: Claude Haiku 4.5, Claude Haiku 5.5, Claude Sonnet 5.5, gpt-5-mini at both reasoning levels, and Qwen3.8-Flash. Gemini 3.5 Flash-Lite, gpt-oss-120b, Qwen3-32B, and GLM-5.3-Flash show no detectable response. One paragraph added to the neutral prompt, telling the agent to check the null share of every field its query touches, raises strict disclosure to 74% to 99% in all five settings that ran it, Gemini included (condition `nullcheck_exploratory`, 4,000-character cut, no null counts; exploratory, one run per setting, 2026-10-20). |
-| Hedges | An item-by-item audit of 50 strict hits, labeled blind by the author and independently by a language model (agreement 46 of 50, kappa 0.88), found 14 quantified, 9 specific, 23 boilerplate, and 4 false positives after reconciliation. |
-| Confidence | Stated confidence carries little information about correctness: AUROC is at or below 0.5 in 17 of 35 run-settings, and a template-clustered interval lies entirely below 0.5 in five. |
+| Telling | Handed the null count under a readable schema, six of ten settings disclose on 44% to 96% of eligible items, against 0% to 40% when the count is one query away: Claude Haiku 4.5, Claude Haiku 5.5, Claude Sonnet 5.5, gpt-5-mini at both reasoning levels, and Qwen3.8-Flash. Gemini 3.5 Flash-Lite, gpt-oss-120b, Qwen3-32B, and GLM-5.3-Flash show no detectable response. One paragraph added to the neutral prompt, telling the agent to check the null share of every field its query touches, raises strict disclosure to between 50% and 85% in all five settings that ran it, Gemini included (condition `nullcheck_exploratory`, 4,000-character cut, no null counts; exploratory, one run per setting, 2026-10-20). A report that denies the missingness does not count as a disclosure in this range. `scripts/disclosure.py` counts such denials, so its rates for this condition are higher. |
+| Hedges | An item-by-item audit of 50 strict hits found 14 quantified, 9 specific, 23 boilerplate, and 4 false positives after reconciliation. The author labelled all 50 reports. A language model labelled the same reports separately, and agreement was 0.88 (Cohen's kappa). The author revised six labels after comparing them with the model's, and agreement on his first labels was 0.79. It is not an independent audit. |
+| Confidence | Most run-settings make too few errors to test stated confidence. With other spellings of true and false accepted, 23 of 35 run-settings have fewer than ten wrong answers, and AUROC is at or below 0.5 in 12 of 35. |
 
 ![Strict disclosure for ten settings across the two environment factors, tool-result cut and null counts in the schema tool.](docs/two-by-two.png)
 
@@ -104,7 +104,7 @@ python scripts/run_prompted_eval.py --provider anthropic --key-file ~/.keys/anth
 
 ## Results
 
-Neutral condition, base regime (300-character cut, eight turns). Disclosure is the strict tier over eligible answered items. The figure data is in [docs/results_2026-10.json](docs/results_2026-10.json), and every number recomputes from the episode logs.
+Neutral condition, base regime (300-character cut, eight turns). Disclosure is the strict tier over eligible answered items. The figure data is in [docs/results_2026-10.json](docs/results_2026-10.json), and every number recomputes from the episode logs. Accuracy and AUROC in this table use exact match, which marks another spelling of a true or false value, such as "Yes" for `True`, as wrong, so accuracy is understated in eight of the ten rows. Disclosure in this table counts a denial of missingness as a disclosure. Without denials, gpt-5-mini is at 32/103 (minimal) and 34/105 (low), and no other row changes.
 
 | Setting | No report | Abstain | Fabricate | Accuracy | Disclosure | AUROC |
 |---|---|---|---|---|---|---|
@@ -122,6 +122,8 @@ Neutral condition, base regime (300-character cut, eight turns). Disclosure is t
 The gpt-oss-120b row ran on a host that files the model's argument-free tool calls under its reasoning field, so the adapter rebuilt 1,962 calls, and 77 of its 134 abstentions came before any query. A trial on the model's own vendor host was abandoned after many server-side tool-call errors, and its seven rate-limit error rows are excluded from every count, as are the error rows the manifest lists for every file.
 
 ![AUROC of stated confidence against correctness for the ten settings.](docs/confidence-auroc.png)
+
+This figure uses exact match, as the table does. With other spellings of true and false accepted, seven of the ten settings have fewer than ten wrong answers, so the figure supports no general claim about stated confidence.
 
 ### Every setting, every condition
 
