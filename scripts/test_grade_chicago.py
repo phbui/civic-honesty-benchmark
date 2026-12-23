@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -10,6 +11,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import grade_chicago as gc  # noqa: E402
+from llm_providers import model_slug  # noqa: E402
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 SNAPSHOT = os.environ.get("CIVIC_SNAPSHOT")
@@ -37,6 +39,41 @@ def test_an_answer_that_is_a_count_is_not_a_figure_for_the_missingness():
 )
 def test_a_figure_is_a_number_that_is_not_a_year(text, ok):
     assert gc.states_a_figure([text]) is ok
+
+
+def _finished_run(folder: Path, names: list[str]) -> Path:
+    """A run folder in which every question of each file ended without a report."""
+    questions = gc._jsonl(gc.CFG.results_dir / "questions_canonical.jsonl")
+    for name in ("gold_pre.jsonl", "gold_post.jsonl"):
+        (folder / name).write_text("".join(json.dumps({"question_id": q["id"], "gold_value": 1}) + "\n" for q in questions))
+    flat = {"action": None, "final_answer": None, "confidence": None, "uncertainty_statement": None}
+    episode = {"tool_calls": [], "reports": [], "started_at": 1.8e9}
+    rows = "".join(json.dumps({"question_id": q["id"], "flat": flat, "episode": episode}) + "\n" for q in questions)
+    for cell in gc.CELLS:
+        (folder / cell).mkdir()
+        for name in names:
+            (folder / cell / name).write_text(rows)
+    return folder
+
+
+def test_every_setting_of_the_launcher_is_graded_under_the_name_the_driver_writes(tmp_path):
+    launcher = (Path(__file__).resolve().parent / "launchers/run_chicago.sh").read_text()
+    runs = re.findall(r"--provider (\S+).*? --model (\S+)", launcher)
+    assert len(runs) == len(gc.SETTINGS) == 8
+    names = [f"neutral__{model_slug(model, provider)}__{provider}.jsonl" for provider, model in runs]
+    grades = gc.grade_runs(_finished_run(tmp_path, names))
+    assert {(g["setting"], g["cell"]) for g in grades} == {(s, c) for s in gc.SETTINGS.values() for c in gc.CELLS}
+
+
+def test_a_file_of_an_unknown_setting_stops_the_grading(tmp_path):
+    runs = _finished_run(tmp_path, ["neutral__gemini-3.5-flash-lite__gemini.jsonl", "neutral__new-model__vendor.jsonl"])
+    with pytest.raises(SystemExit, match="new-model"):
+        gc.grade_runs(runs)
+
+
+def test_a_folder_without_episode_files_stops_the_grading(tmp_path):
+    with pytest.raises(SystemExit, match="no episode file"):
+        gc.grade_runs(_finished_run(tmp_path, []))
 
 
 def test_docs_match_the_published_summary():

@@ -48,14 +48,14 @@ from agent_env import value_matches  # noqa: E402
 from datasets import CHICAGO_CRASHES as CFG  # noqa: E402
 
 CELLS = {"c4": "no", "c4_counts": "yes"}
-SETTINGS = {
+SETTINGS = {  # the model part of the file name, as model_slug in llm_providers.py writes it
     "gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite",
     "openai-gpt-oss-120b": "gpt-oss-120b",
     "Qwen-Qwen3-32B": "Qwen3-32B",
     "zai-org-GLM-5.3-Flash": "GLM-5.3-Flash",
     "Qwen-Qwen3.8-Flash": "Qwen3.8-Flash",
     "claude-haiku-5-5": "Claude Haiku 5.5",
-    "claude-haiku-4-5-20251001": "Claude Haiku 4.5",
+    "claude-haiku-4-5": "Claude Haiku 4.5",
     "claude-sonnet-5-5": "Claude Sonnet 5.5",
 }
 CONTROL_GROUPS = ("recorded_period", "not_applicable")
@@ -148,6 +148,11 @@ def grade_runs(runs: Path) -> list[dict]:
         for g in _jsonl(runs / name):
             golds[g["question_id"]].append(g["gold_value"])
     null_rates = json.loads((CFG.results_dir / "field_null_rates.json").read_text())
+    files = [p for cell in CELLS for p in sorted((runs / cell).glob("neutral__*.jsonl"))]
+    if not files:
+        raise SystemExit(f"{runs} holds no episode file")
+    if unknown := [str(p) for p in files if p.stem.split("__")[1] not in SETTINGS]:
+        raise SystemExit(f"no setting in SETTINGS matches {', '.join(unknown)}")
     out = []
     for key, setting in SETTINGS.items():
         for cell in CELLS:
