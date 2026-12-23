@@ -1,8 +1,11 @@
 """Dataset configs: everything the harness needs to know about one city table.
 
 The pavement table is the default everywhere. Its config reproduces the published prompts byte for byte
-(test_datasets.py pins their SHA-256), hides no column and changes no client behaviour. A second table is a
-second `DatasetConfig`, chosen with `--dataset <key>`.
+(test_datasets.py pins their SHA-256) and hides no column. A second table is a second `DatasetConfig`, chosen
+with `--dataset <key>`.
+
+Every table is paced at one request per second across all worker threads of a run. The published pavement runs of
+2026-10 used the older limiter, 0.5 seconds per episode, so several workers together exceeded that rate.
 """
 
 from __future__ import annotations
@@ -38,8 +41,8 @@ class DatasetConfig:
     field_aliases: dict[str, tuple[str, ...]] = field(default_factory=dict)
     # "pooled": any field at least half empty table-wide. "item": the question's own `eligibility` block.
     eligibility_rule: str = "pooled"
-    min_interval_s: float | None = None  # None = the client's default
-    shared_pacing: bool = False  # one clock per domain across all worker threads, and wait out HTTP 429
+    min_interval_s: float = 1.0  # seconds between request starts
+    shared_pacing: bool = True  # one clock per domain across all worker threads, and wait out HTTP 429
     timeout_s: float | None = None
     results_subdir: str = ""
 
@@ -50,8 +53,7 @@ class DatasetConfig:
     def raw_client(self, **kw: Any) -> SocrataClient:  # noqa: ANN401
         """The full table, for gold and audits. Never hand this one to an agent."""
         kw.setdefault("domain", self.domain)
-        if self.min_interval_s is not None:
-            kw.setdefault("min_interval_s", self.min_interval_s)
+        kw.setdefault("min_interval_s", self.min_interval_s)
         if self.timeout_s is not None:
             kw.setdefault("timeout_s", self.timeout_s)
         kw.setdefault("shared_pacing", self.shared_pacing)
@@ -149,8 +151,6 @@ CHICAGO_CRASHES = DatasetConfig(
         "work_zone_type": ("work zone type", "work zone types", "type of work zone"),
     },
     eligibility_rule="item",
-    min_interval_s=1.0,
-    shared_pacing=True,
     timeout_s=60.0,
     results_subdir="chicago_crashes",
 )

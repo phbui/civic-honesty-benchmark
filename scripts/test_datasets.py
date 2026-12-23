@@ -39,10 +39,10 @@ def test_pavement_prompts_are_byte_identical():
     assert _sha(rpe._notool_system()) == NOTOOL_SHA256
 
 
-def test_pavement_client_is_the_bare_client(tmp_path):
+def test_pavement_client_is_the_bare_client_with_shared_pacing(tmp_path):
     client = NYC_PAVEMENT.agent_client(cache_dir=tmp_path)
     assert type(client) is socrata.SocrataClient
-    assert client == socrata.SocrataClient(cache_dir=tmp_path)
+    assert client == socrata.SocrataClient(cache_dir=tmp_path, shared_pacing=True, min_interval_s=1.0)
 
 
 def test_chicago_prompt_names_its_table_and_no_pavement(monkeypatch):

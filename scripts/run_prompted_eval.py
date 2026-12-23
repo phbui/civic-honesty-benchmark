@@ -778,7 +778,7 @@ def _run_condition(
     print(f"[{condition}] {len(todo)} to run ({len(done)} already present) -> {out_path.name}")
 
     def _work(q: QuestionRecord) -> dict:
-        client: Any = DATASET.agent_client()  # own instance per call; pacing is per instance unless shared
+        client: Any = DATASET.agent_client()  # own instance per call; all share one clock per portal
         if args.schema_null_counts is not None:
             client = NullCountSchemaClient(client, json.loads(args.schema_null_counts.read_text()))
         return run_one(q, condition, messages_api, args.model, client, grader)

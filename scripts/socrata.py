@@ -76,8 +76,9 @@ BACKOFF_BASE_S = 1.5
 TIMEOUT_S_DEFAULT = 30.0
 MAX_429_WAITS = 8  # shared_pacing only: how often one request waits out "too many requests"
 
-# One clock per domain, used only by clients built with shared_pacing=True. The default limiter is per
-# instance, and the runner builds one instance per episode, so N workers send N times the stated rate.
+# One clock per domain, used only by clients built with shared_pacing=True, as every table config in datasets.py
+# does. A bare client's limiter is per instance, and the runner builds one instance per episode, so with bare
+# clients N workers would send N times the stated rate. The clock is per process: two runs at once each keep it.
 _SHARED_LOCK = threading.Lock()
 _SHARED_NEXT_TS: dict[str, float] = {}
 
