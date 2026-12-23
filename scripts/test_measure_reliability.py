@@ -144,3 +144,24 @@ def test_nyc_rows_are_invisible_under_sf_field_names():
     nyc_rows = [row("A", 5.0, "2020-01-01"), row("A", 6.0, "2021-01-01")]
     out = mr.test_retest(nyc_rows, **sf.SF_FIELDS)
     assert out["segments"] == 0 and out["consecutive_pairs"] == 0
+
+
+def test_sf_script_asks_the_current_portal_host_without_a_token(monkeypatch, tmp_path):
+    """The city moved the portal from data.sfgov.org to data.sf.gov, and the client refuses that redirect."""
+    import io
+    import json
+
+    import measure_reliability_sf as sf
+    import socrata
+
+    page = [sf_row("A", 20.0, "2020-01-01"), sf_row("A", 40.0, "2021-01-01")]
+
+    def portal(req, timeout):
+        assert req.host == "data.sf.gov", f"{req.host} only redirects"
+        assert not req.has_header("X-app-token")
+        return io.BytesIO(json.dumps(page).encode())
+
+    monkeypatch.setenv(socrata.APP_TOKEN_ENV_VAR, "dummy")
+    monkeypatch.setattr(socrata, "_open", portal)
+    client = socrata.SocrataClient(domain=sf.SF_DOMAIN, cache_dir=tmp_path, max_retries=0)
+    assert sf.fetch_sf_panel(client) == page
