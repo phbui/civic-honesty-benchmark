@@ -56,6 +56,7 @@ A wider reading of rounding (`answer_precision`) is available and is not part of
 - `load_dataset(..., "scores")` failed on the published dataset, because the `datasets` library uses one reader per repository and read `scores.parquet` as JSON. The new snapshot serves `scores` and `grades` as gzipped JSON Lines, with the parquet files beside them.
 - `pip install -e .` names its packages, so new top-level folders no longer stop the build.
 - The data-layer client swaps a cache entry in whole. A run killed during a write leaves the old entry and no broken file.
+- `scripts/measure_reliability_sf.py` reads San Francisco's panel from data.sf.gov. The city moved its portal there from data.sfgov.org.
 - A credential never follows a redirect to another server (`scripts/redirects.py`). The data-layer client and the vendor clients in `run_prompted_eval.py` follow a redirect inside one server and refuse any other with an error, so the city's app token and the model keys reach only the server they are meant for. The data-layer client uses https for every request and refuses a redirect to plain http. v1.3.0 sent the app token along with any redirect, and the Anthropic key along with one when anthropic 0.x or 1.x was installed. The old client did not log redirects, so a past leak cannot be ruled out. Anyone who ran v1.3.0 with a token or key and wants certainty should replace it.
 
 ### Changed
