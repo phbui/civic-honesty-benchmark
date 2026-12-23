@@ -86,6 +86,8 @@ from dataclasses import dataclass, field
 from types import SimpleNamespace
 from typing import Any
 
+from redirects import same_server_hook
+
 KNOWN_BASE_URLS: dict[str, str] = {
     "openai": "https://api.openai.com/v1",
     "groq": "https://api.groq.com/openai/v1",
@@ -583,7 +585,8 @@ def make_openai_compat(
         raise SystemExit(f"--provider {provider} requires --base-url")
     dialect = schema_dialect or ("gemini" if provider == "gemini" else "openai")
     client = openai.OpenAI(
-        api_key=api_key or "none", base_url=url, timeout=timeout_s, max_retries=0
+        api_key=api_key or "none", base_url=url, timeout=timeout_s, max_retries=0,
+        http_client=openai.DefaultHttpxClient(event_hooks={"response": [same_server_hook(openai.OpenAIError)]}),
     )
     adapter = OpenAICompatMessages(
         client=client,

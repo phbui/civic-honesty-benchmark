@@ -169,7 +169,7 @@ def test_shared_pacing_is_one_clock_and_waits_out_429(monkeypatch, tmp_path):
             raise urllib.error.HTTPError(req.full_url, 429, "slow down", {"Retry-After": "7"}, io.BytesIO(b""))
         return io.BytesIO(b"[]")
 
-    monkeypatch.setattr(socrata.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(socrata, "_open", urlopen)
     a, b = (CHICAGO_CRASHES.raw_client(cache_dir=tmp_path) for _ in range(2))
     assert a.query("85ca-t3if", "select 1")[0] == []
     b.query("85ca-t3if", "select 2")

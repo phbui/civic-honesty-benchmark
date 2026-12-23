@@ -18,7 +18,7 @@ SOQL = "select count(*) as result"
 def client(tmp_path, monkeypatch):
     """A client with one cached entry, and a portal that now serves a newer answer."""
     answers = iter([b'[{"result": "1"}]', b'[{"result": "2"}]'])
-    monkeypatch.setattr(socrata.urllib.request, "urlopen", lambda req, timeout: io.BytesIO(next(answers)))
+    monkeypatch.setattr(socrata, "_open", lambda req, timeout: io.BytesIO(next(answers)))
     c = socrata.SocrataClient(cache_dir=tmp_path, min_interval_s=0.0)
     assert c.query("6yyb-pb25", SOQL) == ([{"result": "1"}], False)
     return c

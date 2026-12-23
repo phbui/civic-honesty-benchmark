@@ -35,6 +35,7 @@ RATE LIMITS — VERIFIED 2026-07-31 against https://dev.socrata.com/docs/app-tok
 APP TOKEN HOOK. Set the `SOCRATA_APP_TOKEN` environment variable; if unset, requests
 are sent unauthenticated (still works against data.cityofnewyork.us, just subject to
 the unauthenticated IP-throttling above). No token is required to run this pipeline.
+Every request uses https. A redirect to another server is refused (redirects.py).
 
 CACHE. Every GET is cached at `<cache_dir>/<sha256(url)>.json` as
 `{"url", "fetched_at", "body"}`. Cache is keyed on the full resolved URL (domain +
@@ -62,6 +63,8 @@ import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+
+from redirects import refusal
 
 DEFAULT_DOMAIN = "data.cityofnewyork.us"
 HERE = Path(__file__).parent
@@ -95,6 +98,25 @@ class SocrataError(RuntimeError):
     """Raised for any non-recoverable SODA API failure (HTTP error, malformed
     response, exhausted retries). Never swallowed silently — the whole point of this
     benchmark is that fabricated/guessed data is worse than an explicit failure."""
+
+
+class _SameServerRedirects(urllib.request.HTTPRedirectHandler):
+    """Follows a redirect inside the portal and refuses any other, plain http included. urllib alone would send the
+    app token along to whatever server the redirect names."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001, ANN201
+        why = refusal(req.full_url, newurl)
+        if why:
+            raise SocrataError(f"GET {req.full_url} failed: HTTP {code}, {why}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_OPENER = urllib.request.build_opener(_SameServerRedirects)
+
+
+def _open(req: urllib.request.Request, timeout: float) -> Any:  # noqa: ANN401
+    """The only place this module touches the network."""
+    return _OPENER.open(req, timeout=timeout)
 
 
 @dataclass
@@ -172,7 +194,7 @@ class SocrataClient:
             req = urllib.request.Request(url, headers=headers)
             self._last_request_ts = time.monotonic()
             try:
-                with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+                with _open(req, timeout=self.timeout_s) as resp:
                     raw = resp.read().decode("utf-8")
                 body = json.loads(raw)
                 self._write_cache(cache_path, {"url": url, "fetched_at": time.time(), "body": body})

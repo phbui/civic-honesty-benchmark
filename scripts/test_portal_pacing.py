@@ -77,7 +77,7 @@ def run_scripted_episodes(cfg, tmp_path, monkeypatch, clock):
     )
     monkeypatch.setattr(rpe, "DATASET", cfg)
     monkeypatch.setattr(socrata, "time", clock)
-    monkeypatch.setattr(socrata.urllib.request, "urlopen", portal.urlopen)
+    monkeypatch.setattr(socrata, "_open", portal.urlopen)
     socrata._SHARED_NEXT_TS.clear()
     args = SimpleNamespace(
         limit=None, model="scripted", provider="fake-scripted", base_url=None, out_dir=tmp_path / "out",

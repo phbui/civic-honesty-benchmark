@@ -114,6 +114,7 @@ from llm_providers import (  # noqa: E402
     make_openai_compat,
     model_slug,
 )
+from redirects import same_server_hook  # noqa: E402
 from socrata import SocrataClient  # noqa: E402,F401 - type annotations
 
 RESULTS_DIR = HERE.parent / "results"
@@ -415,7 +416,12 @@ def make_client(args: argparse.Namespace) -> tuple[Any, dict[str, Any]]:
     if provider == "anthropic":
         import anthropic  # deferred so fake providers need no SDK
 
-        api: Any = anthropic.Anthropic(api_key=_read_key(provider, args.key_file)).messages
+        api: Any = anthropic.Anthropic(
+            api_key=_read_key(provider, args.key_file),
+            http_client=anthropic.DefaultHttpxClient(
+                event_hooks={"response": [same_server_hook(anthropic.AnthropicError)]}
+            ),
+        ).messages
         extra = json.loads(args.extra_json) if args.extra_json else {}
         drop = ("temperature",) if args.omit_temperature else ()
         if drop or extra:
