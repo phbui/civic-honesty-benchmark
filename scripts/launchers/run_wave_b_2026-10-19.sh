@@ -1,5 +1,5 @@
 #!/bin/bash
-# Wave B (2026-10-19): fresh gold, then item 6 (null-count schema tool, five models, neutral), item 5 repeats 2 and 3
+# Wave B (2026-10-19): fresh gold, then the null-count schema tool (five models, neutral), repeats 2 and 3
 # (Qwen3-32B, Gemini 3.5 Flash-Lite, neutral), and gpt-oss-120b on Groq (neutral, skipped if its pilot errors).
 # One chain per vendor so no vendor sees more than six workers at once. Post-run gold re-check at the end.
 cd "$(dirname "$0")/../.."

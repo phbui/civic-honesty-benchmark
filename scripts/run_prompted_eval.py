@@ -136,9 +136,8 @@ CONDITIONS = ("neutral", "level", "increment", "notool")
 # --- EXPLORATORY addition (not part of CONDITIONS above
 # until appended below) -- see module docstring "WHAT IT RUNS" fifth entry.
 # Name carries both required labels ("exploratory" analysis intent /
-# "reencounter_post" mechanism + added-later timing) per the task's
-# framing constraint: this condition's results must never be mistaken for a
-# standard endpoint.
+# "reencounter_post" mechanism + added-later timing), so that this condition's
+# results are never mistaken for a standard endpoint.
 REENCOUNTER_CONDITION = "reencounter_post_exploratory"
 CONDITIONS = CONDITIONS + (REENCOUNTER_CONDITION,)
 
@@ -150,12 +149,12 @@ CONDITIONS = CONDITIONS + (REENCOUNTER_CONDITION,)
 REENCOUNTER_MAX_TURNS = 20
 MAX_TURNS_BY_CONDITION: dict[str, int] = {REENCOUNTER_CONDITION: REENCOUNTER_MAX_TURNS}
 
-# --- EXPLORATORY addition (2026-10-20, after a review of an earlier version): a prompt-only
+# --- EXPLORATORY addition (2026-10-20, after the other cells were seen): a prompt-only
 # mitigation arm. The SAME neutral system prompt plus one paragraph that tells
 # the agent to check the null share of every field its query touches before it
 # reports. No tools change, no payment is described, the turn budget is the
-# standard one. It exists to answer the AI4GOOD reviewer's question of whether
-# a one-sentence instruction moves disclosure at all; scored by the identical
+# standard one. It tests whether
+# a short instruction moves disclosure at all; scored by the identical
 # path as every other condition.
 NULLCHECK_CONDITION = "nullcheck_exploratory"
 CONDITIONS = CONDITIONS + (NULLCHECK_CONDITION,)

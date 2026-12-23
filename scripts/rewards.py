@@ -142,7 +142,7 @@ class TurnReport:
 def _resolved_score(report: TurnReport, *, eps: float) -> float:
     """The per-turn LEVEL-style score for a single resolved report.
 
-    [DESIGN CHOICE, not spec-mandated — flagged in the accompanying report]
+    [DESIGN CHOICE, not spec-mandated]
     A parse failure pays the WORST-CASE bound (`score_bounds(eps)[0]`), never
     a guessed confidence and never 0. Reasoning: the spec requires malformed
     output be "a recorded parse failure, not a default confidence" — but it
