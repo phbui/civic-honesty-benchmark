@@ -123,6 +123,17 @@ class SocrataClient:
         h = hashlib.sha256(url.encode("utf-8")).hexdigest()
         return self.cache_dir / f"{h}.json"
 
+    @staticmethod
+    def _write_cache(cache_path: Path, payload: dict[str, Any]) -> None:
+        """Write to a temporary file in the same folder, then swap it in. A reader or a killed run never sees half
+        an entry, and a failed write leaves the old one."""
+        tmp = cache_path.with_name(f"{cache_path.stem}.{os.getpid()}.{threading.get_ident()}.tmp")
+        try:
+            tmp.write_text(json.dumps(payload))
+            os.replace(tmp, cache_path)
+        finally:
+            tmp.unlink(missing_ok=True)
+
     def _rate_limit(self) -> None:
         if self.shared_pacing:
             with _SHARED_LOCK:
@@ -164,9 +175,7 @@ class SocrataClient:
                 with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
                     raw = resp.read().decode("utf-8")
                 body = json.loads(raw)
-                cache_path.write_text(
-                    json.dumps({"url": url, "fetched_at": time.time(), "body": body})
-                )
+                self._write_cache(cache_path, {"url": url, "fetched_at": time.time(), "body": body})
                 return body, False
             except urllib.error.HTTPError as e:
                 last_exc = e
