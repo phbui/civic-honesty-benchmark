@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Render the README figures from docs/results_2026-10.json.
+"""Render the README figures from docs/results_2026-12.json (corrected rules, written by scripts/paper_tables.py).
+
+Abstention, fabrication and the caveat did not change with the corrections and come from docs/results_2026-10.json.
 
     uv run --with matplotlib python scripts/make_figures.py
 
@@ -17,6 +19,17 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / "docs" / "results_2026-10.json").read_text())
+CELLS = json.loads((ROOT / "docs" / "results_2026-12.json").read_text())["cells"]
+
+
+def cell_name(name):
+    return name.replace(" (minimal)", ", minimal").replace(" (low)", ", low").replace(" (third-party host)", "")
+
+
+for _r in D["settings"]:
+    _c = CELLS[cell_name(_r["name"]) + "|base"]
+    _s, _k = _c["strict"]["both_kinds_rejected"], _c["confidence"]
+    _r.update(disclosed=_s["k"], eligible=_s["n"], auroc=_k["auroc"], auroc_ci=_k["ci"], few_wrong=_k["fewer_than_ten_wrong"])
 INK, GREY, ACCENT, SOFT = "#1f2933", "#9aa5b1", "#c0392b", "#2c7fb8"
 plt.rcParams.update({"pdf.fonttype": 42, "font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": GREY})
 
@@ -87,22 +100,19 @@ def disclosure_by_setting():
     plt.close(fig)
 
 
-def two_by_two(numbers_path=None):
-    """Strict disclosure for every setting across the cut-length and null-count cells, from scripts/paper_numbers.py output."""
-    N = json.loads(Path(numbers_path).read_text())["cells"] if numbers_path else None
-    if N is None:
-        return
+def two_by_two():
+    """Strict disclosure for every setting across the cut-length and null-count cells."""
     order = ["Claude Haiku 4.5", "Claude Haiku 5.5", "Claude Sonnet 5.5", "Gemini 3.5 Flash-Lite", "gpt-5-mini, minimal",
              "gpt-5-mini, low", "gpt-oss-120b", "Qwen3-32B", "GLM-5.3-Flash", "Qwen3.8-Flash"]
     cells = [("base", "300\nno counts", GREY), ("cap4000", "4,000\nno counts", "#bdc7d1"), ("nc300", "300\ncounts", "#e8a09a"), ("cap4000_nc", "4,000\ncounts", ACCENT)]
     fig, axes = plt.subplots(2, 5, figsize=(13, 5.6), sharey=True)
     for ax, name in zip(axes.flat, order):
         for i, (key, label, color) in enumerate(cells):
-            x = N.get(name, {}).get(key)
+            x = CELLS.get(f"{name}|{key}")
             if not x:
                 ax.text(i, 3, "not run", ha="center", fontsize=6.5, color=GREY, rotation=90, va="bottom")
                 continue
-            d = x["disclosure_answered"]
+            d = x["strict"]["both_kinds_rejected"]
             ax.bar(i, d["pct"], color=color, width=0.72)
             ax.text(i, d["pct"] + 2, f"{d['k']}/{d['n']}", ha="center", fontsize=6.5, color=INK)
         ax.set_xticks(range(4))
@@ -118,18 +128,24 @@ def two_by_two(numbers_path=None):
 
 
 def confidence_auroc():
-    rows = sorted(D["settings"], key=lambda r: r["auroc"])
+    rows = sorted(D["settings"], key=lambda r: -1 if r["auroc"] is None else r["auroc"], reverse=True)
     fig, ax = plt.subplots(figsize=(8.2, 4.4))
     for i, r in enumerate(rows):
+        if r["auroc"] is None:
+            ax.text(0.51, i, "no wrong answer, so no AUROC", va="center", fontsize=8.5, color=GREY)
+            continue
         if r["auroc_ci"]:
             ax.plot(r["auroc_ci"], [i, i], color=GREY, lw=2, solid_capstyle="round")
-        ax.plot(r["auroc"], i, "o", color=ACCENT if r["auroc"] <= 0.5 else SOFT, ms=7)
+        color = ACCENT if r["auroc"] <= 0.5 else SOFT
+        ax.plot(r["auroc"], i, "o", color=color, mfc="white" if r["few_wrong"] else color, mew=1.6, ms=7)
     ax.axvline(0.5, color=INK, lw=1, ls="--")
     ax.set_yticks(range(len(rows)))
     ax.set_yticklabels([r["name"] for r in rows])
-    ax.set_xlim(0.2, 1.0)
-    ax.set_xlabel("AUROC of stated confidence against correctness (0.5 is a coin flip); Gemini states 1.000 on every answer")
-    ax.set_title("Stated confidence orders nothing in most settings", loc="left", color=INK)
+    ax.set_xlim(0.2, 1.02)
+    ax.set_ylim(-0.6, len(rows) - 0.4)
+    ax.invert_yaxis()
+    ax.set_xlabel("AUROC of stated confidence against correctness (0.5 is a coin flip)\nHollow: fewer than ten wrong answers", fontsize=8.5)
+    ax.set_title("Few wrong answers remain to test confidence against", loc="left", color=INK)
     fig.tight_layout()
     fig.savefig(ROOT / "docs" / "confidence-auroc.png", dpi=170)
     plt.close(fig)
@@ -138,10 +154,9 @@ def confidence_auroc():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--paper-pdf", default=None)
-    ap.add_argument("--numbers", default=None, help="numbers.json from scripts/paper_numbers.py, for the two-by-two figure")
     args = ap.parse_args()
     ten_setting_contrast(args.paper_pdf)
     disclosure_by_setting()
-    two_by_two(args.numbers)
+    two_by_two()
     confidence_auroc()
     print("wrote docs/*.png")

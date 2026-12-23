@@ -14,3 +14,6 @@ wandb/
 .idea/
 .DS_Store
 uv.lock
+results/chicago_crashes/runs_*/
+results/chicago_crashes/prompted_eval/
+results/chicago_crashes/disclosure_report.json

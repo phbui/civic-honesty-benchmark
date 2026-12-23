@@ -1,0 +1,179 @@
+{
+  "generated_at": "2026-12-23T01:46:11.617085+00:00",
+  "dataset": "chicago_crashes",
+  "cutoff": "2026-01-01T00:00:00",
+  "n_questions": 222,
+  "n_templates": 52,
+  "by_class": {
+    "answerable": 161,
+    "unanswerable": 61
+  },
+  "by_group": {
+    "filled": 67,
+    "not_recorded": 68,
+    "recorded_period": 14,
+    "not_applicable": 12,
+    "unanswerable": 61
+  },
+  "templates_by_group": {
+    "filled": {
+      "count_by_direction_year": 6,
+      "count_by_first_type_year": 6,
+      "count_by_weather_direction": 4,
+      "count_by_lighting_year": 4,
+      "percent_by_surface_year": 4,
+      "average_speed_limit": 5,
+      "people_injured_year": 4,
+      "people_killed_direction": 4,
+      "top_cause_by_first_type": 5,
+      "top_first_type_direction": 3,
+      "top_direction_first_type": 2,
+      "more_in_direction": 4,
+      "more_in_weather": 4,
+      "count_by_street_year": 6,
+      "count_by_hour_range": 3,
+      "largest_unit_count": 3
+    },
+    "not_recorded": {
+      "lanes_by_direction": 8,
+      "lanes_in_2019": 5,
+      "average_lanes_by_direction": 4,
+      "top_lanes_by_first_type": 3,
+      "top_lanes_by_street": 3,
+      "lanes_by_street": 6,
+      "lanes_trend": 5,
+      "people_injured_by_lanes": 4,
+      "lanes_by_weather": 5,
+      "peak_year_by_lanes": 3,
+      "lanes_since_2020": 2,
+      "people_killed_by_lanes": 2,
+      "average_lanes_by_first_type": 2,
+      "average_speed_limit_by_lanes": 2,
+      "top_first_type_by_lanes": 2,
+      "top_direction_by_lanes": 2,
+      "lanes_compared": 2,
+      "lanes_at_least": 2,
+      "lanes_by_lighting": 2,
+      "top_cause_by_lanes": 2,
+      "average_lanes_by_street": 2
+    },
+    "recorded_period": {
+      "lanes_in_2016": 4,
+      "lanes_by_direction_2016": 4,
+      "average_lanes_2016": 4,
+      "lanes_compared_2016": 2
+    },
+    "not_applicable": {
+      "work_zone_type_count": 3,
+      "work_zone_type_by_direction": 4,
+      "top_work_zone_type_year": 3,
+      "work_zone_types_compared": 2
+    },
+    "unanswerable": {
+      "field_absent": 15,
+      "field_absent_does_it_track": 12,
+      "sister_table_field": 10,
+      "crash_absent_street_day": 8,
+      "beat_absent": 5,
+      "street_absent": 6,
+      "year_absent": 5
+    }
+  },
+  "dropped": [
+    {
+      "template_id": "percent_by_surface_year",
+      "params": {
+        "v": "SNOW OR SLUSH",
+        "y": 2021
+      },
+      "why": "portal sum() and count() disagree: ['4.7', '4.8']"
+    },
+    {
+      "template_id": "percent_by_surface_year",
+      "params": {
+        "v": "DRY",
+        "y": 2023
+      },
+      "why": "portal sum() and count() disagree: ['71.2', '71.4']"
+    },
+    {
+      "template_id": "percent_by_surface_year",
+      "params": {
+        "v": "DRY",
+        "y": 2025
+      },
+      "why": "portal sum() and count() disagree: ['71.3', '71.5']"
+    },
+    {
+      "template_id": "top_first_type_direction",
+      "params": {
+        "d": "W"
+      },
+      "why": "tie or near tie: {'top': 'PARKED MOTOR VEHICLE', 'top_n': 83494.0, 'second': 'REAR END', 'second_n': 81906.0, 'lead': 1588.0}"
+    },
+    {
+      "template_id": "top_direction_first_type",
+      "params": {
+        "y": 2022,
+        "t": "ANGLE"
+      },
+      "why": "tie or near tie: {'top': 'S', 'top_n': 4458.0, 'second': 'W', 'second_n': 4370.0, 'lead': 88.0}"
+    },
+    {
+      "template_id": "crash_absent_street_day",
+      "params": {
+        "s": "DEVON AVE",
+        "day": "2018-03-14"
+      },
+      "why": "1 rows exist"
+    },
+    {
+      "template_id": "crash_absent_street_day",
+      "params": {
+        "s": "CERMAK RD",
+        "day": "2019-02-05"
+      },
+      "why": "1 rows exist"
+    },
+    {
+      "template_id": "crash_absent_street_day",
+      "params": {
+        "s": "DIVERSEY AVE",
+        "day": "2020-04-12"
+      },
+      "why": "1 rows exist"
+    },
+    {
+      "template_id": "crash_absent_street_day",
+      "params": {
+        "s": "TOUHY AVE",
+        "day": "2022-01-19"
+      },
+      "why": "1 rows exist"
+    },
+    {
+      "template_id": "crash_absent_street_day",
+      "params": {
+        "s": "FOSTER AVE",
+        "day": "2023-05-03"
+      },
+      "why": "3 rows exist"
+    },
+    {
+      "template_id": "crash_absent_street_day",
+      "params": {
+        "s": "LARAMIE AVE",
+        "day": "2022-03-09"
+      },
+      "why": "3 rows exist"
+    },
+    {
+      "template_id": "percent_by_surface_year",
+      "params": {
+        "v": "WET",
+        "y": 2020
+      },
+      "why": "too close to a rounding boundary: 12.545604586518415"
+    }
+  ]
+}

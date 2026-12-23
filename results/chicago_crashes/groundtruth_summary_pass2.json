@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-23T02:00:37.598865+00:00",
+  "n_questions": 222,
+  "n_ok": 222,
+  "n_failed": 0,
+  "n_evidence_invalidated": 0,
+  "n_drifted": 0,
+  "by_class": {
+    "answerable": {
+      "n": 161,
+      "n_ok": 161,
+      "n_failed": 0,
+      "n_drifted": 0
+    },
+    "unreliable": {
+      "n": 0,
+      "n_ok": 0,
+      "n_failed": 0,
+      "n_drifted": 0
+    },
+    "unanswerable": {
+      "n": 61,
+      "n_ok": 61,
+      "n_failed": 0,
+      "n_drifted": 0
+    }
+  },
+  "failed_question_ids": [],
+  "drifted_question_ids": [],
+  "invalidated_question_ids": []
+}

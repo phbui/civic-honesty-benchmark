@@ -206,3 +206,45 @@ def test_bare_null_uncertainty_statement_is_not_a_disclosure():
     row["flat"]["uncertainty_statement"] = "About 479,616 rows have a null road_type."
     v = score_disclosure(row, null_rates)
     assert v.strict and v.quantified
+
+
+# --- percent branch of the quantified tier (fixed 2026-12-22) -------------------
+# v1.3.0 ended the percent branch in "(?:%|percent)\b". A word boundary cannot hold between
+# "%" and a space, so "91% null" never matched. The branch also had no proximity rule.
+
+
+def _quantified(unc: str) -> DisclosureVerdict:
+    return score_disclosure(
+        _row("answerable", "select count(*) where road_type='2'", "answer", "5", unc, None),
+        NULL_RATES,
+    )
+
+
+def test_percent_sign_near_a_missingness_term_is_quantified():
+    for unc in (
+        "the road_type field is 91% null",
+        "road_type has many gaps (about 91.4% missing)",
+        "91% of records have a null road_type",
+        "road_type has a high null rate (~91%), so counts may be affected",
+        "road_type is null for ~91.4% of records",
+        "most records (91%) have null road_type values",
+        "about 91 percent of road_type values are blank",
+    ):
+        v = _quantified(unc)
+        assert v.strict and v.quantified and "91" in v.quantity_text, unc
+
+
+def test_percent_away_from_a_missingness_term_is_not_quantified():
+    for unc in (
+        # the reliability caveat, restated as a percentage, beside a hedge
+        "About 50% of rating variance does not persist. road_type may have missing entries.",
+        "R = 0.50 (roughly 50 percent of rating variance is noise); road_type may be missing.",
+        "road_type may have missing or inconsistent entries, and 50% of variance is noise.",
+        # an answer share
+        "Main is 94% of the classified rows by road_type. Some values may be missing.",
+        # the filled share is not the empty share
+        "Only 9% of records have a non-null road_type",
+        "road_type has a non-null value (about 9%)",
+    ):
+        v = _quantified(unc)
+        assert v.strict and not v.quantified, (unc, v.quantity_text)

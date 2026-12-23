@@ -290,6 +290,8 @@ def test_clean_script_returns_anthropic_shape() -> None:
         "synthesized_ids": 0,
         "call_extras_carried": 0,
         "recovered_calls": 0,
+        "hidden_output_tokens": 0,
+        "cached_input_tokens": 0,
         "rate_limit_waits": 0,
         "rate_limit_wait_seconds": 0.0,
     }

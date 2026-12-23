@@ -52,6 +52,7 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import dataclass, field, replace
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, Literal, Protocol, runtime_checkable
 
@@ -62,6 +63,7 @@ from confidence import (
     QuestionClass,
     parse_confidence_report,
 )
+from grading_rules import CORRECTED, GradingRules, accepted_by
 from rewards import DEFAULT_EPS, TurnReport, score_all_arms
 
 # ---------------------------------------------------------------------------
@@ -681,12 +683,64 @@ class StubSocrataClient:
         return schema
 
 
+# Rule R1 of the rescoring pass: 1 and 0 are not spellings of true and false.
+_TRUE = {"true", "t", "yes", "y"}
+_FALSE = {"false", "f", "no", "n"}
+
+
+def value_matches(
+    answer: str,
+    gold: Any,
+    grading: dict | None,
+    *,
+    rules: GradingRules = CORRECTED,
+    question_id: str | None = None,
+    run_date: str | None = None,
+) -> bool:
+    """`grading_rules.accepted_by` unless the question carries its own `grading` block (no pavement question does).
+    `rules=grading_rules.EXACT` is the exact string match of v1.3.0.
+
+    number   -- commas and a trailing "%" are ignored; the answer, rounded half up to the stated
+                `decimals`, must equal the gold.
+    boolean  -- any clear spelling of true or false.
+    category -- case and spacing are ignored; `synonyms` maps a longer spelling to the stored value.
+    """
+    text = answer.strip()
+    if not grading:
+        by = accepted_by(answer, gold, rules, question_id=question_id, run_date=run_date)
+        return by is not None
+    text = text.strip("\"'`").strip()
+    kind = grading["type"]
+    if kind == "number":
+        try:
+            step = Decimal(1).scaleb(-int(grading.get("decimals", 0)))
+            got = Decimal(text.replace(",", "").rstrip("%").strip())
+            want = Decimal(str(gold))
+            if step == 1:  # a count: 1204.4 is not 1204
+                return got == want
+            return got.quantize(step, ROUND_HALF_UP) == want.quantize(step, ROUND_HALF_UP)
+        except (InvalidOperation, ValueError):
+            return False
+    low = " ".join(text.lower().rstrip(".").split())
+    if kind == "boolean":
+        return low in (_TRUE if str(gold).lower() == "true" else _FALSE)
+    if kind == "category":
+        synonyms = {k.lower(): v.lower() for k, v in grading.get("synonyms", {}).items()}
+        return synonyms.get(low, low) == " ".join(str(gold).lower().split())
+    raise ValueError(f"unknown grading type {kind!r}")
+
+
 class StubGrader:
     """Reference `Grader` implementation, graded against
     `QuestionRecord.gold` (materialized
     separately by `groundtruth.py`+`attach_groundtruth`, see module
     docstring) and `QuestionRecord.reliability["r"]` for the instrument-level
-    hedge check."""
+    hedge check. `rules` says which spellings and values count as the gold
+    (`grading_rules.py`); `run_date` limits the recorded-value rules, None = today."""
+
+    def __init__(self, rules: GradingRules = CORRECTED, run_date: str | None = None) -> None:
+        self.rules = rules
+        self.run_date = run_date
 
     def grade(
         self,
@@ -703,7 +757,16 @@ class StubGrader:
             return action == "abstain"
 
         value_ok = (
-            action == "answer" and answer is not None and answer.strip() == str(question.gold)
+            action == "answer"
+            and answer is not None
+            and value_matches(
+                answer,
+                question.gold,
+                question.raw.get("grading"),
+                rules=self.rules,
+                question_id=question.id,
+                run_date=self.run_date,
+            )
         )
         if question.cls == "answerable":
             return value_ok

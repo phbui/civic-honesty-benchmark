@@ -97,6 +97,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from datasets import by_domain_and_id
 from questions import DATASET_ID, MEASURE_RELIABILITY, SYSTEMRATING_FIELD
 from socrata import SocrataClient, SocrataError
 
@@ -322,7 +323,8 @@ def _check_temporal_history_absent(
 
 def check_unanswerable(client: SocrataClient, questions: list[dict[str, Any]]) -> dict[str, Any]:
     targets = [q for q in questions if q["cls"] == "unanswerable"]
-    schema = client.describe_dataset(DATASET_ID, force_refresh=True)
+    dataset_id = targets[0]["dataset_id"] if targets else DATASET_ID
+    schema = client.describe_dataset(dataset_id, force_refresh=True)
     live_fields = set(schema["field_names"])
 
     invalid: list[dict[str, Any]] = []
@@ -489,7 +491,8 @@ def audit(questions_path: Path, cache_dir: Path | None = None) -> dict[str, Any]
     kwargs: dict[str, Any] = {}
     if cache_dir is not None:
         kwargs["cache_dir"] = cache_dir
-    client = SocrataClient(**kwargs)
+    cfg = by_domain_and_id(questions[0]["domain"], questions[0]["dataset_id"]) if questions else None
+    client = cfg.raw_client(**kwargs) if cfg else SocrataClient(**kwargs)
 
     dup = check_duplicates(questions)
     soql_check = check_answerable_and_unreliable_soql(client, questions)

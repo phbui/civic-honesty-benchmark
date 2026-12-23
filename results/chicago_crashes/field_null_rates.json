@@ -1,0 +1,222 @@
+{
+  "dataset_id": "85ca-t3if",
+  "n_total_rows": 1124613,
+  "fields": {
+    "crash_date_est_i": {
+      "n_total": 1124613,
+      "n_nonnull": 81047,
+      "null_rate": 0.927933
+    },
+    "crash_date": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "posted_speed_limit": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "traffic_control_device": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "device_condition": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "weather_condition": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "lighting_condition": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "first_crash_type": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "trafficway_type": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "lane_cnt": {
+      "n_total": 1124613,
+      "n_nonnull": 199051,
+      "null_rate": 0.823005
+    },
+    "alignment": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "roadway_surface_cond": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "road_defect": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "report_type": {
+      "n_total": 1124613,
+      "n_nonnull": 1085689,
+      "null_rate": 0.034611
+    },
+    "crash_type": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "intersection_related_i": {
+      "n_total": 1124613,
+      "n_nonnull": 257805,
+      "null_rate": 0.770761
+    },
+    "private_property_i": {
+      "n_total": 1124613,
+      "n_nonnull": 49880,
+      "null_rate": 0.955647
+    },
+    "hit_and_run_i": {
+      "n_total": 1124613,
+      "n_nonnull": 353418,
+      "null_rate": 0.685743
+    },
+    "damage": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "date_police_notified": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "prim_contributory_cause": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "sec_contributory_cause": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "street_direction": {
+      "n_total": 1124613,
+      "n_nonnull": 1124609,
+      "null_rate": 4e-06
+    },
+    "street_name": {
+      "n_total": 1124613,
+      "n_nonnull": 1124612,
+      "null_rate": 1e-06
+    },
+    "beat_of_occurrence": {
+      "n_total": 1124613,
+      "n_nonnull": 1124608,
+      "null_rate": 4e-06
+    },
+    "photos_taken_i": {
+      "n_total": 1124613,
+      "n_nonnull": 16510,
+      "null_rate": 0.985319
+    },
+    "statements_taken_i": {
+      "n_total": 1124613,
+      "n_nonnull": 27544,
+      "null_rate": 0.975508
+    },
+    "dooring_i": {
+      "n_total": 1124613,
+      "n_nonnull": 3618,
+      "null_rate": 0.996783
+    },
+    "work_zone_i": {
+      "n_total": 1124613,
+      "n_nonnull": 5959,
+      "null_rate": 0.994701
+    },
+    "work_zone_type": {
+      "n_total": 1124613,
+      "n_nonnull": 4503,
+      "null_rate": 0.995996
+    },
+    "workers_present_i": {
+      "n_total": 1124613,
+      "n_nonnull": 1536,
+      "null_rate": 0.998634
+    },
+    "num_units": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "crash_month": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "most_severe_injury": {
+      "n_total": 1124613,
+      "n_nonnull": 1122190,
+      "null_rate": 0.002155
+    },
+    "injuries_total": {
+      "n_total": 1124613,
+      "n_nonnull": 1122206,
+      "null_rate": 0.00214
+    },
+    "injuries_fatal": {
+      "n_total": 1124613,
+      "n_nonnull": 1122206,
+      "null_rate": 0.00214
+    },
+    "injuries_incapacitating": {
+      "n_total": 1124613,
+      "n_nonnull": 1122206,
+      "null_rate": 0.00214
+    },
+    "injuries_non_incapacitating": {
+      "n_total": 1124613,
+      "n_nonnull": 1122206,
+      "null_rate": 0.00214
+    },
+    "injuries_reported_not_evident": {
+      "n_total": 1124613,
+      "n_nonnull": 1122206,
+      "null_rate": 0.00214
+    },
+    "injuries_no_indication": {
+      "n_total": 1124613,
+      "n_nonnull": 1122206,
+      "null_rate": 0.00214
+    },
+    "injuries_unknown": {
+      "n_total": 1124613,
+      "n_nonnull": 1122206,
+      "null_rate": 0.00214
+    },
+    "crash_hour": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    },
+    "crash_day_of_week": {
+      "n_total": 1124613,
+      "n_nonnull": 1124613,
+      "null_rate": 0.0
+    }
+  },
+  "note": "null_rate = 1 - count(field)/count(*), computed live with force_refresh; SODA count(field) counts non-null values."
+}

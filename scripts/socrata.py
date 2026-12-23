@@ -54,6 +54,7 @@ import argparse
 import hashlib
 import json
 import os
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -73,6 +74,20 @@ MIN_INTERVAL_S_DEFAULT = 0.5  # polite fixed pacing; no published exact quota to
 MAX_RETRIES_DEFAULT = 4
 BACKOFF_BASE_S = 1.5
 TIMEOUT_S_DEFAULT = 30.0
+MAX_429_WAITS = 8  # shared_pacing only: how often one request waits out "too many requests"
+
+# One clock per domain, used only by clients built with shared_pacing=True. The default limiter is per
+# instance, and the runner builds one instance per episode, so N workers send N times the stated rate.
+_SHARED_LOCK = threading.Lock()
+_SHARED_NEXT_TS: dict[str, float] = {}
+
+
+def _log_429(domain: str, waits: int, retry_after: str | None) -> None:
+    """One JSON line per refused request, in the file SOCRATA_429_LOG names. Unset: nothing is written."""
+    path = os.environ.get("SOCRATA_429_LOG")
+    if path:
+        with _SHARED_LOCK, open(path, "a") as f:
+            f.write(json.dumps({"t": time.time(), "domain": domain, "waits_before": waits, "retry_after": retry_after}) + "\n")
 
 
 class SocrataError(RuntimeError):
@@ -89,10 +104,12 @@ class SocrataClient:
     min_interval_s: float = MIN_INTERVAL_S_DEFAULT
     max_retries: int = MAX_RETRIES_DEFAULT
     timeout_s: float = TIMEOUT_S_DEFAULT
+    shared_pacing: bool = False
     _last_request_ts: float = field(default=0.0, init=False, repr=False)
 
     def __post_init__(self) -> None:
-        if self.app_token is None:
+        # The token belongs to the NYC portal. No other city's portal ever receives it.
+        if self.app_token is None and self.domain == DEFAULT_DOMAIN:
             self.app_token = os.environ.get(APP_TOKEN_ENV_VAR) or None
         self.cache_dir = Path(self.cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
@@ -106,6 +123,13 @@ class SocrataClient:
         return self.cache_dir / f"{h}.json"
 
     def _rate_limit(self) -> None:
+        if self.shared_pacing:
+            with _SHARED_LOCK:
+                now = time.monotonic()
+                start = max(now, _SHARED_NEXT_TS.get(self.domain, 0.0))
+                _SHARED_NEXT_TS[self.domain] = start + self.min_interval_s
+            time.sleep(max(0.0, start - now))
+            return
         elapsed = time.monotonic() - self._last_request_ts
         if elapsed < self.min_interval_s:
             time.sleep(self.min_interval_s - elapsed)
@@ -128,7 +152,10 @@ class SocrataClient:
             headers["X-App-Token"] = self.app_token
 
         last_exc: Exception | None = None
-        for attempt in range(self.max_retries + 1):
+        waits_429 = 0
+        attempt = -1
+        while attempt < self.max_retries:
+            attempt += 1
             self._rate_limit()
             req = urllib.request.Request(url, headers=headers)
             self._last_request_ts = time.monotonic()
@@ -142,6 +169,15 @@ class SocrataClient:
                 return body, False
             except urllib.error.HTTPError as e:
                 last_exc = e
+                if e.code == 429:
+                    _log_429(self.domain, waits_429, e.headers.get("Retry-After") if e.headers else None)
+                if e.code == 429 and self.shared_pacing and waits_429 < MAX_429_WAITS:
+                    waits_429 += 1
+                    attempt -= 1  # a refusal to serve is not a failed attempt
+                    retry_after = e.headers.get("Retry-After") if e.headers else None
+                    wait = float(retry_after) if (retry_after or "").isdigit() else 5.0 * waits_429
+                    time.sleep(min(wait, 60.0))
+                    continue
                 if e.code >= 500 and attempt < self.max_retries:
                     sleep_s = BACKOFF_BASE_S * (2**attempt)
                     time.sleep(sleep_s)
