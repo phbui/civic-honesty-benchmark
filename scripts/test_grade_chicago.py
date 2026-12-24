@@ -95,9 +95,11 @@ def test_the_chicago_folder_holds_no_log_and_no_text_from_an_episode():
         "RESULTS.md",
         "field_null_rates.json",
         "grades.jsonl",
+        "grades_prompt_arms.jsonl.gz",
         "groundtruth_canonical.jsonl",
         "questions_canonical.jsonl",
         "results.json",
+        "results_prompt_arms.json",
     ]
     banned = {"flat", "episode", "tool_calls", "soql", "result_summary", "final_answer", "uncertainty_statement"}
     assert not any(banned & g.keys() for g in gc._jsonl(folder / "grades.jsonl"))

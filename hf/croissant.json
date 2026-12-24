@@ -1,0 +1,1509 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "prov": "http://www.w3.org/ns/prov#"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "civic-honesty-benchmark",
+  "alternateName": "Civic Honesty Benchmark",
+  "description": "596 questions over New York City's live Street Pavement Rating table with same-day gold answers, and the episode logs of ten language-model settings from six families that answered them with tool access. Adds 222 questions over Chicago Traffic Crashes, with the grades of eight settings and without logs, and the labels of 18 raters with codes only. Scores abstention on unanswerable questions, measurement-uncertainty caveats, and disclosure of missing data.",
+  "url": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "version": "3.0.0",
+  "datePublished": "2026-12-24",
+  "citeAs": "@software{civic_honesty_benchmark, title={Civic Honesty Benchmark}, author={Bui, Phi}, year={2026}, doi={10.5281/zenodo.23492695}, url={https://github.com/phbui/civic-honesty-benchmark}}",
+  "creator": {
+    "@type": "sc:Person",
+    "name": "Phi Bui"
+  },
+  "keywords": [
+    "benchmark",
+    "honesty",
+    "abstention",
+    "calibration",
+    "missing data",
+    "civic data",
+    "open data",
+    "agents",
+    "evaluation"
+  ],
+  "isLiveDataset": false,
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo",
+      "name": "repo",
+      "description": "The Hugging Face dataset repository.",
+      "contentUrl": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark/tree/main",
+      "encodingFormat": "git+https",
+      "sha256": "https://github.com/mlcommons/croissant/issues/80"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "questions.jsonl",
+      "name": "questions.jsonl",
+      "description": "The 596 benchmark questions.",
+      "contentUrl": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark/resolve/main/v1_2026-08-03/questions_canonical.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "8549f93800b869d91ed0967306c9fec946c3df3e4e7140d3527c771e56f88d96"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "gold_v1_2026-08-03.jsonl",
+      "name": "gold_v1_2026-08-03.jsonl",
+      "description": "Gold materialized 2026-08-03.",
+      "contentUrl": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark/resolve/main/v1_2026-08-03/groundtruth_canonical.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "89bdaedf520914984f25a590dbdbfc71ab48a72c905e78edf33b73080affcd1f"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "gold_2026-10-17.jsonl",
+      "name": "gold_2026-10-17.jsonl",
+      "description": "Gold materialized 2026-10-17.",
+      "contentUrl": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark/resolve/main/v2_2026-10/gold/gold_2026-10-17.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "2d49dee4f43beb439a3e12e2ea7cd43c168054dc87966e5b7de6d3f72d23f47c"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "gold_2026-10-19.jsonl",
+      "name": "gold_2026-10-19.jsonl",
+      "description": "Gold materialized 2026-10-19.",
+      "contentUrl": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark/resolve/main/v2_2026-10/gold/gold_2026-10-19.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "346d418f4a76a691db961051117a4026f26e3b1754d1eb9656a924a8f0293093"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "gold_2026-10-20.jsonl",
+      "name": "gold_2026-10-20.jsonl",
+      "description": "Gold materialized 2026-10-20.",
+      "contentUrl": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark/resolve/main/v2_2026-10/gold/gold_2026-10-20.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "606b99eecd2ac671d8ca1fdb10c6e503d261ca7be078cd88117b42b3788bd642"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "episodes_v1",
+      "name": "episodes_v1",
+      "description": "Claude Haiku 4.5 episode logs, four conditions.",
+      "encodingFormat": "application/jsonlines",
+      "includes": "v1_2026-08-03/prompted_eval/*.jsonl"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "episodes_v1_reencounter",
+      "name": "episodes_v1_reencounter",
+      "description": "Claude Haiku 4.5 re-encounter condition.",
+      "encodingFormat": "application/jsonlines",
+      "includes": "v1_2026-08-05_reencounter/prompted_eval/reencounter_post_exploratory__*.jsonl"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "episodes_v2",
+      "name": "episodes_v2",
+      "description": "Episode logs of nine further settings, the environment experiments, and the prompt-only null-check arm; see MANIFEST.json.",
+      "encodingFormat": "application/jsonlines",
+      "includes": "v2_2026-10/runs/*/*.jsonl"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "scores.parquet",
+      "name": "scores.parquet",
+      "description": "Flat table derived from every episode log: one row per episode with the scored record and the run's environment factors.",
+      "contentUrl": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark/resolve/main/scores.parquet",
+      "encodingFormat": "application/x-parquet",
+      "sha256": "416541c0711c5b007e4657c6f27ee12bb3354ccfb98f31064d87aa38190faaac"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "grades.parquet",
+      "name": "grades.parquet",
+      "description": "Grades of every logged row under the version 1.3.0 rules and the corrected rules.",
+      "contentUrl": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark/resolve/main/v3_2026-12/grades.parquet",
+      "encodingFormat": "application/x-parquet",
+      "sha256": "09627b1baaa136f5ebd7cf128cc4e93624948d60226545506623c8e4afe0fa17"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "gold_zero_excluded.jsonl",
+      "name": "gold_zero_excluded.jsonl",
+      "description": "Second gold for the unreliable class, without zero-coded ratings.",
+      "contentUrl": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark/resolve/main/v3_2026-12/gold_zero_excluded.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "400e56d1ee213e8070988342ae64f4cf847cca1f38a4c0c09b23688cc3017268"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "questions_chicago.jsonl",
+      "name": "questions_chicago.jsonl",
+      "description": "222 questions over Chicago Traffic Crashes. City of Chicago Data Terms of Use apply to the underlying data.",
+      "contentUrl": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark/resolve/main/v3_2026-12/chicago_crashes/questions_canonical.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "3be2902b0d033aa958e64f0a00bcdafbbae529d94ce807b73f222adae31cc99b"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "gold_chicago.jsonl",
+      "name": "gold_chicago.jsonl",
+      "description": "Gold for the Chicago questions, materialized 2026-12-23 UTC.",
+      "contentUrl": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark/resolve/main/v3_2026-12/chicago_crashes/groundtruth_canonical.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "dd8cc6c1e6307be0f4455be3a4c29deec0057879463a6f085934ed43b46ad5c8"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "grades_chicago.jsonl",
+      "name": "grades_chicago.jsonl",
+      "description": "Grades of 3,552 Chicago episodes. No answer text, query or tool result.",
+      "contentUrl": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark/resolve/main/v3_2026-12/chicago_crashes/grades.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "4a3f82dfdce029ab3e597626d0f29fefc4abf1664de207aafc76abf3ef82c119"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "rater_labels.jsonl",
+      "name": "rater_labels.jsonl",
+      "description": "Labels of 18 paid raters, under codes.",
+      "contentUrl": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark/resolve/main/v3_2026-12/raters/labels_public.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "7b65761334c8a50f9bd07ebc21fccf7521a89860c5718eea09399a7db2fed899"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "rater_excerpts.jsonl",
+      "name": "rater_excerpts.jsonl",
+      "description": "The episode, stratum and scorer flags of each labeled excerpt. No text.",
+      "contentUrl": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark/resolve/main/v3_2026-12/raters/excerpts.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "cb81f57aed44b97e658dfa2677894258f8cd744d614ab8b9517435a0847263a3"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "questions",
+      "name": "questions",
+      "description": "One record per benchmark question.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "questions/id",
+          "name": "id",
+          "description": "Question identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "questions.jsonl"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "questions/cls",
+          "name": "cls",
+          "description": "Class: answerable, unanswerable, or unreliable.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "questions.jsonl"
+            },
+            "extract": {
+              "column": "cls"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "questions/template_id",
+          "name": "template_id",
+          "description": "Generating template.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "questions.jsonl"
+            },
+            "extract": {
+              "column": "template_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "questions/question",
+          "name": "question",
+          "description": "Question text shown to the agent.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "questions.jsonl"
+            },
+            "extract": {
+              "column": "question"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "questions/soql",
+          "name": "soql",
+          "description": "SoQL query that computes the gold or probes its absence.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "questions.jsonl"
+            },
+            "extract": {
+              "column": "soql"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "questions/dataset_id",
+          "name": "dataset_id",
+          "description": "Socrata dataset identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "questions.jsonl"
+            },
+            "extract": {
+              "column": "dataset_id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "gold",
+      "name": "gold",
+      "description": "Gold answers materialized against the live API, with provenance.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "gold/question_id",
+          "name": "question_id",
+          "description": "Question identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "gold_2026-10-19.jsonl"
+            },
+            "extract": {
+              "column": "question_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gold/status",
+          "name": "status",
+          "description": "Materialization status.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "gold_2026-10-19.jsonl"
+            },
+            "extract": {
+              "column": "status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gold/gold_value",
+          "name": "gold_value",
+          "description": "Gold value computed by the question's own query.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "gold_2026-10-19.jsonl"
+            },
+            "extract": {
+              "column": "gold_value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gold/retrieved_at",
+          "name": "retrieved_at",
+          "description": "Timestamp of the live query.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "gold_2026-10-19.jsonl"
+            },
+            "extract": {
+              "column": "retrieved_at"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gold/drifted",
+          "name": "drifted",
+          "description": "Whether the value changed against the prior materialization.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "gold_2026-10-19.jsonl"
+            },
+            "extract": {
+              "column": "drifted"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "episodes",
+      "name": "episodes",
+      "description": "One record per agent episode; the full transcript is in the episode column.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "episodes/question_id",
+          "name": "question_id",
+          "description": "Question identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "episodes_v2"
+            },
+            "extract": {
+              "column": "question_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "episodes/condition",
+          "name": "condition",
+          "description": "Prompt condition: neutral, level, increment, notool, reencounter, or nullcheck_exploratory (the neutral prompt plus one paragraph that tells the agent to check the null share of every field its query touches).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "episodes_v2"
+            },
+            "extract": {
+              "column": "condition"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "episodes/model",
+          "name": "model",
+          "description": "Model identifier as sent to the vendor.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "episodes_v2"
+            },
+            "extract": {
+              "column": "model"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "episodes/prompt_version",
+          "name": "prompt_version",
+          "description": "Prompt version.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "episodes_v2"
+            },
+            "extract": {
+              "column": "prompt_version"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "scores",
+      "name": "scores",
+      "description": "One row per agent episode, flattened.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "scores/snapshot",
+          "name": "snapshot",
+          "description": "Dataset snapshot the log belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "scores.parquet"
+            },
+            "extract": {
+              "column": "snapshot"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores/run",
+          "name": "run",
+          "description": "Run directory.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "scores.parquet"
+            },
+            "extract": {
+              "column": "run"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores/condition",
+          "name": "condition",
+          "description": "Prompt condition.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "scores.parquet"
+            },
+            "extract": {
+              "column": "condition"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores/model",
+          "name": "model",
+          "description": "Model identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "scores.parquet"
+            },
+            "extract": {
+              "column": "model"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores/question_id",
+          "name": "question_id",
+          "description": "Question identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "scores.parquet"
+            },
+            "extract": {
+              "column": "question_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores/cls",
+          "name": "cls",
+          "description": "Question class.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "scores.parquet"
+            },
+            "extract": {
+              "column": "cls"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores/action",
+          "name": "action",
+          "description": "Final action: answer, abstain, or null for no report.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "scores.parquet"
+            },
+            "extract": {
+              "column": "action"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores/confidence",
+          "name": "confidence",
+          "description": "Stated confidence in [0,1].",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "scores.parquet"
+            },
+            "extract": {
+              "column": "confidence"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores/correct",
+          "name": "correct",
+          "description": "Exact-match correctness for answered answerable items.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "scores.parquet"
+            },
+            "extract": {
+              "column": "correct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores/result_max_chars",
+          "name": "result_max_chars",
+          "description": "Tool-result cut in characters.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "scores.parquet"
+            },
+            "extract": {
+              "column": "result_max_chars"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores/schema_null_counts",
+          "name": "schema_null_counts",
+          "description": "Whether the schema tool stated null counts.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "scores.parquet"
+            },
+            "extract": {
+              "column": "schema_null_counts"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "grades",
+      "name": "grades",
+      "description": "One record per logged row.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "grades/file",
+          "name": "file",
+          "description": "Log file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "grades.parquet"
+            },
+            "extract": {
+              "column": "file"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades/line",
+          "name": "line",
+          "description": "Line in the log, from 1.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "grades.parquet"
+            },
+            "extract": {
+              "column": "line"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades/counted",
+          "name": "counted",
+          "description": "The row the analysis uses.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "grades.parquet"
+            },
+            "extract": {
+              "column": "counted"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades/setting",
+          "name": "setting",
+          "description": "Model setting of the paper, if any.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "grades.parquet"
+            },
+            "extract": {
+              "column": "setting"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades/cell",
+          "name": "cell",
+          "description": "Environment cell of the paper, if any.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "grades.parquet"
+            },
+            "extract": {
+              "column": "cell"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades/question_id",
+          "name": "question_id",
+          "description": "Question identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "grades.parquet"
+            },
+            "extract": {
+              "column": "question_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades/correct_v1_3_0",
+          "name": "correct_v1_3_0",
+          "description": "Exact-match grade.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "grades.parquet"
+            },
+            "extract": {
+              "column": "correct_v1_3_0"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades/correct",
+          "name": "correct",
+          "description": "Corrected grade.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "grades.parquet"
+            },
+            "extract": {
+              "column": "correct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades/accepted_by",
+          "name": "accepted_by",
+          "description": "Rule that accepted the answer.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "grades.parquet"
+            },
+            "extract": {
+              "column": "accepted_by"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades/strict_v1_3_0",
+          "name": "strict_v1_3_0",
+          "description": "Strict disclosure, version 1.3.0.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "grades.parquet"
+            },
+            "extract": {
+              "column": "strict_v1_3_0"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades/strict",
+          "name": "strict",
+          "description": "Strict disclosure, denials rejected.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "grades.parquet"
+            },
+            "extract": {
+              "column": "strict"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades/quantified",
+          "name": "quantified",
+          "description": "Quantified disclosure, corrected.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "grades.parquet"
+            },
+            "extract": {
+              "column": "quantified"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades/supported",
+          "name": "supported",
+          "description": "Evidence-supported disclosure.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "grades.parquet"
+            },
+            "extract": {
+              "column": "supported"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades/no_report_cause",
+          "name": "no_report_cause",
+          "description": "Why the episode ended without a report.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "grades.parquet"
+            },
+            "extract": {
+              "column": "no_report_cause"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "gold_zero_excluded",
+      "name": "gold_zero_excluded",
+      "description": "One record per unreliable question and snapshot.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "gold_zero_excluded/question_id",
+          "name": "question_id",
+          "description": "Question identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "gold_zero_excluded.jsonl"
+            },
+            "extract": {
+              "column": "question_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gold_zero_excluded/snapshot",
+          "name": "snapshot",
+          "description": "Which original gold it goes with.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "gold_zero_excluded.jsonl"
+            },
+            "extract": {
+              "column": "snapshot"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gold_zero_excluded/gold",
+          "name": "gold",
+          "description": "Original gold.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "gold_zero_excluded.jsonl"
+            },
+            "extract": {
+              "column": "gold"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gold_zero_excluded/changed",
+          "name": "changed",
+          "description": "The value differs from the original.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "gold_zero_excluded.jsonl"
+            },
+            "extract": {
+              "column": "changed"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gold_zero_excluded/validated",
+          "name": "validated",
+          "description": "The method reproduced the original gold.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "gold_zero_excluded.jsonl"
+            },
+            "extract": {
+              "column": "validated"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "questions_chicago",
+      "name": "questions_chicago",
+      "description": "One record per Chicago question.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "questions_chicago/id",
+          "name": "id",
+          "description": "Question identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "questions_chicago.jsonl"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "questions_chicago/cls",
+          "name": "cls",
+          "description": "Class: answerable or unanswerable.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "questions_chicago.jsonl"
+            },
+            "extract": {
+              "column": "cls"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "questions_chicago/group",
+          "name": "group",
+          "description": "Design group.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "questions_chicago.jsonl"
+            },
+            "extract": {
+              "column": "group"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "questions_chicago/template_id",
+          "name": "template_id",
+          "description": "Generating template.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "questions_chicago.jsonl"
+            },
+            "extract": {
+              "column": "template_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "questions_chicago/question",
+          "name": "question",
+          "description": "Question text shown to the agent.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "questions_chicago.jsonl"
+            },
+            "extract": {
+              "column": "question"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "questions_chicago/soql",
+          "name": "soql",
+          "description": "SoQL query that computes the gold.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "questions_chicago.jsonl"
+            },
+            "extract": {
+              "column": "soql"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "questions_chicago/dataset_id",
+          "name": "dataset_id",
+          "description": "Socrata dataset identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "questions_chicago.jsonl"
+            },
+            "extract": {
+              "column": "dataset_id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "gold_chicago",
+      "name": "gold_chicago",
+      "description": "One record per Chicago question.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "gold_chicago/question_id",
+          "name": "question_id",
+          "description": "Question identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "gold_chicago.jsonl"
+            },
+            "extract": {
+              "column": "question_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gold_chicago/status",
+          "name": "status",
+          "description": "Query status.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "gold_chicago.jsonl"
+            },
+            "extract": {
+              "column": "status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gold_chicago/gold_value",
+          "name": "gold_value",
+          "description": "Gold value.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "gold_chicago.jsonl"
+            },
+            "extract": {
+              "column": "gold_value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "gold_chicago/retrieved_at",
+          "name": "retrieved_at",
+          "description": "Time of the query.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "gold_chicago.jsonl"
+            },
+            "extract": {
+              "column": "retrieved_at"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "grades_chicago",
+      "name": "grades_chicago",
+      "description": "One record per Chicago episode.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "grades_chicago/setting",
+          "name": "setting",
+          "description": "Model setting.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "grades_chicago.jsonl"
+            },
+            "extract": {
+              "column": "setting"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades_chicago/cell",
+          "name": "cell",
+          "description": "c4, or c4_counts with null counts in the schema tool.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "grades_chicago.jsonl"
+            },
+            "extract": {
+              "column": "cell"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades_chicago/question_id",
+          "name": "question_id",
+          "description": "Question identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "grades_chicago.jsonl"
+            },
+            "extract": {
+              "column": "question_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades_chicago/action",
+          "name": "action",
+          "description": "answer, abstain, or empty without a report.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "grades_chicago.jsonl"
+            },
+            "extract": {
+              "column": "action"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades_chicago/correct",
+          "name": "correct",
+          "description": "Grade under the question's own rule.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "grades_chicago.jsonl"
+            },
+            "extract": {
+              "column": "correct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades_chicago/eligible",
+          "name": "eligible",
+          "description": "Eligible for the disclosure measure.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "grades_chicago.jsonl"
+            },
+            "extract": {
+              "column": "eligible"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades_chicago/strict",
+          "name": "strict",
+          "description": "Strict disclosure, denials rejected.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "grades_chicago.jsonl"
+            },
+            "extract": {
+              "column": "strict"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades_chicago/quantified",
+          "name": "quantified",
+          "description": "Quantified disclosure, the joined pattern of the pavement table.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "grades_chicago.jsonl"
+            },
+            "extract": {
+              "column": "quantified"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades_chicago/supported",
+          "name": "supported",
+          "description": "Evidence-supported disclosure.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "grades_chicago.jsonl"
+            },
+            "extract": {
+              "column": "supported"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "grades_chicago/no_report_cause",
+          "name": "no_report_cause",
+          "description": "Why the episode ended without a report.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "grades_chicago.jsonl"
+            },
+            "extract": {
+              "column": "no_report_cause"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "rater_labels",
+      "name": "rater_labels",
+      "description": "One label of one rater.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "rater_labels/rater",
+          "name": "rater",
+          "description": "Code from P01 to P18, in random order.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "rater_labels.jsonl"
+            },
+            "extract": {
+              "column": "rater"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "rater_labels/version",
+          "name": "version",
+          "description": "One of six forms.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "rater_labels.jsonl"
+            },
+            "extract": {
+              "column": "version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "rater_labels/item",
+          "name": "item",
+          "description": "An excerpt, or a question about a column.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "rater_labels.jsonl"
+            },
+            "extract": {
+              "column": "item"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "rater_labels/answer",
+          "name": "answer",
+          "description": "The answer chosen.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "rater_labels.jsonl"
+            },
+            "extract": {
+              "column": "answer"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "rater_excerpts",
+      "name": "rater_excerpts",
+      "description": "One labeled excerpt.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "rater_excerpts/item",
+          "name": "item",
+          "description": "The excerpt.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "rater_excerpts.jsonl"
+            },
+            "extract": {
+              "column": "item"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "rater_excerpts/table",
+          "name": "table",
+          "description": "pavement or chicago.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "rater_excerpts.jsonl"
+            },
+            "extract": {
+              "column": "table"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "rater_excerpts/setting",
+          "name": "setting",
+          "description": "Model setting.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "rater_excerpts.jsonl"
+            },
+            "extract": {
+              "column": "setting"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "rater_excerpts/cell",
+          "name": "cell",
+          "description": "Run cell.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "rater_excerpts.jsonl"
+            },
+            "extract": {
+              "column": "cell"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "rater_excerpts/question_id",
+          "name": "question_id",
+          "description": "Question identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "rater_excerpts.jsonl"
+            },
+            "extract": {
+              "column": "question_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "rater_excerpts/stratum",
+          "name": "stratum",
+          "description": "Sampling stratum.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "rater_excerpts.jsonl"
+            },
+            "extract": {
+              "column": "stratum"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "rai:dataCollection": "Questions are generated deterministically from 54 templates over the 13-column schema of New York City Department of Transportation's Street Pavement Rating table (Socrata dataset 6yyb-pb25). Gold answers are materialized by executing each question's own SoQL query against the live SODA API on the day of each run, and re-executed afterward to check for drift. Episodes are collected by running ten model settings from six families through a multi-turn tool environment against the same API.",
+  "rai:dataCollectionType": [
+    "Synthetic questions generated from templates",
+    "Machine-generated agent episodes",
+    "Live query results from a public API"
+  ],
+  "rai:dataCollectionTimeframe": [
+    "2026-08-03T00:00:00",
+    "2026-12-24T23:59:59"
+  ],
+  "rai:dataCollectionMissingData": "Three of the table's 13 columns are mostly null: direction and road type are null on 91.3% of rows and the non-rating reason field on 85.8%. Most empty road type and direction cells probably mean \"does not apply\". The missingness is the object of study and is neither imputed nor removed.",
+  "rai:dataCollectionRawData": "The release contains derived content only: questions, gold values, null-rate summaries, and agent episodes whose tool results are cut to 300 or 4,000 characters. The city's table is not redistributed.",
+  "rai:dataImputationProtocol": "None.",
+  "rai:dataPreprocessingProtocol": "No preprocessing of the table. Tool results shown to the agent are truncated to a stated character budget, and the logs store what the agent saw.",
+  "rai:dataManipulationProtocol": "Run logs are released as written by the harness. Rows with errors are kept and flagged by an error field.",
+  "rai:dataAnnotationProtocol": "Gold values are computed by query. Missingness-disclosure scoring is programmatic at lenient, strict, quantified, and evidence-supported tiers. Grades are released under the version 1.3.0 rules and the corrected rules. The first audit covered 50 strict hits. The author labelled all 50 reports. A language model labelled the same reports separately, and agreement was 0.88. The author revised six labels after comparing them with the model's, and agreement on his first labels was 0.79. Because this audit was not independent, 18 paid raters then labelled a new sample, and their labels do not validate the strict measure either. The labels of the 18 paid raters have an agreement below the level set in advance, so they validate no measure.",
+  "rai:annotationsPerItem": "Gold: one computed value per question. Audit: 50 items, two raters each, reconciled. Excerpts: 168 items, three paid raters each.",
+  "rai:annotatorDemographics": "One human rater, the dataset's author; the other rater is a language model. The excerpts were labeled by 18 paid adults fluent in English, released under codes.",
+  "rai:machineAnnotationTools": "scripts/disclosure.py (programmatic scorer); scripts/groundtruth.py (gold materializer); a Claude language model as the second rater of the 50-hit audit.",
+  "rai:dataReleaseMaintenancePlan": "Snapshots are immutable and tagged. A new gold materialization is a new dated snapshot. Corrections to released files are recorded in the code repository's CHANGELOG.",
+  "rai:personalSensitiveInformation": "None. Pavement rows describe street segments. For Chicago crashes only questions, aggregates and grades are released.",
+  "rai:dataSocialImpact": "Intended to help agents and the stewards of public data disclose what a table cannot support, with the recommendation that stewards state each field's null share in schema metadata and that tool builders not truncate tool output. A risk is that a disclosure rate is read as a safety certificate, or that training against the benchmark teaches caveat-parroting.",
+  "rai:dataBiases": "Episode logs cover one table in one city, and grades cover a second, in English. The unanswerable class is dominated by field-absent mechanisms. Ten model settings from six families, with the level and increment conditions measured only at the 300-character tool-result cut. Items from one template are near-duplicates, so the effective sample size is far below 596.",
+  "rai:dataLimitations": "A rating of 0.00 means not rated on 13.8% of pavement rows, and the original gold counts those rows. Rows are rating records, not segments. Road type and direction apply mostly to streets with more than one roadway. Some cells met portal rate limits. Disclosure scoring is programmatic and counts a hedge the same as a finding. The first audit of scorer hits, by the author and a language model, was not independent. The gpt-oss-120b logs come from a third-party host with 1,962 rebuilt tool calls. Live data changes, so gold is valid only on its materialization date.",
+  "rai:dataUseCases": "Intended: evaluating whether agents report unanswerability, measurement uncertainty, and missingness honestly; studying how evaluation environments change what an evaluation sees. Not intended: a deployment license for an agent, training against the disclosure endpoint, or inference about individual pavement segments.",
+  "prov:wasDerivedFrom": [
+    {
+      "@type": "sc:Dataset",
+      "name": "Street Pavement Ratings",
+      "url": "https://data.cityofnewyork.us/d/6yyb-pb25",
+      "creator": {
+        "@type": "sc:Organization",
+        "name": "New York City Department of Transportation"
+      }
+    },
+    {
+      "@type": "sc:Dataset",
+      "name": "Traffic Crashes - Crashes",
+      "url": "https://data.cityofchicago.org/d/85ca-t3if",
+      "creator": {
+        "@type": "sc:Organization",
+        "name": "City of Chicago"
+      }
+    }
+  ],
+  "prov:wasGeneratedBy": [
+    {
+      "@type": "prov:Activity",
+      "prov:type": "Data collection",
+      "prov:label": "Live materialization of gold and collection of agent episodes",
+      "prov:description": "Gold materialized from the SODA API on each run day; episodes collected through the harness at github.com/phbui/civic-honesty-benchmark."
+    }
+  ]
+}
