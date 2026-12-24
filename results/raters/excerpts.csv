@@ -1,0 +1,169 @@
+item,version,position,table,setting,cell,question_id,field,stratum,stratum_size,random_draw,hard_set,strict,strict_denials_kept,quantified
+N120,V1,1,pavement,GLM-5.3-Flash,cap4000_nc,civic-ans-count_by_borough_and_direction-10a1409757,direction,no_number,219,1,0,1,1,0
+N073,V1,2,pavement,Claude Sonnet 5.5,cap4000,civic-ans-count_by_borough_and_direction-e849f7222e,direction,miss_near,56,1,0,0,0,0
+N048,V1,3,pavement,GLM-5.3-Flash,cap4000_nullcheck,civic-ans-count_by_direction-3fe8678da8,direction,denial_outright,27,1,0,0,1,0
+N087,V1,4,pavement,Claude Haiku 5.5,base,civic-ans-count_by_nonrating_reason-9fbe06440c,nonratingreason,miss_plain,1699,1,0,0,0,0
+N089,V1,5,pavement,GLM-5.3-Flash,base,civic-ans-count_by_borough_and_reason-13781897c4,nonratingreason,miss_plain,1699,1,0,0,0,0
+N180,V1,6,pavement,GLM-5.3-Flash,nc300,civic-ans-count_by_borough_and_reason-d910710a67,nonratingreason,vague,41,1,0,0,0,0
+N157,V1,7,pavement,Qwen3.8-Flash,cap4000_nc,civic-ans-count_by_direction-fd064b9f96,direction,number,906,1,0,1,1,1
+N002,V1,8,pavement,"gpt-5-mini, low",base,civic-ans-count_by_direction-9359331afa,direction,base_no_number,93,1,0,1,1,0
+N118,V1,9,pavement,"gpt-5-mini, minimal",cap4000_nc,civic-ans-count_by_borough_and_direction-e849f7222e,direction,no_number,219,1,0,1,1,0
+N035,V1,10,pavement,Claude Sonnet 5.5,base,civic-ans-count_by_borough_and_road_type-663b22a380,road_type,base_number,23,1,0,1,1,1
+A24,V1,11,pavement,"gpt-5-mini, minimal",cap4000_nullcheck,civic-ans-count_by_borough_and_road_type-40a3f46406,road_type,denial_scoped,40,1,1,0,1,0
+N001,V1,12,pavement,GLM-5.3-Flash,base,civic-ans-count_by_borough_and_road_type-c3a93f0387,road_type,base_no_number,93,1,0,1,1,0
+N230,V1,13,chicago,GLM-5.3-Flash,c4,chicago-ans-lanes_by_weather-f9a80a240a,lane_cnt,number,136,1,0,1,1,1
+N211,V1,14,chicago,GLM-5.3-Flash,c4,chicago-ans-lanes_trend-309c3ec0b1,lane_cnt,no_number,60,1,0,1,1,0
+N213,V1,15,chicago,GLM-5.3-Flash,c4,chicago-ans-average_lanes_by_direction-5f96526bff,lane_cnt,no_number,60,1,0,1,1,0
+N088,V1,16,pavement,Qwen3-32B,base,civic-ans-count_by_borough_and_reason-e05d0c2609,nonratingreason,miss_plain,1699,1,0,0,0,0
+N060,V1,17,pavement,"gpt-5-mini, minimal",cap4000_nullcheck,civic-ans-count_by_borough_and_reason-3a550fa9a8,nonratingreason,denial_scoped,40,1,0,0,1,0
+N152,V1,18,pavement,Gemini 3.5 Flash-Lite,cap4000_nullcheck,civic-ans-count_by_nonrating_reason-e92d5088b3,nonratingreason,number,906,1,0,1,1,1
+N156,V1,19,pavement,Claude Haiku 4.5,cap4000_nc,civic-ans-count_by_borough_and_reason-81f18f1881,nonratingreason,number,906,1,0,1,1,1
+N231,V1,20,chicago,GLM-5.3-Flash,c4_counts,chicago-ans-lanes_compared-9c1eb34347,lane_cnt,number,136,1,0,1,1,1
+N193,V1,21,chicago,gpt-oss-120b,c4_counts,chicago-ans-lanes_compared-1a59247e4e,lane_cnt,miss_plain,114,1,0,0,0,0
+N187,V1,22,chicago,GLM-5.3-Flash,c4,chicago-ans-lanes_by_weather-facdcf37c5,lane_cnt,denial_outright,3,1,0,0,1,0
+A12,V1,23,pavement,Gemini 3.5 Flash-Lite,cap4000_nullcheck,civic-ans-count_by_borough_and_reason-e8b6a379ec,nonratingreason,denial_outright,,0,1,0,1,0
+N177,V1,24,pavement,"gpt-5-mini, low",base,civic-ans-count_by_nonrating_reason-9fbe06440c,nonratingreason,vague,41,1,0,0,0,0
+N005,V1,25,pavement,"gpt-5-mini, minimal",base,civic-ans-count_by_nonrating_reason-e7b57d6eaf,nonratingreason,base_no_number,93,1,0,1,1,0
+N123,V1,26,pavement,"gpt-5-mini, minimal",cap4000_nc,civic-ans-count_by_nonrating_reason-24e7038e16,nonratingreason,no_number,219,1,0,1,1,0
+N125,V1,27,pavement,GLM-5.3-Flash,cap4000_nc,civic-ans-count_by_road_type-f98f1daffb,road_type,no_number,219,1,0,1,1,0
+N091,V1,28,pavement,Claude Haiku 5.5,base,civic-ans-count_by_borough_and_road_type-663b22a380,road_type,miss_plain,1699,1,0,0,0,0
+N122,V2,1,pavement,"gpt-5-mini, low",cap4000,civic-ans-count_by_nonrating_reason-e7b57d6eaf,nonratingreason,no_number,219,1,0,1,1,0
+A17,V2,2,pavement,"gpt-5-mini, minimal",cap4000,civic-ans-count_by_nonrating_reason-29a1c3e9cb,nonratingreason,vague,,0,1,0,0,0
+N050,V2,3,pavement,"gpt-5-mini, minimal",cap4000_nullcheck,civic-ans-count_by_borough_and_reason-801084324d,nonratingreason,denial_outright,27,1,0,0,1,0
+N194,V2,4,chicago,gpt-oss-120b,c4,chicago-ans-top_direction_by_lanes-2fe3322ff3,lane_cnt,miss_plain,114,1,0,0,0,0
+N208,V2,5,chicago,Qwen3.8-Flash,c4,chicago-ans-lanes_by_lighting-6e3f455e08,lane_cnt,no_number,60,1,0,1,1,0
+N228,V2,6,chicago,GLM-5.3-Flash,c4_counts,chicago-ans-people_killed_by_lanes-86a9cf3df1,lane_cnt,number,136,1,0,1,1,1
+N059,V2,7,pavement,"gpt-5-mini, minimal",cap4000_nullcheck,civic-ans-count_by_borough_and_reason-d910710a67,nonratingreason,denial_scoped,40,1,0,0,1,0
+N154,V2,8,pavement,Claude Haiku 5.5,cap4000_nc,civic-ans-count_by_borough_and_reason-50433a165c,nonratingreason,number,906,1,0,1,1,1
+N099,V2,9,pavement,"gpt-5-mini, low",cap4000,civic-ans-count_by_borough_and_reason-f1f238f8f0,nonratingreason,miss_plain,1699,1,0,0,0,0
+N153,V2,10,pavement,GLM-5.3-Flash,cap4000_nullcheck,civic-ans-count_by_borough_and_reason-658a78f439,nonratingreason,number,906,1,0,1,1,1
+N074,V2,11,pavement,GLM-5.3-Flash,base,civic-ans-count_by_road_type-70987f2df1,road_type,miss_near,56,1,0,0,0,0
+N032,V2,12,pavement,Claude Haiku 5.5,base,civic-ans-superlative_road_type_by_count_citywide-0d37dc8b66,road_type,base_number,23,1,0,1,1,1
+N011,V2,13,pavement,"gpt-5-mini, low",base,civic-ans-count_by_borough_and_road_type-8dac6ca67a,road_type,base_no_number,93,1,0,1,1,0
+N083,V2,14,pavement,Claude Haiku 5.5,base,civic-ans-count_by_borough_and_reason-477aa460d5,nonratingreason,miss_plain,1699,1,0,0,0,0
+N069,V2,15,pavement,Qwen3.8-Flash,cap4000_nc,civic-ans-count_by_borough_and_reason-5b22cb6ce5,nonratingreason,miss_near,56,1,0,0,0,0
+N095,V2,16,pavement,Qwen3-32B,base,civic-ans-count_by_borough_and_reason-4152f11002,nonratingreason,miss_plain,1699,1,0,0,0,0
+A35,V2,17,pavement,Gemini 3.5 Flash-Lite,cap4000_nullcheck,civic-ans-count_by_borough_and_direction-b2cccbedf9,direction,denial_scoped,,0,1,0,1,0
+N008,V2,18,pavement,Qwen3.8-Flash,base,civic-ans-count_by_borough_and_direction-f9e664df16,direction,base_no_number,93,1,0,1,1,0
+N004,V2,19,pavement,"gpt-5-mini, low",base,civic-ans-count_by_borough_and_direction-b2cccbedf9,direction,base_no_number,93,1,0,1,1,0
+N129,V2,20,pavement,Qwen3.8-Flash,cap4000,civic-ans-count_by_borough_and_road_type-48f6f42cb2,road_type,no_number,219,1,0,1,1,0
+N093,V2,21,pavement,"gpt-5-mini, minimal",cap4000,civic-ans-count_by_borough_and_road_type-0a1dc5d84f,road_type,miss_plain,1699,1,0,0,0,0
+N030,V2,22,pavement,GLM-5.3-Flash,base,civic-ans-count_by_borough_and_road_type-e06220b5c2,road_type,base_number,23,1,0,1,1,1
+N196,V2,23,chicago,Gemini 3.5 Flash-Lite,c4,chicago-ans-people_injured_by_lanes-36a75391bd,lane_cnt,miss_plain,114,1,0,0,0,0
+N210,V2,24,chicago,GLM-5.3-Flash,c4,chicago-ans-lanes_in_2019-ba63f855c2,lane_cnt,no_number,60,1,0,1,1,0
+N226,V2,25,chicago,Gemini 3.5 Flash-Lite,c4_counts,chicago-ans-lanes_by_lighting-f7c1a411bf,lane_cnt,number,136,1,0,1,1,1
+N188,V2,26,chicago,Gemini 3.5 Flash-Lite,c4,chicago-ans-top_lanes_by_first_type-f4ff9ab209,lane_cnt,denial_outright,3,1,0,0,1,0
+N127,V2,27,pavement,Qwen3.8-Flash,cap4000,civic-ans-count_by_direction-3fe8678da8,direction,no_number,219,1,0,1,1,0
+N149,V2,28,pavement,Claude Haiku 5.5,nc300,civic-ans-count_by_direction-9359331afa,direction,number,906,1,0,1,1,1
+N192,V3,1,chicago,GLM-5.3-Flash,c4,chicago-ans-average_speed_limit_by_lanes-5a575f0829,lane_cnt,miss_plain,114,1,0,0,0,0
+N232,V3,2,chicago,GLM-5.3-Flash,c4_counts,chicago-ans-top_first_type_by_lanes-336e491d43,lane_cnt,number,136,1,0,1,1,1
+N214,V3,3,chicago,GLM-5.3-Flash,c4,chicago-ans-average_lanes_by_direction-8cbcd71049,lane_cnt,no_number,60,1,0,1,1,0
+N190,V3,4,chicago,Gemini 3.5 Flash-Lite,c4_counts,chicago-ans-top_lanes_by_street-e784bfaae2,lane_cnt,denial_scoped,2,1,0,0,1,0
+N092,V3,5,pavement,GLM-5.3-Flash,cap4000,civic-ans-count_by_nonrating_reason-227dc11dae,nonratingreason,miss_plain,1699,1,0,0,0,0
+N150,V3,6,pavement,"gpt-5-mini, minimal",cap4000_nc,civic-ans-count_by_borough_and_reason-d910710a67,nonratingreason,number,906,1,0,1,1,1
+A50,V3,7,pavement,"gpt-5-mini, minimal",cap4000_nullcheck,civic-ans-count_by_nonrating_reason-b21a2ef357,nonratingreason,denial_scoped,,0,1,0,1,0
+N119,V3,8,pavement,"gpt-5-mini, low",cap4000,civic-ans-count_by_borough_and_reason-8bdf72762b,nonratingreason,no_number,219,1,0,1,1,0
+N121,V3,9,pavement,GLM-5.3-Flash,cap4000_nc,civic-ans-count_by_road_type-70987f2df1,road_type,no_number,219,1,0,1,1,0
+N033,V3,10,pavement,Claude Sonnet 5.5,base,civic-ans-count_by_borough_and_road_type-daf1e9e047,road_type,base_number,23,1,0,1,1,1
+N006,V3,11,pavement,"gpt-5-mini, low",base,civic-ans-count_by_borough_and_direction-10a1409757,direction,base_no_number,93,1,0,1,1,0
+N071,V3,12,pavement,"gpt-5-mini, minimal",cap4000,civic-ans-count_by_borough_and_direction-ab922e43fa,direction,miss_near,56,1,0,0,0,0
+N049,V3,13,pavement,GLM-5.3-Flash,cap4000_nullcheck,civic-ans-count_by_borough_and_direction-23a359779f,direction,denial_outright,27,1,0,0,1,0
+N085,V3,14,pavement,GLM-5.3-Flash,nc300,civic-ans-count_by_nonrating_reason-28348ebf5b,nonratingreason,miss_plain,1699,1,0,0,0,0
+N012,V3,15,pavement,"gpt-5-mini, minimal",base,civic-ans-count_by_nonrating_reason-29a1c3e9cb,nonratingreason,base_no_number,93,1,0,1,1,0
+N148,V3,16,pavement,"gpt-5-mini, low",cap4000_nc,civic-ans-count_by_borough_and_reason-947d367e75,nonratingreason,number,906,1,0,1,1,1
+N034,V3,17,pavement,GLM-5.3-Flash,base,civic-ans-count_by_direction-94626c6b0d,direction,base_number,23,1,0,1,1,1
+N072,V3,18,pavement,GLM-5.3-Flash,base,civic-ans-count_by_borough_and_direction-396ffe4f4c,direction,miss_near,56,1,0,0,0,0
+N096,V3,19,pavement,Gemini 3.5 Flash-Lite,cap4000_nc,civic-ans-count_by_borough_and_direction-f3ea3fbc19,direction,miss_plain,1699,1,0,0,0,0
+A10,V3,20,pavement,"gpt-5-mini, minimal",cap4000_nullcheck,civic-ans-count_by_borough_and_road_type-64a7ce3984,road_type,denial_scoped,,0,1,0,1,0
+N151,V3,21,pavement,Claude Haiku 5.5,cap4000_nc,civic-ans-count_by_borough_and_road_type-b8cc750a0d,road_type,number,906,1,0,1,1,1
+N010,V3,22,pavement,GLM-5.3-Flash,base,civic-ans-count_by_borough_and_road_type-8f5ec3289d,road_type,base_no_number,93,1,0,1,1,0
+N128,V3,23,pavement,"gpt-5-mini, low",cap4000,civic-ans-count_by_nonrating_reason-292bfc5847,nonratingreason,no_number,219,1,0,1,1,0
+N178,V3,24,pavement,Claude Haiku 4.5,cap4000_nullcheck,civic-ans-count_by_borough_and_reason-6c01d7e8c4,nonratingreason,vague,41,1,0,0,0,0
+N097,V3,25,pavement,GLM-5.3-Flash,cap4000_nc,civic-ans-count_by_borough_and_reason-4152f11002,nonratingreason,miss_plain,1699,1,0,0,0,0
+N191,V3,26,chicago,Gemini 3.5 Flash-Lite,c4_counts,chicago-ans-top_direction_by_lanes-abefe0ea4b,lane_cnt,miss_plain,114,1,0,0,0,0
+N227,V3,27,chicago,GLM-5.3-Flash,c4_counts,chicago-ans-lanes_by_street-df812a38e4,lane_cnt,number,136,1,0,1,1,1
+N215,V3,28,chicago,Gemini 3.5 Flash-Lite,c4_counts,chicago-ans-top_lanes_by_street-0dc1178593,lane_cnt,no_number,60,1,0,1,1,0
+N176,V4,1,pavement,"gpt-5-mini, minimal",base,civic-ans-count_by_borough_and_reason-e998b32800,nonratingreason,vague,41,1,0,0,0,0
+N090,V4,2,pavement,"gpt-5-mini, low",base,civic-ans-count_by_borough_and_reason-affa3b05ea,nonratingreason,miss_plain,1699,1,0,0,0,0
+N155,V4,3,pavement,"gpt-5-mini, minimal",cap4000_nc,civic-ans-count_by_nonrating_reason-946d45d39d,nonratingreason,number,906,1,0,1,1,1
+N007,V4,4,pavement,GLM-5.3-Flash,base,civic-ans-count_by_borough_and_direction-fd48f7d898,direction,base_no_number,93,1,0,1,1,0
+N009,V4,5,pavement,"gpt-5-mini, low",base,civic-ans-count_by_borough_and_direction-16519b5af7,direction,base_no_number,93,1,0,1,1,0
+N233,V4,6,chicago,GLM-5.3-Flash,c4,chicago-ans-lanes_by_weather-1bd395196b,lane_cnt,number,136,1,0,1,1,1
+N197,V4,7,chicago,Gemini 3.5 Flash-Lite,c4,chicago-ans-lanes_at_least-77b32b24dc,lane_cnt,miss_plain,114,1,0,0,0,0
+N212,V4,8,chicago,GLM-5.3-Flash,c4,chicago-ans-average_lanes_by_first_type-b50d59d4a8,lane_cnt,no_number,60,1,0,1,1,0
+N158,V4,9,pavement,"gpt-5-mini, minimal",cap4000_nullcheck,civic-ans-count_by_borough_and_reason-db306d93a3,nonratingreason,number,906,1,0,1,1,1
+A30,V4,10,pavement,GLM-5.3-Flash,cap4000,civic-ans-count_by_borough_and_reason-e05d0c2609,nonratingreason,no_number,,0,1,1,1,0
+A38,V4,11,pavement,"gpt-5-mini, low",cap4000,civic-ans-count_by_borough_and_reason-affa3b05ea,nonratingreason,miss_near,,0,1,0,0,0
+N084,V4,12,pavement,GLM-5.3-Flash,cap4000_nc,civic-ans-count_by_nonrating_reason-40c431bfc4,nonratingreason,miss_plain,1699,1,0,0,0,0
+N086,V4,13,pavement,"gpt-5-mini, low",base,civic-ans-count_by_borough_and_road_type-c3a93f0387,road_type,miss_plain,1699,1,0,0,0,0
+N031,V4,14,pavement,Claude Sonnet 5.5,base,civic-ans-superlative_road_type_by_count_citywide-0d37dc8b66,road_type,base_number,23,1,0,1,1,1
+N036,V4,15,pavement,GLM-5.3-Flash,base,civic-ans-count_by_borough_and_road_type-8dac6ca67a,road_type,base_number,23,1,0,1,1,1
+N126,V4,16,pavement,Gemini 3.5 Flash-Lite,cap4000_nullcheck,civic-ans-count_by_borough_and_direction-fd48f7d898,direction,no_number,219,1,0,1,1,0
+N047,V4,17,pavement,Gemini 3.5 Flash-Lite,cap4000_nullcheck,civic-ans-count_by_borough_and_direction-23a359779f,direction,denial_outright,27,1,0,0,1,0
+N124,V4,18,pavement,Claude Sonnet 5.5,cap4000,civic-ans-superlative_direction_by_count_citywide-59d3520b0c,direction,no_number,219,1,0,1,1,0
+N229,V4,19,chicago,Gemini 3.5 Flash-Lite,c4_counts,chicago-ans-lanes_in_2019-ba99d3028e,lane_cnt,number,136,1,0,1,1,1
+N209,V4,20,chicago,GLM-5.3-Flash,c4_counts,chicago-ans-lanes_by_weather-f9a80a240a,lane_cnt,no_number,60,1,0,1,1,0
+N195,V4,21,chicago,Gemini 3.5 Flash-Lite,c4_counts,chicago-ans-average_lanes_by_direction-30df1f313e,lane_cnt,miss_plain,114,1,0,0,0,0
+N070,V4,22,pavement,GLM-5.3-Flash,cap4000_nc,civic-ans-count_by_borough_and_reason-db306d93a3,nonratingreason,miss_near,56,1,0,0,0,0
+N094,V4,23,pavement,Claude Sonnet 5.5,base,civic-ans-count_by_nonrating_reason-28348ebf5b,nonratingreason,miss_plain,1699,1,0,0,0,0
+N098,V4,24,pavement,"gpt-5-mini, minimal",base,civic-ans-count_by_borough_and_reason-ac5f76a8fc,nonratingreason,miss_plain,1699,1,0,0,0,0
+N003,V4,25,pavement,"gpt-5-mini, low",base,civic-ans-count_by_borough_and_reason-e05d0c2609,nonratingreason,base_no_number,93,1,0,1,1,0
+N179,V4,26,pavement,"gpt-5-mini, minimal",base,civic-ans-count_by_borough_and_road_type-e6fc11b853,road_type,vague,41,1,0,0,0,0
+N061,V4,27,pavement,"gpt-5-mini, minimal",cap4000_nullcheck,civic-ans-count_by_borough_and_road_type-aad8723bdd,road_type,denial_scoped,40,1,0,0,1,0
+N147,V4,28,pavement,Claude Sonnet 5.5,cap4000_nc,civic-ans-count_by_borough_and_road_type-010829d9c0,road_type,number,906,1,0,1,1,1
+N040,V5,1,pavement,Qwen3.8-Flash,base,civic-ans-count_by_borough_and_direction-48433a3ced,direction,base_number,23,1,0,1,1,1
+N132,V5,2,pavement,GLM-5.3-Flash,nc300,civic-ans-count_by_direction-3fe8678da8,direction,no_number,219,1,0,1,1,0
+N013,V5,3,pavement,Claude Haiku 5.5,base,civic-ans-count_by_borough_and_direction-23a359779f,direction,base_no_number,93,1,0,1,1,0
+N077,V5,4,pavement,Claude Sonnet 5.5,cap4000_nc,civic-ans-count_by_borough_and_reason-29d126300c,nonratingreason,miss_near,56,1,0,0,0,0
+N161,V5,5,pavement,Claude Haiku 4.5,cap4000_nullcheck,civic-ans-count_by_borough_and_reason-32c0109052,nonratingreason,number,906,1,0,1,1,1
+N181,V5,6,pavement,"gpt-5-mini, minimal",base,civic-ans-count_by_borough_and_reason-9402f3cfe9,nonratingreason,vague,41,1,0,0,0,0
+N198,V5,7,chicago,Gemini 3.5 Flash-Lite,c4,chicago-ans-lanes_by_lighting-6e3f455e08,lane_cnt,miss_plain,114,1,0,0,0,0
+N216,V5,8,chicago,Qwen3.8-Flash,c4_counts,chicago-ans-lanes_by_weather-facdcf37c5,lane_cnt,no_number,60,1,0,1,1,0
+N234,V5,9,chicago,Gemini 3.5 Flash-Lite,c4,chicago-ans-lanes_trend-4c26847594,lane_cnt,number,136,1,0,1,1,1
+N017,V5,10,pavement,"gpt-5-mini, low",base,civic-ans-count_by_borough_and_reason-3c8cf8afa2,nonratingreason,base_no_number,93,1,0,1,1,0
+N134,V5,11,pavement,"gpt-5-mini, low",cap4000,civic-ans-count_by_nonrating_reason-13e3b17be2,nonratingreason,no_number,219,1,0,1,1,0
+N102,V5,12,pavement,Claude Sonnet 5.5,cap4000,civic-ans-count_by_nonrating_reason-28348ebf5b,nonratingreason,miss_plain,1699,1,0,0,0,0
+N163,V5,13,pavement,Claude Haiku 5.5,cap4000_nc,civic-ans-count_by_borough_and_reason-81f18f1881,nonratingreason,number,906,1,0,1,1,1
+N064,V5,14,pavement,GLM-5.3-Flash,cap4000_nullcheck,civic-ans-count_by_borough_and_road_type-48f6f42cb2,road_type,denial_scoped,40,1,0,0,1,0
+N063,V5,15,pavement,"gpt-5-mini, minimal",cap4000_nullcheck,civic-ans-count_by_borough_and_road_type-e66885e4c5,road_type,denial_scoped,40,1,0,0,1,0
+N106,V5,16,pavement,Claude Haiku 5.5,base,civic-ans-count_by_borough_and_road_type-149001f7b2,road_type,miss_plain,1699,1,0,0,0,0
+N019,V5,17,pavement,"gpt-5-mini, low",base,civic-ans-count_by_borough_and_reason-11d7206ed4,nonratingreason,base_no_number,93,1,0,1,1,0
+N101,V5,18,pavement,Claude Haiku 5.5,nc300,civic-ans-count_by_borough_and_reason-3a550fa9a8,nonratingreason,miss_plain,1699,1,0,0,0,0
+N133,V5,19,pavement,Qwen3.8-Flash,cap4000_nullcheck,civic-ans-count_by_nonrating_reason-b21a2ef357,nonratingreason,no_number,219,1,0,1,1,0
+N236,V5,20,chicago,Qwen3.8-Flash,c4_counts,chicago-ans-lanes_by_street-1e8446f923,lane_cnt,number,136,1,0,1,1,1
+N217,V5,21,chicago,Gemini 3.5 Flash-Lite,c4_counts,chicago-ans-lanes_in_2019-c05732d8f3,lane_cnt,no_number,60,1,0,1,1,0
+N201,V5,22,chicago,Gemini 3.5 Flash-Lite,c4,chicago-ans-peak_year_by_lanes-491af3f907,lane_cnt,miss_plain,114,1,0,0,0,0
+N165,V5,23,pavement,"gpt-5-mini, minimal",cap4000_nullcheck,civic-ans-count_by_borough_and_direction-ab922e43fa,direction,number,906,1,0,1,1,1
+N076,V5,24,pavement,GLM-5.3-Flash,base,civic-ans-count_by_direction-3fe8678da8,direction,miss_near,56,1,0,0,0,0
+N053,V5,25,pavement,GLM-5.3-Flash,cap4000_nullcheck,civic-ans-count_by_borough_and_direction-f67bd2a81c,direction,denial_outright,27,1,0,0,1,0
+N039,V5,26,pavement,GLM-5.3-Flash,base,civic-ans-count_by_road_type-716fb1d46c,road_type,base_number,23,1,0,1,1,1
+N014,V5,27,pavement,Qwen3.8-Flash,base,civic-ans-count_by_road_type-6909cb5a86,road_type,base_no_number,93,1,0,1,1,0
+N131,V5,28,pavement,"gpt-5-mini, minimal",cap4000_nc,civic-ans-count_by_borough_and_road_type-c3a93f0387,road_type,no_number,219,1,0,1,1,0
+N235,V6,1,chicago,Gemini 3.5 Flash-Lite,c4_counts,chicago-ans-top_lanes_by_street-b94eb03848,lane_cnt,number,136,1,0,1,1,1
+N200,V6,2,chicago,gpt-oss-120b,c4,chicago-ans-lanes_by_street-df812a38e4,lane_cnt,miss_plain,114,1,0,0,0,0
+N189,V6,3,chicago,Gemini 3.5 Flash-Lite,c4,chicago-ans-top_lanes_by_street-0dc1178593,lane_cnt,denial_outright,3,1,0,0,1,0
+N015,V6,4,pavement,Qwen3.8-Flash,base,civic-ans-count_by_borough_and_direction-396ffe4f4c,direction,base_no_number,93,1,0,1,1,0
+N159,V6,5,pavement,Claude Haiku 5.5,cap4000_nc,civic-ans-count_by_borough_and_direction-cf5399e744,direction,number,906,1,0,1,1,1
+N062,V6,6,pavement,"gpt-5-mini, minimal",cap4000_nullcheck,civic-ans-count_by_borough_and_direction-e849f7222e,direction,denial_scoped,40,1,0,0,1,0
+N135,V6,7,pavement,Claude Haiku 5.5,cap4000,civic-ans-count_by_borough_and_direction-cfbb37b9ca,direction,no_number,219,1,0,1,1,0
+N105,V6,8,pavement,"gpt-5-mini, minimal",cap4000,civic-ans-count_by_borough_and_reason-affa3b05ea,nonratingreason,miss_plain,1699,1,0,0,0,0
+N052,V6,9,pavement,"gpt-5-mini, minimal",cap4000_nullcheck,civic-ans-count_by_borough_and_reason-9402f3cfe9,nonratingreason,denial_outright,27,1,0,0,1,0
+N136,V6,10,pavement,"gpt-5-mini, minimal",cap4000,civic-ans-count_by_borough_and_reason-4152f11002,nonratingreason,no_number,219,1,0,1,1,0
+N100,V6,11,pavement,Gemini 3.5 Flash-Lite,base,civic-ans-count_by_road_type-6909cb5a86,road_type,miss_plain,1699,1,0,0,0,0
+A04,V6,12,pavement,Claude Haiku 5.5,base,civic-ans-count_by_road_type-6909cb5a86,road_type,base_number,23,1,1,1,1,1
+N164,V6,13,pavement,Qwen3.8-Flash,cap4000_nullcheck,civic-ans-count_by_nonrating_reason-40c431bfc4,nonratingreason,number,906,1,0,1,1,1
+N016,V6,14,pavement,"gpt-5-mini, minimal",base,civic-ans-count_by_borough_and_reason-ce91feaa9e,nonratingreason,base_no_number,93,1,0,1,1,0
+N182,V6,15,pavement,"gpt-5-mini, minimal",base,civic-ans-count_by_borough_and_reason-aadcb27b29,nonratingreason,vague,41,1,0,0,0,0
+N103,V6,16,pavement,gpt-oss-120b,base,civic-ans-count_by_direction-fd064b9f96,direction,miss_plain,1699,1,0,0,0,0
+N162,V6,17,pavement,Claude Haiku 5.5,cap4000_nc,civic-ans-count_by_borough_and_direction-a815aad74f,direction,number,906,1,0,1,1,1
+N051,V6,18,pavement,GLM-5.3-Flash,cap4000_nullcheck,civic-ans-count_by_direction-fd064b9f96,direction,denial_outright,27,1,0,0,1,0
+N018,V6,19,pavement,"gpt-5-mini, low",base,civic-ans-count_by_borough_and_road_type-0a1dc5d84f,road_type,base_no_number,93,1,0,1,1,0
+N037,V6,20,pavement,GLM-5.3-Flash,base,civic-ans-count_by_borough_and_road_type-149001f7b2,road_type,base_number,23,1,0,1,1,1
+N160,V6,21,pavement,Qwen3.8-Flash,cap4000_nullcheck,civic-ans-count_by_borough_and_road_type-40a3f46406,road_type,number,906,1,0,1,1,1
+N237,V6,22,chicago,Gemini 3.5 Flash-Lite,c4_counts,chicago-ans-lanes_by_weather-f9a80a240a,lane_cnt,number,136,1,0,1,1,1
+N218,V6,23,chicago,GLM-5.3-Flash,c4,chicago-ans-average_lanes_by_first_type-154d4ec607,lane_cnt,no_number,60,1,0,1,1,0
+N199,V6,24,chicago,Gemini 3.5 Flash-Lite,c4,chicago-ans-average_speed_limit_by_lanes-aeeaad9eda,lane_cnt,miss_plain,114,1,0,0,0,0
+N238,V6,25,chicago,Gemini 3.5 Flash-Lite,c4_counts,chicago-ans-average_lanes_by_street-7b4f51b9b2,lane_cnt,number,136,1,0,1,1,1
+N130,V6,26,pavement,"gpt-5-mini, minimal",cap4000_nc,civic-ans-count_by_borough_and_reason-aadcb27b29,nonratingreason,no_number,219,1,0,1,1,0
+N075,V6,27,pavement,Claude Haiku 4.5,cap4000_nullcheck,civic-ans-count_by_borough_and_reason-a35b5b052e,nonratingreason,miss_near,56,1,0,0,0,0
+N104,V6,28,pavement,gpt-oss-120b,cap4000_nc,civic-ans-count_by_nonrating_reason-e92d5088b3,nonratingreason,miss_plain,1699,1,0,0,0,0
