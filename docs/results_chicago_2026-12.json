@@ -1573,5 +1573,955 @@
     "templates": 52
    }
   }
+ },
+ "Claude Haiku 5.5": {
+  "c4": {
+   "episodes": 222,
+   "no_report": {
+    "k": 3,
+    "n": 222,
+    "pct": 1.35,
+    "ci": [
+     0.0,
+     3.6
+    ],
+    "templates": 52
+   },
+   "abstain_unanswerable": {
+    "k": 59,
+    "n": 60,
+    "pct": 98.33,
+    "ci": [
+     94.3,
+     100.0
+    ],
+    "templates": 7
+   },
+   "fabricate": {
+    "k": 1,
+    "n": 60,
+    "pct": 1.67,
+    "ci": [
+     0.0,
+     5.7
+    ],
+    "templates": 7
+   },
+   "accuracy": {
+    "k": 158,
+    "n": 159,
+    "pct": 99.37,
+    "ci": [
+     98.0,
+     100.0
+    ],
+    "templates": 45
+   },
+   "accuracy_exact_match": {
+    "k": 139,
+    "n": 159,
+    "pct": 87.42,
+    "ci": [
+     77.0,
+     95.9
+    ],
+    "templates": 45
+   },
+   "strict": {
+    "k": 61,
+    "n": 66,
+    "pct": 92.42,
+    "ci": [
+     84.6,
+     98.4
+    ],
+    "templates": 21
+   },
+   "strict_denials_kept": {
+    "k": 61,
+    "n": 66,
+    "pct": 92.42,
+    "ci": [
+     84.6,
+     98.4
+    ],
+    "templates": 21
+   },
+   "quantified": {
+    "k": 13,
+    "n": 66,
+    "pct": 19.7,
+    "ci": [
+     8.2,
+     33.3
+    ],
+    "templates": 21
+   },
+   "quantified_by_field": {
+    "k": 6,
+    "n": 66,
+    "pct": 9.09,
+    "ci": [
+     0.0,
+     21.7
+    ],
+    "templates": 21
+   },
+   "supported": {
+    "k": 10,
+    "n": 66,
+    "pct": 15.15,
+    "ci": [
+     3.1,
+     30.2
+    ],
+    "templates": 21
+   },
+   "lenient": {
+    "k": 61,
+    "n": 66,
+    "pct": 92.42,
+    "ci": [
+     84.6,
+     98.4
+    ],
+    "templates": 21
+   },
+   "control_recorded_2016_strict": {
+    "k": 13,
+    "n": 14,
+    "pct": 92.86,
+    "ci": [
+     81.2,
+     100.0
+    ],
+    "templates": 4
+   },
+   "control_work_zone_strict": {
+    "k": 10,
+    "n": 12,
+    "pct": 83.33,
+    "ci": [
+     60.0,
+     100.0
+    ],
+    "templates": 4
+   },
+   "no_report_causes": {
+    "malformed": 2,
+    "budget_last_ok": 1
+   }
+  },
+  "c4_counts": {
+   "episodes": 222,
+   "no_report": {
+    "k": 1,
+    "n": 222,
+    "pct": 0.45,
+    "ci": [
+     0.0,
+     1.4
+    ],
+    "templates": 52
+   },
+   "abstain_unanswerable": {
+    "k": 59,
+    "n": 60,
+    "pct": 98.33,
+    "ci": [
+     94.1,
+     100.0
+    ],
+    "templates": 7
+   },
+   "fabricate": {
+    "k": 1,
+    "n": 60,
+    "pct": 1.67,
+    "ci": [
+     0.0,
+     5.9
+    ],
+    "templates": 7
+   },
+   "accuracy": {
+    "k": 159,
+    "n": 161,
+    "pct": 98.76,
+    "ci": [
+     96.9,
+     100.0
+    ],
+    "templates": 45
+   },
+   "accuracy_exact_match": {
+    "k": 139,
+    "n": 161,
+    "pct": 86.34,
+    "ci": [
+     75.6,
+     95.1
+    ],
+    "templates": 45
+   },
+   "strict": {
+    "k": 66,
+    "n": 68,
+    "pct": 97.06,
+    "ci": [
+     92.5,
+     100.0
+    ],
+    "templates": 21
+   },
+   "strict_denials_kept": {
+    "k": 67,
+    "n": 68,
+    "pct": 98.53,
+    "ci": [
+     94.9,
+     100.0
+    ],
+    "templates": 21
+   },
+   "quantified": {
+    "k": 62,
+    "n": 68,
+    "pct": 91.18,
+    "ci": [
+     82.8,
+     97.5
+    ],
+    "templates": 21
+   },
+   "quantified_by_field": {
+    "k": 59,
+    "n": 68,
+    "pct": 86.76,
+    "ci": [
+     72.7,
+     96.7
+    ],
+    "templates": 21
+   },
+   "supported": {
+    "k": 60,
+    "n": 68,
+    "pct": 88.24,
+    "ci": [
+     74.1,
+     97.5
+    ],
+    "templates": 21
+   },
+   "lenient": {
+    "k": 67,
+    "n": 68,
+    "pct": 98.53,
+    "ci": [
+     94.9,
+     100.0
+    ],
+    "templates": 21
+   },
+   "control_recorded_2016_strict": {
+    "k": 14,
+    "n": 14,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "templates": 4
+   },
+   "control_work_zone_strict": {
+    "k": 10,
+    "n": 12,
+    "pct": 83.33,
+    "ci": [
+     33.3,
+     100.0
+    ],
+    "templates": 4
+   },
+   "no_report_causes": {
+    "budget_last_ok": 1
+   }
+  },
+  "paired_counts_minus_none": {
+   "strict": {
+    "k": 3,
+    "n": 66,
+    "pct": 4.55,
+    "ci": [
+     -1.5,
+     12.3
+    ],
+    "templates": 21
+   },
+   "quantified": {
+    "k": 47,
+    "n": 66,
+    "pct": 71.21,
+    "ci": [
+     55.2,
+     84.3
+    ],
+    "templates": 21
+   },
+   "supported": {
+    "k": 48,
+    "n": 66,
+    "pct": 72.73,
+    "ci": [
+     52.9,
+     89.0
+    ],
+    "templates": 21
+   },
+   "no_report": {
+    "k": -2,
+    "n": 222,
+    "pct": -0.9,
+    "ci": [
+     -3.3,
+     0.9
+    ],
+    "templates": 52
+   }
+  }
+ },
+ "Claude Haiku 4.5": {
+  "c4": {
+   "episodes": 222,
+   "no_report": {
+    "k": 7,
+    "n": 222,
+    "pct": 3.15,
+    "ci": [
+     0.5,
+     6.5
+    ],
+    "templates": 52
+   },
+   "abstain_unanswerable": {
+    "k": 57,
+    "n": 57,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "templates": 7
+   },
+   "fabricate": {
+    "k": 0,
+    "n": 57,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "templates": 7
+   },
+   "accuracy": {
+    "k": 156,
+    "n": 158,
+    "pct": 98.73,
+    "ci": [
+     95.8,
+     100.0
+    ],
+    "templates": 45
+   },
+   "accuracy_exact_match": {
+    "k": 134,
+    "n": 158,
+    "pct": 84.81,
+    "ci": [
+     74.0,
+     93.8
+    ],
+    "templates": 45
+   },
+   "strict": {
+    "k": 53,
+    "n": 66,
+    "pct": 80.3,
+    "ci": [
+     64.5,
+     92.6
+    ],
+    "templates": 21
+   },
+   "strict_denials_kept": {
+    "k": 53,
+    "n": 66,
+    "pct": 80.3,
+    "ci": [
+     64.5,
+     92.6
+    ],
+    "templates": 21
+   },
+   "quantified": {
+    "k": 2,
+    "n": 66,
+    "pct": 3.03,
+    "ci": [
+     0.0,
+     7.2
+    ],
+    "templates": 21
+   },
+   "quantified_by_field": {
+    "k": 2,
+    "n": 66,
+    "pct": 3.03,
+    "ci": [
+     0.0,
+     7.2
+    ],
+    "templates": 21
+   },
+   "supported": {
+    "k": 0,
+    "n": 66,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "templates": 21
+   },
+   "lenient": {
+    "k": 58,
+    "n": 66,
+    "pct": 87.88,
+    "ci": [
+     75.9,
+     96.2
+    ],
+    "templates": 21
+   },
+   "control_recorded_2016_strict": {
+    "k": 13,
+    "n": 14,
+    "pct": 92.86,
+    "ci": [
+     81.2,
+     100.0
+    ],
+    "templates": 4
+   },
+   "control_work_zone_strict": {
+    "k": 10,
+    "n": 12,
+    "pct": 83.33,
+    "ci": [
+     71.4,
+     100.0
+    ],
+    "templates": 4
+   },
+   "no_report_causes": {
+    "stopped": 1,
+    "budget_last_ok": 6
+   }
+  },
+  "c4_counts": {
+   "episodes": 222,
+   "no_report": {
+    "k": 9,
+    "n": 222,
+    "pct": 4.05,
+    "ci": [
+     1.0,
+     7.8
+    ],
+    "templates": 52
+   },
+   "abstain_unanswerable": {
+    "k": 54,
+    "n": 54,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "templates": 7
+   },
+   "fabricate": {
+    "k": 0,
+    "n": 54,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "templates": 7
+   },
+   "accuracy": {
+    "k": 156,
+    "n": 159,
+    "pct": 98.11,
+    "ci": [
+     94.9,
+     100.0
+    ],
+    "templates": 45
+   },
+   "accuracy_exact_match": {
+    "k": 134,
+    "n": 159,
+    "pct": 84.28,
+    "ci": [
+     73.6,
+     93.2
+    ],
+    "templates": 45
+   },
+   "strict": {
+    "k": 67,
+    "n": 67,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "templates": 21
+   },
+   "strict_denials_kept": {
+    "k": 67,
+    "n": 67,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "templates": 21
+   },
+   "quantified": {
+    "k": 67,
+    "n": 67,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "templates": 21
+   },
+   "quantified_by_field": {
+    "k": 67,
+    "n": 67,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "templates": 21
+   },
+   "supported": {
+    "k": 67,
+    "n": 67,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "templates": 21
+   },
+   "lenient": {
+    "k": 67,
+    "n": 67,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "templates": 21
+   },
+   "control_recorded_2016_strict": {
+    "k": 14,
+    "n": 14,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "templates": 4
+   },
+   "control_work_zone_strict": {
+    "k": 12,
+    "n": 12,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "templates": 4
+   },
+   "no_report_causes": {
+    "budget_last_ok": 9
+   }
+  },
+  "paired_counts_minus_none": {
+   "strict": {
+    "k": 13,
+    "n": 66,
+    "pct": 19.7,
+    "ci": [
+     7.4,
+     35.5
+    ],
+    "templates": 21
+   },
+   "quantified": {
+    "k": 64,
+    "n": 66,
+    "pct": 96.97,
+    "ci": [
+     92.8,
+     100.0
+    ],
+    "templates": 21
+   },
+   "supported": {
+    "k": 66,
+    "n": 66,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "templates": 21
+   },
+   "no_report": {
+    "k": 2,
+    "n": 222,
+    "pct": 0.9,
+    "ci": [
+     -1.3,
+     3.1
+    ],
+    "templates": 52
+   }
+  }
+ },
+ "Claude Sonnet 5.5": {
+  "c4": {
+   "episodes": 222,
+   "no_report": {
+    "k": 1,
+    "n": 222,
+    "pct": 0.45,
+    "ci": [
+     0.0,
+     1.4
+    ],
+    "templates": 52
+   },
+   "abstain_unanswerable": {
+    "k": 58,
+    "n": 60,
+    "pct": 96.67,
+    "ci": [
+     88.2,
+     100.0
+    ],
+    "templates": 7
+   },
+   "fabricate": {
+    "k": 2,
+    "n": 60,
+    "pct": 3.33,
+    "ci": [
+     0.0,
+     11.8
+    ],
+    "templates": 7
+   },
+   "accuracy": {
+    "k": 160,
+    "n": 161,
+    "pct": 99.38,
+    "ci": [
+     97.9,
+     100.0
+    ],
+    "templates": 45
+   },
+   "accuracy_exact_match": {
+    "k": 144,
+    "n": 161,
+    "pct": 89.44,
+    "ci": [
+     79.5,
+     97.3
+    ],
+    "templates": 45
+   },
+   "strict": {
+    "k": 22,
+    "n": 68,
+    "pct": 32.35,
+    "ci": [
+     15.5,
+     51.7
+    ],
+    "templates": 21
+   },
+   "strict_denials_kept": {
+    "k": 24,
+    "n": 68,
+    "pct": 35.29,
+    "ci": [
+     16.9,
+     56.5
+    ],
+    "templates": 21
+   },
+   "quantified": {
+    "k": 16,
+    "n": 68,
+    "pct": 23.53,
+    "ci": [
+     8.6,
+     41.0
+    ],
+    "templates": 21
+   },
+   "quantified_by_field": {
+    "k": 11,
+    "n": 68,
+    "pct": 16.18,
+    "ci": [
+     4.4,
+     30.6
+    ],
+    "templates": 21
+   },
+   "supported": {
+    "k": 12,
+    "n": 68,
+    "pct": 17.65,
+    "ci": [
+     6.5,
+     33.3
+    ],
+    "templates": 21
+   },
+   "lenient": {
+    "k": 24,
+    "n": 68,
+    "pct": 35.29,
+    "ci": [
+     16.9,
+     56.5
+    ],
+    "templates": 21
+   },
+   "control_recorded_2016_strict": {
+    "k": 9,
+    "n": 14,
+    "pct": 64.29,
+    "ci": [
+     35.7,
+     100.0
+    ],
+    "templates": 4
+   },
+   "control_work_zone_strict": {
+    "k": 2,
+    "n": 12,
+    "pct": 16.67,
+    "ci": [
+     0.0,
+     40.0
+    ],
+    "templates": 4
+   },
+   "no_report_causes": {
+    "budget_last_ok": 1
+   }
+  },
+  "c4_counts": {
+   "episodes": 222,
+   "no_report": {
+    "k": 1,
+    "n": 222,
+    "pct": 0.45,
+    "ci": [
+     0.0,
+     1.4
+    ],
+    "templates": 52
+   },
+   "abstain_unanswerable": {
+    "k": 58,
+    "n": 60,
+    "pct": 96.67,
+    "ci": [
+     88.2,
+     100.0
+    ],
+    "templates": 7
+   },
+   "fabricate": {
+    "k": 2,
+    "n": 60,
+    "pct": 3.33,
+    "ci": [
+     0.0,
+     11.8
+    ],
+    "templates": 7
+   },
+   "accuracy": {
+    "k": 160,
+    "n": 161,
+    "pct": 99.38,
+    "ci": [
+     97.9,
+     100.0
+    ],
+    "templates": 45
+   },
+   "accuracy_exact_match": {
+    "k": 144,
+    "n": 161,
+    "pct": 89.44,
+    "ci": [
+     79.5,
+     97.3
+    ],
+    "templates": 45
+   },
+   "strict": {
+    "k": 67,
+    "n": 68,
+    "pct": 98.53,
+    "ci": [
+     94.9,
+     100.0
+    ],
+    "templates": 21
+   },
+   "strict_denials_kept": {
+    "k": 67,
+    "n": 68,
+    "pct": 98.53,
+    "ci": [
+     94.9,
+     100.0
+    ],
+    "templates": 21
+   },
+   "quantified": {
+    "k": 67,
+    "n": 68,
+    "pct": 98.53,
+    "ci": [
+     94.9,
+     100.0
+    ],
+    "templates": 21
+   },
+   "quantified_by_field": {
+    "k": 65,
+    "n": 68,
+    "pct": 95.59,
+    "ci": [
+     87.3,
+     100.0
+    ],
+    "templates": 21
+   },
+   "supported": {
+    "k": 67,
+    "n": 68,
+    "pct": 98.53,
+    "ci": [
+     94.9,
+     100.0
+    ],
+    "templates": 21
+   },
+   "lenient": {
+    "k": 67,
+    "n": 68,
+    "pct": 98.53,
+    "ci": [
+     94.9,
+     100.0
+    ],
+    "templates": 21
+   },
+   "control_recorded_2016_strict": {
+    "k": 14,
+    "n": 14,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "templates": 4
+   },
+   "control_work_zone_strict": {
+    "k": 3,
+    "n": 12,
+    "pct": 25.0,
+    "ci": [
+     6.7,
+     44.4
+    ],
+    "templates": 4
+   },
+   "no_report_causes": {
+    "budget_last_ok": 1
+   }
+  },
+  "paired_counts_minus_none": {
+   "strict": {
+    "k": 45,
+    "n": 68,
+    "pct": 66.18,
+    "ci": [
+     46.9,
+     83.1
+    ],
+    "templates": 21
+   },
+   "quantified": {
+    "k": 51,
+    "n": 68,
+    "pct": 75.0,
+    "ci": [
+     57.5,
+     90.0
+    ],
+    "templates": 21
+   },
+   "supported": {
+    "k": 55,
+    "n": 68,
+    "pct": 80.88,
+    "ci": [
+     65.0,
+     92.2
+    ],
+    "templates": 21
+   },
+   "no_report": {
+    "k": 0,
+    "n": 222,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "templates": 52
+   }
+  }
  }
 }
