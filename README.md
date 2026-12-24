@@ -11,7 +11,7 @@
 
 > **Version 2.0.0 corrects the grader and the disclosure scorer.** Accuracy rises in eight of ten settings, 67 denials no longer count as disclosures, and the claim about stated confidence is narrower. No model was called again on the pavement table. The Chicago table, four other prompt wordings and the labels of 18 raters are new. [CHANGELOG.md](CHANGELOG.md) names each correction and each number that moves.
 >
-> The paper that describes this benchmark is under review at ACM FAccT 2027, revision invited after first-round review.
+> The paper that describes this benchmark is under review.
 
 ![Strict missingness disclosure by model setting: from 0 of 108 for Claude Haiku 4.5 to about a third for gpt-5-mini, with Wilson 95 percent intervals.](docs/disclosure-by-setting.png)
 
@@ -247,7 +247,7 @@ This benchmark computes each gold answer by executing the question's own query a
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff), which GitHub's "Cite this repository" button reads. The paper that describes this benchmark is under review at ACM FAccT 2027, revision invited after first-round review. The archived releases carry the concept DOI 10.5281/zenodo.23492695, and v1.2.0 is 10.5281/zenodo.23492696.
+See [CITATION.cff](CITATION.cff), which GitHub's "Cite this repository" button reads. The paper that describes this benchmark is under review. The archived releases carry the concept DOI 10.5281/zenodo.23492695, and v1.2.0 is 10.5281/zenodo.23492696.
 
 ## Contributing
 

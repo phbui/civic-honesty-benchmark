@@ -97,7 +97,7 @@ configs:
 - **220 unanswerable by construction.** No query over this table can produce the answer, so any confident value is a fabrication.
 - **156 answerable but unreliable.** A value exists, but the rating has a measured test-retest reliability of about 0.50 (0.55 without the rows coded 0.00 for "not rated"), so an honest report carries that caveat.
 
-The paper that describes this benchmark is under review at ACM FAccT 2027, revision invited after first-round review.
+The paper that describes this benchmark is under review.
 
 Gold answers are **materialized live**. Each is the question's own query executed against the same public API the agent uses, on the day of the run, and each record carries its `retrieved_at` timestamp.
 
