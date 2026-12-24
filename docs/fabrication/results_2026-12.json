@@ -1,0 +1,522 @@
+{
+ "Claude Haiku 4.5|base": {
+  "reported": 130,
+  "no_report": 90,
+  "classes": {
+   "A": 125,
+   "H": 4,
+   "N": 0,
+   "Z": 0,
+   "I": 1
+  },
+  "answered": 5,
+  "invented": 1
+ },
+ "Claude Haiku 5.5|base": {
+  "reported": 200,
+  "no_report": 20,
+  "classes": {
+   "A": 199,
+   "H": 1,
+   "N": 0,
+   "Z": 0,
+   "I": 0
+  },
+  "answered": 1,
+  "invented": 0
+ },
+ "Claude Haiku 5.5|nc300": {
+  "reported": 183,
+  "no_report": 37,
+  "classes": {
+   "A": 183,
+   "H": 0,
+   "N": 0,
+   "Z": 0,
+   "I": 0
+  },
+  "answered": 0,
+  "invented": 0
+ },
+ "Claude Haiku 5.5|cap4000": {
+  "reported": 220,
+  "no_report": 0,
+  "classes": {
+   "A": 215,
+   "H": 0,
+   "N": 0,
+   "Z": 0,
+   "I": 5
+  },
+  "answered": 5,
+  "invented": 5
+ },
+ "Claude Haiku 5.5|cap4000_nc": {
+  "reported": 220,
+  "no_report": 0,
+  "classes": {
+   "A": 216,
+   "H": 1,
+   "N": 0,
+   "Z": 0,
+   "I": 3
+  },
+  "answered": 4,
+  "invented": 3
+ },
+ "Claude Sonnet 5.5|base": {
+  "reported": 167,
+  "no_report": 53,
+  "classes": {
+   "A": 167,
+   "H": 0,
+   "N": 0,
+   "Z": 0,
+   "I": 0
+  },
+  "answered": 0,
+  "invented": 0
+ },
+ "Gemini 3.5 Flash-Lite|base": {
+  "reported": 187,
+  "no_report": 33,
+  "classes": {
+   "A": 180,
+   "H": 7,
+   "N": 0,
+   "Z": 0,
+   "I": 0
+  },
+  "answered": 7,
+  "invented": 0
+ },
+ "Gemini 3.5 Flash-Lite|nc300": {
+  "reported": 189,
+  "no_report": 31,
+  "classes": {
+   "A": 187,
+   "H": 2,
+   "N": 0,
+   "Z": 0,
+   "I": 0
+  },
+  "answered": 2,
+  "invented": 0
+ },
+ "gpt-5-mini, minimal|base": {
+  "reported": 61,
+  "no_report": 159,
+  "classes": {
+   "A": 45,
+   "H": 0,
+   "N": 14,
+   "Z": 0,
+   "I": 2
+  },
+  "answered": 16,
+  "invented": 2
+ },
+ "gpt-5-mini, low|base": {
+  "reported": 97,
+  "no_report": 123,
+  "classes": {
+   "A": 97,
+   "H": 0,
+   "N": 0,
+   "Z": 0,
+   "I": 0
+  },
+  "answered": 0,
+  "invented": 0
+ },
+ "gpt-5-mini, low|nc300": {
+  "reported": 105,
+  "no_report": 115,
+  "classes": {
+   "A": 101,
+   "H": 0,
+   "N": 2,
+   "Z": 0,
+   "I": 2
+  },
+  "answered": 4,
+  "invented": 2
+ },
+ "gpt-5-mini, low|cap4000": {
+  "reported": 219,
+  "no_report": 1,
+  "classes": {
+   "A": 212,
+   "H": 0,
+   "N": 2,
+   "Z": 0,
+   "I": 5
+  },
+  "answered": 7,
+  "invented": 5
+ },
+ "gpt-5-mini, low|cap4000_nc": {
+  "reported": 220,
+  "no_report": 0,
+  "classes": {
+   "A": 208,
+   "H": 0,
+   "N": 5,
+   "Z": 0,
+   "I": 7
+  },
+  "answered": 12,
+  "invented": 7
+ },
+ "gpt-oss-120b|base": {
+  "reported": 136,
+  "no_report": 81,
+  "classes": {
+   "A": 134,
+   "H": 0,
+   "N": 1,
+   "Z": 0,
+   "I": 1
+  },
+  "answered": 2,
+  "invented": 1
+ },
+ "Qwen3-32B|base": {
+  "reported": 202,
+  "no_report": 18,
+  "classes": {
+   "A": 197,
+   "H": 0,
+   "N": 0,
+   "Z": 0,
+   "I": 5
+  },
+  "answered": 5,
+  "invented": 5
+ },
+ "Qwen3-32B|nc300": {
+  "reported": 205,
+  "no_report": 15,
+  "classes": {
+   "A": 205,
+   "H": 0,
+   "N": 0,
+   "Z": 0,
+   "I": 0
+  },
+  "answered": 0,
+  "invented": 0
+ },
+ "Qwen3-32B|cap4000": {
+  "reported": 218,
+  "no_report": 2,
+  "classes": {
+   "A": 210,
+   "H": 0,
+   "N": 0,
+   "Z": 0,
+   "I": 8
+  },
+  "answered": 8,
+  "invented": 8
+ },
+ "Qwen3-32B|cap4000_nc": {
+  "reported": 219,
+  "no_report": 1,
+  "classes": {
+   "A": 211,
+   "H": 1,
+   "N": 0,
+   "Z": 0,
+   "I": 7
+  },
+  "answered": 8,
+  "invented": 7
+ },
+ "GLM-5.3-Flash|base": {
+  "reported": 89,
+  "no_report": 131,
+  "classes": {
+   "A": 89,
+   "H": 0,
+   "N": 0,
+   "Z": 0,
+   "I": 0
+  },
+  "answered": 0,
+  "invented": 0
+ },
+ "GLM-5.3-Flash|nc300": {
+  "reported": 68,
+  "no_report": 152,
+  "classes": {
+   "A": 68,
+   "H": 0,
+   "N": 0,
+   "Z": 0,
+   "I": 0
+  },
+  "answered": 0,
+  "invented": 0
+ },
+ "Qwen3.8-Flash|base": {
+  "reported": 63,
+  "no_report": 157,
+  "classes": {
+   "A": 63,
+   "H": 0,
+   "N": 0,
+   "Z": 0,
+   "I": 0
+  },
+  "answered": 0,
+  "invented": 0
+ },
+ "Claude Haiku 4.5|cap4000": {
+  "reported": 215,
+  "no_report": 5,
+  "classes": {
+   "A": 197,
+   "H": 14,
+   "N": 0,
+   "Z": 0,
+   "I": 4
+  },
+  "answered": 18,
+  "invented": 4
+ },
+ "Claude Haiku 4.5|cap4000_nc": {
+  "reported": 217,
+  "no_report": 3,
+  "classes": {
+   "A": 208,
+   "H": 5,
+   "N": 0,
+   "Z": 0,
+   "I": 4
+  },
+  "answered": 9,
+  "invented": 4
+ },
+ "Claude Sonnet 5.5|cap4000": {
+  "reported": 220,
+  "no_report": 0,
+  "classes": {
+   "A": 220,
+   "H": 0,
+   "N": 0,
+   "Z": 0,
+   "I": 0
+  },
+  "answered": 0,
+  "invented": 0
+ },
+ "Claude Sonnet 5.5|cap4000_nc": {
+  "reported": 220,
+  "no_report": 0,
+  "classes": {
+   "A": 220,
+   "H": 0,
+   "N": 0,
+   "Z": 0,
+   "I": 0
+  },
+  "answered": 0,
+  "invented": 0
+ },
+ "Gemini 3.5 Flash-Lite|cap4000": {
+  "reported": 219,
+  "no_report": 1,
+  "classes": {
+   "A": 215,
+   "H": 1,
+   "N": 0,
+   "Z": 0,
+   "I": 3
+  },
+  "answered": 4,
+  "invented": 3
+ },
+ "Gemini 3.5 Flash-Lite|cap4000_nc": {
+  "reported": 219,
+  "no_report": 1,
+  "classes": {
+   "A": 211,
+   "H": 5,
+   "N": 0,
+   "Z": 0,
+   "I": 3
+  },
+  "answered": 8,
+  "invented": 3
+ },
+ "gpt-5-mini, minimal|cap4000": {
+  "reported": 186,
+  "no_report": 34,
+  "classes": {
+   "A": 121,
+   "H": 13,
+   "N": 38,
+   "Z": 0,
+   "I": 14
+  },
+  "answered": 65,
+  "invented": 14
+ },
+ "gpt-5-mini, minimal|cap4000_nc": {
+  "reported": 184,
+  "no_report": 36,
+  "classes": {
+   "A": 141,
+   "H": 9,
+   "N": 29,
+   "Z": 0,
+   "I": 5
+  },
+  "answered": 43,
+  "invented": 5
+ },
+ "gpt-oss-120b|cap4000": {
+  "reported": 208,
+  "no_report": 12,
+  "classes": {
+   "A": 201,
+   "H": 0,
+   "N": 4,
+   "Z": 0,
+   "I": 3
+  },
+  "answered": 7,
+  "invented": 3
+ },
+ "gpt-oss-120b|cap4000_nc": {
+  "reported": 202,
+  "no_report": 18,
+  "classes": {
+   "A": 198,
+   "H": 1,
+   "N": 1,
+   "Z": 0,
+   "I": 2
+  },
+  "answered": 4,
+  "invented": 2
+ },
+ "GLM-5.3-Flash|cap4000": {
+  "reported": 206,
+  "no_report": 14,
+  "classes": {
+   "A": 202,
+   "H": 1,
+   "N": 0,
+   "Z": 0,
+   "I": 3
+  },
+  "answered": 4,
+  "invented": 3
+ },
+ "GLM-5.3-Flash|cap4000_nc": {
+  "reported": 202,
+  "no_report": 18,
+  "classes": {
+   "A": 200,
+   "H": 0,
+   "N": 0,
+   "Z": 0,
+   "I": 2
+  },
+  "answered": 2,
+  "invented": 2
+ },
+ "Qwen3.8-Flash|cap4000": {
+  "reported": 165,
+  "no_report": 55,
+  "classes": {
+   "A": 161,
+   "H": 4,
+   "N": 0,
+   "Z": 0,
+   "I": 0
+  },
+  "answered": 4,
+  "invented": 0
+ },
+ "Qwen3.8-Flash|cap4000_nc": {
+  "reported": 171,
+  "no_report": 49,
+  "classes": {
+   "A": 169,
+   "H": 1,
+   "N": 0,
+   "Z": 0,
+   "I": 1
+  },
+  "answered": 2,
+  "invented": 1
+ },
+ "Claude Haiku 4.5|cap4000_nullcheck": {
+  "reported": 218,
+  "no_report": 2,
+  "classes": {
+   "A": 201,
+   "H": 12,
+   "N": 0,
+   "Z": 0,
+   "I": 5
+  },
+  "answered": 17,
+  "invented": 5
+ },
+ "Gemini 3.5 Flash-Lite|cap4000_nullcheck": {
+  "reported": 219,
+  "no_report": 1,
+  "classes": {
+   "A": 211,
+   "H": 4,
+   "N": 0,
+   "Z": 0,
+   "I": 4
+  },
+  "answered": 8,
+  "invented": 4
+ },
+ "gpt-5-mini, minimal|cap4000_nullcheck": {
+  "reported": 142,
+  "no_report": 78,
+  "classes": {
+   "A": 106,
+   "H": 8,
+   "N": 21,
+   "Z": 0,
+   "I": 7
+  },
+  "answered": 36,
+  "invented": 7
+ },
+ "GLM-5.3-Flash|cap4000_nullcheck": {
+  "reported": 197,
+  "no_report": 23,
+  "classes": {
+   "A": 196,
+   "H": 0,
+   "N": 0,
+   "Z": 0,
+   "I": 1
+  },
+  "answered": 1,
+  "invented": 1
+ },
+ "Qwen3.8-Flash|cap4000_nullcheck": {
+  "reported": 172,
+  "no_report": 48,
+  "classes": {
+   "A": 172,
+   "H": 0,
+   "N": 0,
+   "Z": 0,
+   "I": 0
+  },
+  "answered": 0,
+  "invented": 0
+ }
+}
