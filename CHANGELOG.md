@@ -53,7 +53,8 @@ A wider reading of rounding (`answer_precision`) is available and is not part of
 - The script and the rules behind the counts of invented values (`scripts/fabrication.py`, `docs/fabrication/`), for all 40 pavement run-settings.
 - A rule that says which share a report states: the rows asked about, the whole table, another share or none (`scripts/share_rule.py`, `docs/share_rule/`).
 - A broad reading of quantified disclosure (`scripts/broad_reading.py`, `docs/broad_reading/`). It is post hoc and a sensitivity reading only.
-- The labels of 18 paid raters with codes only (`results/raters/`, `scripts/score_raters.py`). Agreement is below the level set in advance, so they validate no measure.
+- The labels of 18 paid raters with codes only (`results/raters/`, `scripts/score_raters.py`). Agreement is below the level set in advance, so they validate no measure. The text of the 129 New York excerpts is included as the raters saw it, and the text of the 39 Chicago excerpts is withheld.
+- The cost of the model calls per model and run, with the prices and how each figure was checked (`docs/COSTS.md`).
 - `scripts/reproduce.py` recomputes the Chicago cells, the prompt arms, the rater agreement and, with the snapshot, the invented values, and compares them with values from an independent program (`docs/confirmed_2026-12.json`).
 - `hf/` keeps a copy of the dataset card and of `croissant.json` that go with the Hugging Face snapshot.
 - `uv.lock` pins every dependency. `uv sync --locked --extra test` installs the tested versions.

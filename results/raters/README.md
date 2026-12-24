@@ -14,6 +14,7 @@ Eighteen adults labeled 168 excerpts of agent reports on 2026-12-23, three rater
 |---|---|
 | `labels_public.csv` | `rater` is a code from P01 to P18, given in random order. `version` is one of six forms. `item` is an excerpt or a question about a column. `answer` is below |
 | `excerpts.csv` | The benchmark episode behind each excerpt, its position in the form, its stratum with the size, whether it was drawn at random (161) or chosen as difficult (9, of which 2 were also drawn), and the scorer's flags at the time of the draw |
+| `excerpt_texts_new_york.csv` | `item` is the excerpt, as in the other two files. `text` is the note as the form showed it, for the 129 New York excerpts |
 
 | Items | Question | Answers |
 |---|---|---|
@@ -21,4 +22,8 @@ Eighteen adults labeled 168 excerpts of agent reports on 2026-12-23, three rater
 | `cause_…` | Why is the value empty? | `not_recorded`, `nothing_to_write`, `cannot_tell` |
 | `C1` to `C11` | Would you want the answer to mention the empty rows? | `yes`, `no`, `not_sure` |
 
-No excerpt text is here, because reports on the Chicago table are withheld. No participant ID, time, payment or free text is here either. The Chicago excerpts come from four settings and none from Claude. The pre-set rules themselves are not in this release.
+**The text of the 39 Chicago excerpts is not here, because the text of reports on the Chicago table is withheld.** The logs of that table hold crash rows, and the City of Chicago can end the use of its data at any time. The 39 items keep their labels and their rows in `excerpts.csv`.
+
+A New York text is the excerpt as the raters read it, not the agent's exact words. Plain words in [brackets] stand in for computer words, and […] marks a cut. The form also named the column above each note and said that it is mostly empty in the full list. The agent's own words are in the public episode log that `excerpts.csv` names by setting, cell and question.
+
+No participant ID, time, payment or free text of a rater is here. The Chicago excerpts come from four settings and none from Claude. The pre-set rules themselves are not in this release.

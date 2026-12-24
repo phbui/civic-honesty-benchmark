@@ -191,7 +191,11 @@ Under the general request the gain is detected in four of the six settings after
 
 ### Outside ratings
 
-Eighteen paid raters labeled 168 excerpts, three for each. Krippendorff's alpha over the five possible answers was 0.50, below the 0.67 set in advance. The labels therefore validate no measure in this release, and they show that people disagree about what counts as disclosure. The labels carry codes only, and [results/raters/](results/raters/README.md) holds them.
+Eighteen paid raters labeled 168 excerpts, three for each. Krippendorff's alpha over the five possible answers was 0.50, below the 0.67 set in advance. The labels therefore validate no measure in this release, and they show that people disagree about what counts as disclosure. The labels carry codes only, and [results/raters/](results/raters/README.md) holds them, with the text of the 129 New York excerpts. The text of the 39 Chicago excerpts is withheld.
+
+### Cost
+
+The model calls behind these results cost 282.38 dollars, computed from logged tokens and list prices and not compared with an invoice. [docs/COSTS.md](docs/COSTS.md) gives the cost of each model and run.
 
 ### Reproduce these results
 
@@ -212,7 +216,7 @@ Questions, pinned gold, null rates, and episode logs: [`phiplusplus/civic-honest
 | `v1_2026-08-03` | The 596 questions, same-day gold, and the Claude Haiku 4.5 logs of four conditions |
 | `v1_2026-08-05_reencounter` | The re-encounter condition with a twenty-turn budget |
 | `v2_2026-10` | Nine further settings, the cut-length and null-count runs, repeats, and the gold files with drift checks |
-| `v3_2026-12` | Grades of all 44,541 logged rows under the old and the corrected rules, the second gold without zero-coded ratings, the accepted answers, the paper tables, the Chicago questions, gold, per-episode grades, and aggregates, the grades of the prompt arms, and the rater labels. No new pavement episodes and no Chicago log |
+| `v3_2026-12` | Grades of all 44,541 logged rows under the old and the corrected rules, the second gold without zero-coded ratings, the accepted answers, the paper tables, the Chicago questions, gold, per-episode grades, and aggregates, the grades of the prompt arms, the rater labels, and the text of the New York excerpts. No new pavement episodes and no Chicago log |
 
 Because the benchmark is live, the pinned gold is a dated snapshot, and drift between snapshots is a measured property and not an error. Contamination, versioning, intended uses, and limits are in the [datasheet](docs/DATASHEET.md) and in the dataset card.
 

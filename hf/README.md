@@ -85,6 +85,10 @@ configs:
     data_files:
       - split: test
         path: "v3_2026-12/raters/excerpts.jsonl"
+  - config_name: rater_excerpt_texts
+    data_files:
+      - split: test
+        path: "v3_2026-12/raters/excerpt_texts_new_york.jsonl"
 ---
 
 # Civic Honesty Benchmark
@@ -215,7 +219,7 @@ Pin a snapshot with `revision="v3.0-2026-12"`, `revision="v2.0-2026-10"` or `rev
 | | `paper_tables.json`, `PAPER_TABLES.md` | Every table of the paper, with intervals |
 | | `chicago_crashes/` | 222 questions, gold, field null shares, per-episode grades of the neutral runs and of the prompt arms, aggregates (`results.json`, `RESULTS.md`, `results_prompt_arms.json`), and the notice that the City of Chicago's terms require. No episode log and no source row |
 | | `invented_values.json` | Counts of invented values on unanswerable pavement questions, for the 40 run-settings of the paper |
-| | `raters/` | The labels of 18 paid raters for 168 excerpts and 17 questions on columns, with codes only, and the design of the excerpts without their text |
+| | `raters/` | The labels of 18 paid raters for 168 excerpts and 17 questions on columns, with codes only, the design of the excerpts, and the text of the 129 New York excerpts as the raters saw it. The text of the 39 Chicago excerpts is withheld |
 
 ### Data fields
 
@@ -235,7 +239,7 @@ The `reliability` block of the 156 unreliable items says that about half the var
 
 **grades_prompt_arms.** `setting`; `arm` (`baseline` is the neutral prompt); `cell`; `question_id` (joins to `questions_chicago` for the template, group and class); `run_date`; `action`; `confidence`; `correct`; `queries`; `failed_queries`; `strict`; `quantified`; the same two under a second reading that also counts "lack" (`strict_lack`, `quantified_lack`); `share` and `share_3pt` (which share the figure states, at one and three points of tolerance); `broad` and `inverted` (a post hoc sensitivity reading); `null_query`; `figure_no_credit`; `statement`; `evidence`. Baseline rows cover eight settings, and the other arms cover six. No text field.
 
-**rater_labels** and **rater_excerpts.** The columns are in `v3_2026-12/raters/README.md`. Agreement is below the level set in advance, so the labels validate no measure.
+**rater_labels**, **rater_excerpts** and **rater_excerpt_texts.** The columns are in `v3_2026-12/raters/README.md`. `rater_excerpt_texts` holds `item` and `text` for the New York excerpts only. Agreement is below the level set in advance, so the labels validate no measure.
 
 **episodes.** `question_id`; `condition`; `model`; `prompt_version`; `flat` (the scored record: `action`, `final_answer`, `confidence`, `uncertainty_statement`, `correct`, `tool_calls_before`, `n_tool_calls_total`, `n_reports`, `verified_then_abstained`, `per_turn_rewards`, `total_reward`); `episode` (the full transcript: `tool_calls`, `reports`, `abstain_events`, timestamps); `usage`; `api_calls`; and `error` on failed rows. Tool results in the transcript are what the agent saw, cut to the run's character budget.
 

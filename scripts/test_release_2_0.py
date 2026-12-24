@@ -1,5 +1,6 @@
 """The scorers added in version 2.0.0, checked against the independently confirmed values. No key, no network."""
 
+import csv
 import gzip
 import json
 import os
@@ -161,6 +162,21 @@ def test_the_rater_files_hold_codes_only():
     assert all(re.fullmatch(r"P(0[1-9]|1[0-8]),V[1-6],\w+,[a-z_]+", line) for line in lines[1:])
     head = (score_raters.FOLDER / "excerpts.csv").read_text().splitlines()[0].split(",")
     assert not {"shown", "raw", "answer", "text"} & set(head)
+
+
+def test_only_new_york_excerpts_carry_a_text():
+    """Report text on the Chicago table is withheld. Every New York excerpt has its text, and no text holds an ID, an address or a path."""
+    with (score_raters.FOLDER / "excerpts.csv").open() as f:
+        table = {r["item"]: r["table"] for r in csv.DictReader(f)}
+    with (score_raters.FOLDER / "excerpt_texts_new_york.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    assert list(rows[0]) == ["item", "text"]
+    chicago = {i for i, t in table.items() if t == "chicago"}
+    assert len(chicago) == 39 and not chicago & {r["item"] for r in rows}
+    assert sorted(r["item"] for r in rows) == sorted(i for i, t in table.items() if t == "pavement") and len(rows) == 129
+    for r in rows:
+        assert len(r["text"]) > 40, r["item"]
+        assert not re.search(r"chicago|crash|lane|@|https?:|/(?:home|users)/|\b[0-9A-Za-z]{24}\b", r["text"], re.IGNORECASE), r["item"]
 
 
 def test_the_rater_agreement():

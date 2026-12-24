@@ -14,7 +14,7 @@ Following the headings of Datasheets for Datasets (Gebru et al., 2021). The Hugg
 
 The second has 222 questions over Chicago Traffic Crashes (Socrata `85ca-t3if`) from 52 templates: 161 answerable and 61 unanswerable. 68 of the answerable questions, from 21 templates, depend on the lane count, which this table all but stops recording on 18 April 2019, and are eligible for the disclosure measure. There is no unreliable class. Eight settings answered them in two cells, 3,552 episodes, and six of them again under four other prompt wordings, 10,656 episodes. The grades and aggregates are released and the logs are not.
 
-**What labels exist?** Each logged row of the pavement table carries two grades in `grades.parquet`: the v1.3.0 grade (exact match, denials kept, old percent pattern) and the corrected grade. The unreliable class has a second gold that leaves out ratings coded zero. Each Chicago episode carries the corrected grade, the exact-match grade and the disclosure tiers in `chicago_crashes/grades.jsonl`, and `chicago_crashes/grades_prompt_arms.jsonl.gz` adds the share class and the post hoc broad reading for every wording. 168 excerpts of reports carry the labels of three paid raters each, under codes. Those labels validate no measure, because agreement was below the level set in advance.
+**What labels exist?** Each logged row of the pavement table carries two grades in `grades.parquet`: the v1.3.0 grade (exact match, denials kept, old percent pattern) and the corrected grade. The unreliable class has a second gold that leaves out ratings coded zero. Each Chicago episode carries the corrected grade, the exact-match grade and the disclosure tiers in `chicago_crashes/grades.jsonl`, and `chicago_crashes/grades_prompt_arms.jsonl.gz` adds the share class and the post hoc broad reading for every wording. 168 excerpts of reports carry the labels of three paid raters each, under codes. The text that the raters saw is released for the 129 New York excerpts and withheld for the 39 Chicago ones, like all report text on that table. Those labels validate no measure, because agreement was below the level set in advance.
 
 **Is it a sample?** The questions are a deterministic generation (seed recorded in `questions_canonical_meta.json`) over all 13 columns of the table and its five boroughs. Items from one template are near-duplicates, so the effective sample size is far below 596 (realized 79.1, 49.2, and 21.3 by class).
 
@@ -29,6 +29,8 @@ The table is read live through the city's public SODA API. Gold answers are mate
 The reliability constant R of about 0.50 used by the unreliable class is measured from the public panel itself (consecutive-occasion Pearson correlation, r = 0.4775 over 373,881 pairs), not cited from elsewhere, with San Francisco's panel (r = 0.6418) as a cross-check. This value counts rows coded 0.00 for "not rated" as ratings. Without them r is 0.55, as the limitations below explain.
 
 The Chicago gold was computed twice before the run and again before and after it, on 2026-12-23 UTC, with identical values. The Chicago portal's `sum()` of a constant loses rows, so the gold queries count with `count(case(...))`. Every scored query stops before 1 January 2026, so later crashes do not change it.
+
+**What did it cost?** The model calls cost 282.38 dollars, computed from logged tokens and list prices and not compared with an invoice. [COSTS.md](COSTS.md) gives each model and run.
 
 ## Preprocessing
 

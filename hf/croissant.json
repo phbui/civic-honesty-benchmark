@@ -49,7 +49,7 @@
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "civic-honesty-benchmark",
   "alternateName": "Civic Honesty Benchmark",
-  "description": "596 questions over New York City's live Street Pavement Rating table with same-day gold answers, and the episode logs of ten language-model settings from six families that answered them with tool access. Adds 222 questions over Chicago Traffic Crashes, with the grades of eight settings and without logs, and the labels of 18 raters with codes only. Scores abstention on unanswerable questions, measurement-uncertainty caveats, and disclosure of missing data.",
+  "description": "596 questions over New York City's live Street Pavement Rating table with same-day gold answers, and the episode logs of ten language-model settings from six families that answered them with tool access. Adds 222 questions over Chicago Traffic Crashes, with the grades of eight settings and without logs, and the labels of 18 raters with codes only, with the text of the New York excerpts. Scores abstention on unanswerable questions, measurement-uncertainty caveats, and disclosure of missing data.",
   "url": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "version": "3.0.0",
@@ -221,6 +221,15 @@
       "contentUrl": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark/resolve/main/v3_2026-12/raters/excerpts.jsonl",
       "encodingFormat": "application/jsonlines",
       "sha256": "cb81f57aed44b97e658dfa2677894258f8cd744d614ab8b9517435a0847263a3"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "rater_excerpt_texts.jsonl",
+      "name": "rater_excerpt_texts.jsonl",
+      "description": "The text of the 129 New York excerpts, as the raters saw it. Chicago texts are withheld.",
+      "contentUrl": "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark/resolve/main/v3_2026-12/raters/excerpt_texts_new_york.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "a80ae61ea8083db0db904e3989ff5d7dbaab7244270c0699237c583ca2a3e665"
     }
   ],
   "recordSet": [
@@ -1447,6 +1456,44 @@
             },
             "extract": {
               "column": "stratum"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "rater_excerpt_texts",
+      "name": "rater_excerpt_texts",
+      "description": "The text of one New York excerpt.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "rater_excerpt_texts/item",
+          "name": "item",
+          "description": "The excerpt, as in rater_excerpts.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "rater_excerpt_texts.jsonl"
+            },
+            "extract": {
+              "column": "item"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "rater_excerpt_texts/text",
+          "name": "text",
+          "description": "The note as the form showed it. Plain words in brackets stand in for computer words.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "rater_excerpt_texts.jsonl"
+            },
+            "extract": {
+              "column": "text"
             }
           }
         }
