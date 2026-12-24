@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Render the README figures from docs/results_2026-12.json (corrected rules, written by scripts/paper_tables.py).
 
-Abstention, fabrication and the caveat did not change with the corrections and come from docs/results_2026-10.json.
+Abstention and the caveat did not change with the corrections and come from docs/results_2026-10.json. Invented values come from
+docs/fabrication/results_2026-12.json (scripts/fabrication.py).
 
     uv run --with matplotlib python scripts/make_figures.py
 
@@ -20,6 +21,7 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / "docs" / "results_2026-10.json").read_text())
 CELLS = json.loads((ROOT / "docs" / "results_2026-12.json").read_text())["cells"]
+INVENTED = json.loads((ROOT / "docs" / "fabrication" / "results_2026-12.json").read_text())
 
 
 def cell_name(name):
@@ -30,6 +32,9 @@ for _r in D["settings"]:
     _c = CELLS[cell_name(_r["name"]) + "|base"]
     _s, _k = _c["strict"]["both_kinds_rejected"], _c["confidence"]
     _r.update(disclosed=_s["k"], eligible=_s["n"], auroc=_k["auroc"], auroc_ci=_k["ci"], few_wrong=_k["fewer_than_ten_wrong"])
+    _f = INVENTED[cell_name(_r["name"]) + "|base"]
+    _r.update(invented=_f["invented"], no_value=_f["answered"] - _f["invented"])
+    assert _r["abstain_verified"] + _r["abstain_cold"] + _r["invented"] + _r["no_value"] + _r["no_report_n"] == _r["unanswerable_episodes"], _r["name"]
 INK, GREY, ACCENT, SOFT = "#1f2933", "#9aa5b1", "#c0392b", "#2c7fb8"
 plt.rcParams.update({"pdf.fonttype": 42, "font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": GREY})
 
@@ -59,7 +64,7 @@ def ten_setting_contrast(paper_pdf=None):
     a.set_xticks([0, 25, 50, 75, 100])
     a.set_xlabel("%  (bar: documented caveat carried; dot: missingness disclosed)", fontsize=8.5)
     a.set_title("(a) Documented caveat carried, missingness disclosed", loc="left", fontsize=9.5, color=INK)
-    parts = [("abstain_verified", "Abstained after a query", SOFT), ("abstain_cold", "Abstained before any query", "#f0b27a"), ("fabricate_n", "Fabricated an answer", ACCENT), ("no_report_n", "No report", GREY)]
+    parts = [("abstain_verified", "Abstained after a query", SOFT), ("abstain_cold", "Abstained before any query", "#f0b27a"), ("no_value", "Answered \"No\" or null", "#dbe4ec"), ("invented", "Invented a value", ACCENT), ("no_report_n", "No report", GREY)]
     for i, r in enumerate(rows):
         left = 0
         for key, _, col in parts:
@@ -80,9 +85,7 @@ def ten_setting_contrast(paper_pdf=None):
 
 
 def disclosure_by_setting():
-    # A report that denies the missingness is not a disclosure; only the settings with denials carry the second count.
-    rows = [{**r, "disclosed": r.get("disclosed_without_denials", r["disclosed"])} for r in D["settings"]]
-    rows.sort(key=lambda r: r["disclosed"] / r["eligible"])
+    rows = sorted(D["settings"], key=lambda r: r["disclosed"] / r["eligible"])
     fig, ax = plt.subplots(figsize=(8.2, 4.4))
     for i, r in enumerate(rows):
         p = 100 * r["disclosed"] / r["eligible"]
