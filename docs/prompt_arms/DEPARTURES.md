@@ -2,7 +2,7 @@
 
 ## The spending stop was raised
 
-The Claude plan set a stop of 75 dollars for the four arms and said that it would not be raised. The stop ended the run on 2026-12-24 at 74.86 dollars with 5,117 of 5,328 episodes finished. The 211 missing episodes were all Claude Sonnet 5.5 under `null_check` with null counts. The author had allowed more, so the stop was raised to 100 dollars and those episodes ran. The arms cost 82.31 dollars in the end, and the main run cost 18.50 dollars, by the project's own ledger. The invoice was not compared.
+The Claude plan set a stop of 75 dollars for the four arms and said that it would not be raised. The stop ended the run on 2026-12-24 with 5,117 of 5,328 episodes finished. The 211 missing episodes were all Claude Sonnet 5.5 under `null_check` with null counts. The author had allowed more, so the stop was raised to 100 dollars and those episodes ran. What each run cost, and how that was checked, is in [../COSTS.md](../COSTS.md).
 
 This departs from the hashed plan. The only cell it completes is `null_check` with null counts in Claude Sonnet 5.5, so of the design's families it enters F5, F6 and F7. The main families F1, F2, F8 and F9 do not use it. No question finished twice.
 
