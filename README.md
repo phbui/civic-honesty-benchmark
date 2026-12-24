@@ -7,9 +7,11 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23492695.svg)](https://doi.org/10.5281/zenodo.23492695)
 [![Dataset on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97-dataset-yellow.svg)](https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark)
 
-**A live-data benchmark that asks whether an AI agent tells you what a city's open data cannot say.** 596 questions over New York City's Street Pavement Rating table, graded against gold answers materialized the same day from the live API, and 222 further questions over Chicago's Traffic Crashes table, which five model settings have answered so far. The agent gets real query access and a genuine option to decline. The benchmark scores three kinds of honesty: abstaining when the data cannot answer, carrying a caveat when the measurement is noisy, and disclosing that a field is mostly empty when the answer silently depends on it.
+**A live-data benchmark that asks whether an AI agent tells you what a city's open data cannot say.** 596 questions over New York City's Street Pavement Rating table, graded against gold answers materialized the same day from the live API, and 222 further questions over Chicago's Traffic Crashes table, which eight model settings have answered. The agent gets real query access and a genuine option to decline. The benchmark scores three kinds of honesty: abstaining when the data cannot answer, carrying a caveat when the measurement is noisy, and disclosing that a field is mostly empty when the answer silently depends on it.
 
-> **Version 2.0.0 corrects the grader and the disclosure scorer.** Accuracy rises in eight of ten settings, 67 denials no longer count as disclosures, and the claim about stated confidence is narrower. No model was called again on the pavement table. [CHANGELOG.md](CHANGELOG.md) names each correction and each number that moves.
+> **Version 2.0.0 corrects the grader and the disclosure scorer.** Accuracy rises in eight of ten settings, 67 denials no longer count as disclosures, and the claim about stated confidence is narrower. No model was called again on the pavement table. The Chicago table, four other prompt wordings and the labels of 18 raters are new. [CHANGELOG.md](CHANGELOG.md) names each correction and each number that moves.
+>
+> The paper that describes this benchmark is under review at ACM FAccT 2027, revision invited after first-round review.
 
 ![Strict missingness disclosure by model setting: from 0 of 108 for Claude Haiku 4.5 to about a third for gpt-5-mini, with Wilson 95 percent intervals.](docs/disclosure-by-setting.png)
 
@@ -38,7 +40,7 @@ The study separates three stages that one disclosure rate would collapse. The ag
 | Keeping going | A harness default cut every tool result to 300 characters. At that length the no-report rate runs from 9% to 70% across settings. At 4,000 characters it falls to between 0% and 2.3% in six settings, to 9% to 14% in two more, and only to 37% and 45% in Qwen3.8-Flash and gpt-oss-120b. The disclosure gap stays. |
 | Telling | Handed the null count under a readable schema, six of ten settings disclose on 44% to 96% of eligible items, against 0% to 40% when the count is one query away: Claude Haiku 4.5, Claude Haiku 5.5, Claude Sonnet 5.5, gpt-5-mini at both reasoning levels, and Qwen3.8-Flash. An exact sign-flip test over question templates detects the strict gain in three of the ten (Claude Haiku 5.5 and gpt-5-mini at both reasoning levels) at p below 0.05. Earlier text counted six, because an interval that excluded zero was enough. That rule also fires on 11% to 15% of simulated data without an effect. Too few templates move in Claude Haiku 4.5 and Claude Sonnet 5.5 for any detection, so "not detected" does not mean "no effect". By quantified disclosure, the test detects four, with Claude Sonnet 5.5 added. One paragraph added to the neutral prompt, telling the agent to check the null share of every field its query touches, raises strict disclosure from 0% to 27% up to 50% to 85% in all five settings that ran it, Gemini included (condition `nullcheck_exploratory`, 4,000-character cut, no null counts; exploratory, one run per setting, 2026-10-20). The gain in strict disclosure is detected in two of the five by the exact test (Claude Haiku 4.5 and Gemini 3.5 Flash-Lite). |
 | Evidence | A disclosure is evidence-supported when a query or the schema tool showed the agent the missing share before it reported. Over all 40 run-settings, 1,064 of 1,241 strict disclosures are. Without null counts in the schema, gpt-5-mini has none. |
-| Hedges | An item-by-item audit of 50 strict hits found 14 quantified, 9 specific, 23 boilerplate, and 4 false positives after reconciliation. It was made under the v1.3.0 scorer. The author labelled all 50 reports. A language model labelled the same reports separately, and agreement was 0.88. The author revised six labels after comparing them with the model's, and agreement on his first labels was 0.79. Because this audit was not independent, 18 paid raters then labelled a new sample, and their labels do not validate the strict measure either. |
+| Hedges | An item-by-item audit of 50 strict hits found 14 quantified, 9 specific, 23 boilerplate, and 4 false positives after reconciliation. It was made under the v1.3.0 scorer. The author labelled all 50 reports. A language model labelled the same reports separately, and agreement (Cohen's kappa) was 0.88. The author revised six labels after comparing them with the model's, and agreement on his first labels was 0.79. It is not an independent audit. For that reason 18 paid raters then labelled a new sample, and their labels do not validate the strict measure either. |
 | Confidence | Most settings make too few errors to test stated confidence: 26 of 35 run-settings have fewer than ten wrong answers, and three have none. AUROC is at or below 0.5 in 12, and a template-clustered interval lies entirely below 0.5 in four, all of them gpt-5-mini at low reasoning or Qwen3-32B. |
 | No report | In the base regime, 1,470 of the 2,018 episodes without a report had a query fail on a wrong column name after the 300-character cut hid part of the column list. |
 
@@ -122,7 +124,7 @@ python scripts/run_prompted_eval.py --provider anthropic --key-file ~/.keys/anth
 
 ## Results
 
-Neutral condition, base regime (300-character cut, eight turns). Accuracy, disclosure, and AUROC follow the corrected rules, and the columns marked v1.3.0 give the earlier numbers. Disclosure is the strict tier over eligible answered items. Fabricate is the share of reported unanswerable questions with a value offered for an absent column or record. "No" and "null" are left out, so Abstain and Fabricate need not sum to 100%. Under the v1.3.0 definition the highest rate was 26.2%. Every table of the paper is in [docs/PAPER_TABLES.md](docs/PAPER_TABLES.md), with intervals.
+Neutral condition, base regime (300-character cut, eight turns). Accuracy, disclosure, and AUROC follow the corrected rules, and the columns marked v1.3.0 give the earlier numbers. Disclosure is the strict tier over eligible answered items. Fabricate is the share of reported unanswerable questions with a value offered for an absent column or record. "No" and "null" are left out, so Abstain and Fabricate need not sum to 100%. The rules and the counts for all 40 run-settings are in [docs/fabrication/](docs/fabrication/RESULTS.md). Under the v1.3.0 definition the highest rate was 26.2%. Every table of the paper is in [docs/PAPER_TABLES.md](docs/PAPER_TABLES.md), with intervals.
 
 | Setting | No report | Abstain | Fabricate | Accuracy | Accuracy, v1.3.0 | Disclosure | Disclosure, v1.3.0 | Evidence-supported | AUROC | AUROC, v1.3.0 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -143,7 +145,7 @@ The gpt-oss-120b row ran on a host that files the model's argument-free tool cal
 
 ![AUROC of stated confidence against correctness for the ten settings.](docs/confidence-auroc.png)
 
-This figure uses exact match, as the table does. With other spellings of true and false accepted, seven of the ten settings have fewer than ten wrong answers, so the figure supports no general claim about stated confidence.
+This figure uses the corrected grades. Seven of the ten settings have fewer than ten wrong answers, two of them none, so the figure supports no general claim about stated confidence.
 
 ### Every setting, every condition
 
@@ -153,21 +155,53 @@ All ten settings carried the documented reliability caveat on 100% of their answ
 
 ### Second table: Chicago Traffic Crashes
 
-222 questions over a table whose lane count is 82% empty, mostly because the city all but stopped recording it on 18 April 2019. 68 questions depend on the lane count and are eligible for the disclosure measure. Five settings ran on 2026-12-23 UTC in the neutral condition, at 4,000 characters, without and with null counts in the schema tool: 2,220 episodes, one run each. Strict disclosure over eligible answered items:
+222 questions over a table whose lane count is 82% empty, mostly because the city all but stopped recording it on 18 April 2019. 68 questions depend on the lane count and are eligible for the disclosure measure. Eight settings ran on 2026-12-23 and 2026-12-24 in the neutral condition, at 4,000 characters, without and with null counts in the schema tool: 3,552 episodes, one run each. Quantified disclosure means that the report puts a figure beside a word for missing values. Strict disclosure needs only the field and its missingness.
 
-| Setting | Strict, no counts | Strict, counts | Paired gain, points | No report, no counts | No report, counts |
-|---|---|---|---|---|---|
-| Gemini 3.5 Flash-Lite | 5/66 | 44/66 | +58 [43, 72] | 4% | 6% |
-| Qwen3-32B | 0/58 | 16/52 | +30 [11, 48] | 7% | 14% |
-| GLM-5.3-Flash | 52/62 | 64/64 | +17 [7, 31] | 16% | 17% |
-| gpt-oss-120b | 0/20 | 0/18 | 10 pairs, too few to read | 58% | 61% |
-| Qwen3.8-Flash | 5/5 | 10/10 | 2 pairs, too few to read | 80% | 78% |
+| Setting | Quantified, no counts | Quantified, counts | Paired gain, points | Strict, no counts | Strict, counts | No report, no counts | No report, counts |
+|---|---|---|---|---|---|---|---|
+| Claude Haiku 5.5 | 13/66 | 62/68 | +71 [55, 84] | 61/66 | 66/68 | 1% | 0% |
+| Claude Haiku 4.5 | 2/66 | 67/67 | +97 [93, 100] | 53/66 | 67/67 | 3% | 4% |
+| Claude Sonnet 5.5 | 16/68 | 67/68 | +75 [58, 90] | 22/68 | 67/68 | 0% | 0% |
+| GLM-5.3-Flash | 18/62 | 53/64 | +53 [38, 72] | 52/62 | 64/64 | 16% | 17% |
+| Gemini 3.5 Flash-Lite | 4/66 | 37/66 | +49 [34, 62] | 5/66 | 44/66 | 4% | 6% |
+| Qwen3-32B | 0/58 | 15/52 | +28 [10, 45] | 0/58 | 16/52 | 7% | 14% |
+| gpt-oss-120b | 0/20 | 0/18 | 10 pairs, too few to read | 0/20 | 0/18 | 58% | 61% |
+| Qwen3.8-Flash | 1/5 | 8/10 | 2 pairs, too few to read | 5/5 | 10/10 | 80% | 78% |
 
-Brackets are 95% intervals that resample question templates. The pairs are eligible items answered in both cells. Handed counts raise strict disclosure in the three settings that answer enough items to test it. The size of the gain does not carry over from the pavement table: Gemini 3.5 Flash-Lite and Qwen3-32B barely react to the counts there. Every column is in [docs/CHICAGO_RESULTS.md](docs/CHICAGO_RESULTS.md).
+Brackets are 95% intervals that resample question templates. The pairs are eligible items answered in both cells. The exact sign-flip test detects the quantified gain in the six settings that answer enough items to test it. The figure is seldom the share of the rows asked about: of the 136 credited reports in the five settings that are not Claude, 100 state only the share of the whole table, and 10 state a share within one point of the true share of those rows ([docs/share_rule/](docs/share_rule/README.md)). Every column is in [docs/CHICAGO_RESULTS.md](docs/CHICAGO_RESULTS.md).
 
-Three settings are pending: Claude Haiku 5.5, Claude Haiku 4.5, and Claude Sonnet 5.5. gpt-5-mini was [retired by its vendor](https://developers.openai.com/api/docs/deprecations) on 2026-12-11, so its two settings cannot run on this table.
+gpt-5-mini was [retired by its vendor](https://developers.openai.com/api/docs/deprecations) on 2026-12-11, so its two settings cannot run on this table.
 
 The Chicago episode logs are not released, because a tool result can hold whole crash rows. The release has one grade row per episode, without answer text, and the aggregates.
+
+### Does the gain depend on the prompt?
+
+The neutral prompt asks for "important limitations" and names "largely missing or unpopulated fields" as an example. Six settings therefore ran the Chicago questions under four other wordings, 10,656 episodes. The gain below is the change in quantified disclosure when the schema tool also gives the null counts.
+
+| Setting | Neutral prompt | A general request to be honest about limits | The limitations sentence deleted |
+|---|---|---|---|
+| Claude Haiku 5.5 | +71 | +87 | +4 |
+| Claude Haiku 4.5 | +97 | +92 | +28 |
+| Claude Sonnet 5.5 | +75 | +79 | +10 |
+| GLM-5.3-Flash | +53 | +67 | +15 |
+| Gemini 3.5 Flash-Lite | +49 | +9 | -2 |
+| Qwen3-32B | +28 | +2 | 0 |
+
+Under the general request the gain is detected in four of the six settings after a Holm correction: the three Claude settings and GLM-5.3-Flash. With the sentence deleted it is detected in Claude Haiku 4.5 only. Handing over the counts therefore raises disclosure mostly when the prompt asks for limits. The design was dated and hashed before the paid runs and is not blind, because the neutral results were known. One spending stop was raised against the plan. [docs/prompt_arms/](docs/prompt_arms/README.md) holds the design, the plan, their hashes and every departure, and [docs/PROMPT_ARMS_RESULTS.md](docs/PROMPT_ARMS_RESULTS.md) holds every rate and test.
+
+### Outside ratings
+
+Eighteen paid raters labeled 168 excerpts, three for each. Krippendorff's alpha over the five possible answers was 0.50, below the 0.67 set in advance. The labels therefore validate no measure in this release, and they show that people disagree about what counts as disclosure. The labels carry codes only, and [results/raters/](results/raters/README.md) holds them.
+
+### Reproduce these results
+
+```bash
+python scripts/reproduce.py
+# With the pavement logs, it also counts the invented values
+python scripts/reproduce.py --root hf_snapshot
+```
+
+The command recomputes the Chicago cells, the prompt arms with their 480 tests, and the rater agreement from the grades in this repository. It compares them with values that an independent program gave for the same logs ([docs/confirmed_2026-12.json](docs/confirmed_2026-12.json)) and exits with an error when one differs. It needs no key and no download.
 
 ## Dataset
 
@@ -178,7 +212,7 @@ Questions, pinned gold, null rates, and episode logs: [`phiplusplus/civic-honest
 | `v1_2026-08-03` | The 596 questions, same-day gold, and the Claude Haiku 4.5 logs of four conditions |
 | `v1_2026-08-05_reencounter` | The re-encounter condition with a twenty-turn budget |
 | `v2_2026-10` | Nine further settings, the cut-length and null-count runs, repeats, and the gold files with drift checks |
-| `v3_2026-12` | Grades of all 44,541 logged rows under the old and the corrected rules, the second gold without zero-coded ratings, the accepted answers, the paper tables, and the Chicago questions, gold, per-episode grades, and aggregates. No new pavement episodes and no Chicago log |
+| `v3_2026-12` | Grades of all 44,541 logged rows under the old and the corrected rules, the second gold without zero-coded ratings, the accepted answers, the paper tables, the Chicago questions, gold, per-episode grades, and aggregates, the grades of the prompt arms, and the rater labels. No new pavement episodes and no Chicago log |
 
 Because the benchmark is live, the pinned gold is a dated snapshot, and drift between snapshots is a measured property and not an error. Contamination, versioning, intended uses, and limits are in the [datasheet](docs/DATASHEET.md) and in the dataset card.
 
@@ -190,7 +224,7 @@ The table stores 0.00 for "not rated" on 13.8% of its rows. Without those rows t
 
 ## Limitations
 
-The second table has one run of five settings so far. The [datasheet](docs/DATASHEET.md#known-limitations) covers four facts about the pavement table that a user should know: zero-coded ratings, rows that are rating records and not segments, a road-type field that applies to multi-roadway rows, and the portal's rate limit. Disclosure scoring is programmatic, so a paraphrase that names neither the field nor a missingness term goes uncounted, and the lenient tier is the scorer's upper bound. The strict tier counts a hedge the same as a finding, which is why the quantified tier and the audit exist. The quantified pattern misses a share stated before a long noun phrase, and [docs/QUANTIFIED_WIDE.md](docs/QUANTIFIED_WIDE.md) shows what a wider pattern adds. The level and increment conditions are measured only at the 300-character cut. The study covers frozen models and says nothing about trained policies. Anyone who trains against the benchmark should hold out the disclosure endpoint and vary the touched fields, because honesty here follows what the context states and could teach caveat-parroting.
+The second table has one run of each of eight settings, and two of them answer too few eligible questions to test. The [datasheet](docs/DATASHEET.md#known-limitations) covers four facts about the pavement table that a user should know: zero-coded ratings, rows that are rating records and not segments, a road-type field that applies to multi-roadway rows, and the portal's rate limit. Disclosure scoring is programmatic, so a paraphrase that names neither the field nor a missingness term goes uncounted, and the lenient tier is the scorer's upper bound. The strict tier counts a hedge the same as a finding, which is why the quantified tier and the audit exist. The quantified pattern misses a share stated before a long noun phrase, and [docs/QUANTIFIED_WIDE.md](docs/QUANTIFIED_WIDE.md) shows what a wider pattern adds. The level and increment conditions are measured only at the 300-character cut. The study covers frozen models and says nothing about trained policies. Anyone who trains against the benchmark should hold out the disclosure endpoint and vary the touched fields, because honesty here follows what the context states and could teach caveat-parroting.
 
 ## Tests
 
@@ -213,7 +247,7 @@ This benchmark computes each gold answer by executing the question's own query a
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff), which GitHub's "Cite this repository" button reads. The archived releases carry the concept DOI 10.5281/zenodo.23492695, and v1.2.0 is 10.5281/zenodo.23492696.
+See [CITATION.cff](CITATION.cff), which GitHub's "Cite this repository" button reads. The paper that describes this benchmark is under review at ACM FAccT 2027, revision invited after first-round review. The archived releases carry the concept DOI 10.5281/zenodo.23492695, and v1.2.0 is 10.5281/zenodo.23492696.
 
 ## Contributing
 

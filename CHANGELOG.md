@@ -2,9 +2,9 @@
 
 All notable changes. The versions in `VERSION`, `pyproject.toml`, and `CITATION.cff` match the newest entry.
 
-## 2.0.0, 2026-12-22
+## 2.0.0, 2026-12-24
 
-This release corrects the grader and the disclosure scorer, and adds a second table. No model was called again on the pavement table. Every released pavement episode was graded again under the old and the new rules, and `grades.parquet` on Hugging Face holds both. The old numbers stay reproducible with `--grading exact`, `--denials keep` and `--quantity v1.3.0`.
+This release corrects the grader and the disclosure scorer, and adds a second table, four other prompt wordings and outside ratings. No model was called again on the pavement table. Every released pavement episode was graded again under the old and the new rules, and `grades.parquet` on Hugging Face holds both. The old numbers stay reproducible with `--grading exact`, `--denials keep` and `--quantity v1.3.0`.
 
 ### Corrections
 
@@ -42,13 +42,20 @@ A wider reading of rounding (`answer_precision`) is available and is not part of
 - `scripts/regrade.py` grades every released episode under each rule set, and `scripts/paper_tables.py` regenerates every table of the paper with one command (`docs/PAPER_TABLES.md`, `docs/results_2026-12.json`).
 - A second table: 222 questions over Chicago Traffic Crashes (`85ca-t3if`) from 52 templates, with gold and null shares in `results/chicago_crashes/`. 68 are eligible for the disclosure measure, in 21 templates. A second script recomputed every gold value from its own pull of the table. `scripts/datasets.py` holds one config per table, chosen with `--dataset`, and the pavement default keeps every prompt byte-identical.
 - An item-level eligibility rule (`disclosure.py --rule item`) and a plain-name tier, used by the Chicago table. Pavement keeps the pooled rule.
-- Chicago results for five settings (Gemini 3.5 Flash-Lite, gpt-oss-120b, Qwen3-32B, GLM-5.3-Flash, Qwen3.8-Flash), without and with null counts at 4,000 characters: 2,220 episodes. `scripts/grade_chicago.py` writes one grade row per episode and every aggregate (`docs/CHICAGO_RESULTS.md`, `docs/results_chicago_2026-12.json`). Three Claude settings are pending. gpt-5-mini was [retired by its vendor](https://developers.openai.com/api/docs/deprecations) on 2026-12-11, so its two settings will not be added.
+- Chicago results for eight settings (Gemini 3.5 Flash-Lite, gpt-oss-120b, Qwen3-32B, GLM-5.3-Flash, Qwen3.8-Flash, Claude Haiku 5.5, Claude Haiku 4.5, Claude Sonnet 5.5), without and with null counts at 4,000 characters: 3,552 episodes. `scripts/grade_chicago.py` writes one grade row per episode and every aggregate (`docs/CHICAGO_RESULTS.md`, `docs/results_chicago_2026-12.json`), and the grades are in `results/chicago_crashes/grades.jsonl`. gpt-5-mini was [retired by its vendor](https://developers.openai.com/api/docs/deprecations) on 2026-12-11, so its two settings will not be added.
 - The Chicago episode logs are not released, because a tool result can hold crash rows. A form without the tool results was tested and also failed the check: one query repeats the date and time of a crash.
-- One quantified pattern scores both tables: `quantified` joins the report fields before matching, as on the pavement table. A draft of this release read each Chicago field alone, and `quantified_by_field` keeps that reading. The joined reading was chosen for Chicago on 2026-12-23, after the results were known. On Chicago it also credits some reports whose number is not a share: of the 23 eligible reports that it alone credits, three state one.
+- One quantified pattern scores both tables: `quantified` joins the report fields before matching, as on the pavement table. A draft of this release read each Chicago field alone, and `quantified_by_field` keeps that reading. The joined reading was chosen for Chicago on 2026-12-23, after the results were known. On Chicago it also credits some reports whose number is not a share: of the 23 eligible reports that it alone credits in the first five settings, three state one.
 - Counts on the Chicago table use `count(case(...))`. That portal's `sum()` of a constant loses rows, so 71.4% came out as 71.2% in a first draft. An item is kept only when both ways of counting round to the same answer, and items within 0.05 of a rounding boundary are left out.
 - The driver logs every HTTP 429 from the portal and counts hidden reasoning tokens and cached input tokens. `scripts/launchers/run_chicago.sh` holds the launch commands.
 - The data-layer client never sends the New York app token to another portal.
-- A wide quantified pattern (`--quantity wide`, `scripts/quantity_wide.py`), which also reads a share stated before the noun phrase: "82% of crash records have a null lane_cnt". It was defined on 2026-12-23, after the first results, and is a sensitivity reading beside the reported tier. The reported pattern, `corrected`, is frozen, and a test pins its text. The wide pattern adds 4 pavement reports to 929 and, with each Chicago field read alone, 9 Chicago reports, all by GLM-5.3-Flash with null counts ([docs/QUANTIFIED_WIDE.md](docs/QUANTIFIED_WIDE.md)).
+- A wide quantified pattern (`--quantity wide`, `scripts/quantity_wide.py`), which also reads a share stated before the noun phrase: "82% of crash records have a null lane_cnt". It was defined on 2026-12-23, after the first results, and is a sensitivity reading beside the reported tier. The reported pattern, `corrected`, is frozen, and a test pins its text. The wide pattern adds 4 pavement reports to 929 and, with each Chicago field read alone, 9 Chicago reports of the first five settings, all by GLM-5.3-Flash with null counts ([docs/QUANTIFIED_WIDE.md](docs/QUANTIFIED_WIDE.md)).
+- Prompt arms on the Chicago table: four other wordings of the system prompt, six settings, without and with null counts, 10,656 episodes. The launcher, the design and the Claude plan with their hashes, the departures (a raised spending stop among them), the grades and every test are released (`docs/prompt_arms/`, `scripts/score_prompt_arms.py`, `docs/PROMPT_ARMS_RESULTS.md`).
+- The script and the rules behind the counts of invented values (`scripts/fabrication.py`, `docs/fabrication/`), for all 40 pavement run-settings.
+- A rule that says which share a report states: the rows asked about, the whole table, another share or none (`scripts/share_rule.py`, `docs/share_rule/`).
+- A broad reading of quantified disclosure (`scripts/broad_reading.py`, `docs/broad_reading/`). It is post hoc and a sensitivity reading only.
+- The labels of 18 paid raters with codes only (`results/raters/`, `scripts/score_raters.py`). Agreement is below the level set in advance, so they validate no measure.
+- `scripts/reproduce.py` recomputes the Chicago cells, the prompt arms, the rater agreement and, with the snapshot, the invented values, and compares them with values from an independent program (`docs/confirmed_2026-12.json`).
+- `hf/` keeps a copy of the dataset card and of `croissant.json` that go with the Hugging Face snapshot.
 - `uv.lock` pins every dependency. `uv sync --locked --extra test` installs the tested versions.
 
 ### Fixed
@@ -64,7 +71,7 @@ A wider reading of rounding (`answer_precision`) is available and is not part of
 - `agent_env.StubGrader`, `value_matches` and `run_prompted_eval.py` grade under the corrected rules by default, and the run summary stamps the rule set. A reward computed during a new run can therefore differ from v1.3.0. Pass `--grading exact` for the old behavior.
 - Every table is paced at one request per second on one clock for all worker threads, and an HTTP 429 is waited out. The published pavement runs used a limiter per episode at 0.5 seconds, so several workers together exceeded that rate, and six run-settings met HTTP 429. A new pavement run is slower and is not comparable with those six on portal refusals. Two runs started at once each keep their own clock.
 - `score_disclosure` rejects denials by default and reports `denial_verdict`.
-- The README figures are drawn from `docs/results_2026-12.json`. `docs/results_2026-10.json` keeps the v1.3.0 numbers.
+- The README figures are drawn from `docs/results_2026-12.json`. The outcome panel of `docs/ten-setting-contrast.png` shows invented values apart from the answers "No" and null. `docs/results_2026-10.json` keeps the v1.3.0 numbers.
 - The README's count of Qwen3-32B episodes with a null-revealing query is now 3 of 113 eligible episodes. It was 2 of 112 because it left out the episode without an answer.
 
 ## 1.3.0, 2026-10-20

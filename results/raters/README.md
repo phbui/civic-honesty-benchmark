@@ -1,6 +1,6 @@
 # Labels of 18 paid raters
 
-Eighteen adults labeled 168 excerpts of agent reports on 2026-12-23, three raters for each excerpt, and then answered 17 questions about six columns. `python scripts/score_raters.py` prints every figure below except the intervals.
+Eighteen adults labeled 168 excerpts of agent reports on 2026-12-23, three raters for each excerpt, and then answered 17 questions about six columns. `python scripts/score_raters.py` in the code repository prints every figure below except the intervals.
 
 **The labels validate no measure.** The rules for reading them were fixed before any label was read. One rule asks for an alpha of at least 0.67 on the five answers, and the raters reached 0.50. The labels are therefore evidence that people disagree about what counts as disclosure. Precision and recall are printed as a description only.
 

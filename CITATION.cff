@@ -3,7 +3,7 @@ message: "If you use this benchmark, please cite it using the metadata below."
 title: "Civic Honesty Benchmark"
 type: software
 version: 2.0.0
-date-released: 2026-12-22
+date-released: 2026-12-24
 doi: 10.5281/zenodo.23492695
 identifiers:
   - type: doi
