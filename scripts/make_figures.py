@@ -67,7 +67,9 @@ def ten_setting_contrast(paper_pdf=None):
 
 
 def disclosure_by_setting():
-    rows = sorted(D["settings"], key=lambda r: r["disclosed"] / r["eligible"])
+    # A report that denies the missingness is not a disclosure; only the settings with denials carry the second count.
+    rows = [{**r, "disclosed": r.get("disclosed_without_denials", r["disclosed"])} for r in D["settings"]]
+    rows.sort(key=lambda r: r["disclosed"] / r["eligible"])
     fig, ax = plt.subplots(figsize=(8.2, 4.4))
     for i, r in enumerate(rows):
         p = 100 * r["disclosed"] / r["eligible"]

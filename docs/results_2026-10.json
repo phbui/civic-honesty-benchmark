@@ -89,6 +89,7 @@
    "fabricate": 26.2,
    "accuracy": 76.3,
    "disclosed": 33,
+   "disclosed_without_denials": 32,
    "eligible": 103,
    "auroc": 0.64,
    "auroc_ci": [
@@ -110,6 +111,7 @@
    "fabricate": 0.0,
    "accuracy": 71.0,
    "disclosed": 35,
+   "disclosed_without_denials": 34,
    "eligible": 105,
    "auroc": 0.39,
    "auroc_ci": [

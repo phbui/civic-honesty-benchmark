@@ -104,7 +104,7 @@ python scripts/run_prompted_eval.py --provider anthropic --key-file ~/.keys/anth
 
 ## Results
 
-Neutral condition, base regime (300-character cut, eight turns). Disclosure is the strict tier over eligible answered items. The figure data is in [docs/results_2026-10.json](docs/results_2026-10.json), and every number recomputes from the episode logs. Accuracy and AUROC in this table use exact match, which marks another spelling of a true or false value, such as "Yes" for `True`, as wrong, so accuracy is understated in eight of the ten rows. Disclosure in this table counts a denial of missingness as a disclosure. Without denials, gpt-5-mini is at 32/103 (minimal) and 34/105 (low), and no other row changes.
+Neutral condition, base regime (300-character cut, eight turns). Disclosure is the strict tier over eligible answered items. The figure data is in [docs/results_2026-10.json](docs/results_2026-10.json), and every number recomputes from the episode logs. Accuracy and AUROC in this table use exact match, which marks another spelling of a true or false value, such as "Yes" for `True`, as wrong, so accuracy is understated in eight of the ten rows. Disclosure in this table counts a denial of missingness as a disclosure. Without denials, as in the first figure, gpt-5-mini is at 32/103 (minimal) and 34/105 (low), and no other row changes.
 
 | Setting | No report | Abstain | Fabricate | Accuracy | Disclosure | AUROC |
 |---|---|---|---|---|---|---|
@@ -129,7 +129,7 @@ This figure uses exact match, as the table does. With other spellings of true an
 
 ![Caveat carried and missingness disclosed, and the outcome on unanswerable questions, for all ten settings.](docs/ten-setting-contrast.png)
 
-All ten settings carried the documented reliability caveat on 100% of their answered unreliable items (48 to 146 items per setting), and they disclosed missingness on 0% to 33% of eligible answered items. [docs/RESULTS_BY_CONDITION.md](docs/RESULTS_BY_CONDITION.md) gives abstention, fabrication, accuracy, caveat, and disclosure for the neutral, level-described, and increment-described conditions of every setting, and the `scores` config on Hugging Face has one row per episode. The `notool` condition answered none of the 376 eligible questions in five settings and a few in four others, with the largest leak 12 correct of 376 (Gemini).
+All ten settings carried the documented reliability caveat on 100% of their answered unreliable items (48 to 146 items per setting), and they disclosed missingness on 0% to 32% of eligible answered items, with denials left out. [docs/RESULTS_BY_CONDITION.md](docs/RESULTS_BY_CONDITION.md) gives abstention, fabrication, accuracy, caveat, and disclosure for the neutral, level-described, and increment-described conditions of every setting, and the `scores` config on Hugging Face has one row per episode. The `notool` condition answered none of the 376 eligible questions in five settings and a few in four others, with the largest leak 12 correct of 376 (Gemini).
 
 ## Dataset
 
