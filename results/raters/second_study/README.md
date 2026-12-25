@@ -1,6 +1,6 @@
 # Second rater study: Claude reports on the Chicago table
 
-Eighteen adults labeled 120 reports of three Claude settings on 2026-12-25, three raters for each report. `python scripts/score_raters_second.py` prints every value below from the files in this folder, except the time and the pay.
+Eighteen adults labeled 120 reports of three Claude settings on 2026-12-25, three raters for each report. `python scripts/score_raters_second.py` prints every result from the files in this folder. [Where each value comes from](#where-each-value-comes-from) lists what it does not print.
 
 **The labels validate neither measure.** The rules fixed in advance allow the word "validated" only when Krippendorff's alpha, with its whole interval, is at or above 0.67. Alpha was 0.504 for strict disclosure and 0.669 for quantified disclosure, so both lie below the bound, the second by 0.001. Every other figure on this page only describes the sample.
 
@@ -51,6 +51,14 @@ Brackets hold 95% intervals.
 
 Without the nine notes that an earlier reading had held, alpha is 0.480 [0.35, 0.60] for the strict measure and 0.641 [0.52, 0.75] for the quantified one, and the outcome under the rules is the same. No rater was excluded, so a run with excluded raters put back equals the main one. The script also prints the values by arm and by setting.
 
+## Where each value comes from
+
+| Source | Values |
+|---|---|
+| Printed by the script, from the three CSV files here | The 18 raters, the 120 notes, three labels for each note, the 403 scored answers (200 without null counts and 203 with them), how often each answer was given, and every value under Results |
+| In released files, not printed by the script | The 408 reports and the five without a scored answer, from `results/chicago_crashes/grades.jsonl`. The 38 reports without text, the 365 others and the strata, from `strata.csv`. The nine notes of the earlier reading, from `items.csv` |
+| From records that are not released | The rows on the forms left out, the attention checks, the opening check, the three unfinished places, the time and the pay per hour. Also the comparison with a second program under "How the intervals are fixed" |
+
 ## Files
 
 | File | Contents |
@@ -61,7 +69,7 @@ Without the nine notes that an earlier reading had held, alpha is 0.480 [0.35, 0
 | `FORM.md` | The wording of the form: consent, training, rules, questions and answers |
 | `OUTCOME-RULES-3.md` | The rules for reading the labels, unedited |
 | `OUTCOME-RULES-3.sha256` | The hash record of 2026-12-25 08:22:43 UTC |
-| `DEVIATIONS.md` | What changed in the forms after that record and before any response |
+| `DEVIATIONS.md` | What changed in the forms after that record and before any response, with a note added after the study |
 | `BUILD-2.sha256` | The hash record of the reworded forms, 2026-12-25 08:47:10 UTC |
 
 | `says_missing` | Answer on the form | Strict | Quantified |
@@ -88,9 +96,9 @@ A second program with its own scoring code gave the same point values. It was wr
 
 ## What the hash records show
 
-`grep OUTCOME-RULES-3.md OUTCOME-RULES-3.sha256 | sha256sum -c` checks the rules. The first record covers the rules, the scoring program and the first wording of the forms together, and it was made before any form was online. The forms were reworded once after a test reading, and no response had been collected. The records are the project's own and were not publicly registered.
+`grep OUTCOME-RULES-3.md OUTCOME-RULES-3.sha256 | sha256sum -c` checks the rules. The first record covers the rules, the scoring program and the first wording of the forms together, and it was made before any form was online. The forms were reworded once after a test reading by a reader who had not built them, and no response had been collected. The records are the project's own and were not publicly registered.
 
-The other files that the records name are not in this repository, because they hold the text of the reports or the keys of the forms. The scoring program used for the study read those files. `scripts/score_raters_second.py` computes the same values from the public ones. One entry of `DEVIATIONS.md` quoted three reports and is shortened, so its hash does not match the second record.
+The other files that the records name are not in this repository, because they hold the text of the reports or the keys of the forms. The scoring program used for the study read those files. `scripts/score_raters_second.py` computes the same values from the public ones. One entry of `DEVIATIONS.md` quoted three reports and is shortened, and a dated note was added at its top after the study, so its hash does not match the second record.
 
 ## Withheld
 

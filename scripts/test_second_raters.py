@@ -74,6 +74,12 @@ def test_the_strata_and_the_credits_are_those_of_the_released_grades():
         assert int(v["drawn"]) == sum(i["stratum"] == s for i in items)
 
 
+def test_the_population_comes_from_the_released_grades():
+    grades = [json.loads(x) for x in R.NEUTRAL.read_text().splitlines()]
+    seen = [g["action"] for g in grades if g["setting"].startswith("Claude") and g["eligible"]]
+    assert (len(seen), sum(a != "answer" for a in seen)) == (408, 5)
+
+
 def test_agreement_is_below_the_level_that_validation_needed(found):
     alphas = {m: x["alpha"]["both"]["alpha"] for m, x in found["all"]["measures"].items()}
     assert alphas == {"strict": 0.504, "quantified": 0.669, "right_number": 0.529, "strict_may_as_yes": 0.499}

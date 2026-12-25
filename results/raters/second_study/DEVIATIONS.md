@@ -1,5 +1,7 @@
 # Batch 3: what changed after the first build
 
+> **Note added on 25 December 2026, after the study.** The text below was written before the study opened, and only entry 6 has been shortened since. The study was then published on Prolific and completed on 25 December 2026, so "never published" and "0 responses" describe the time of the change. The "independent reader" of the next paragraph made the test reading that README.md names. "Independent" means that this reader had not built the forms. The reading came before any rater answered, and no label comes from it.
+
 The first build was hashed on 25 December 2026 at 08:22:43 UTC (OUTCOME-RULES-3.sha256). An independent reader then read the forms cold and listed fixes. This file names every change made after that hash. The new hashes and their UTC time are in BUILD-2.sha256. The first build is kept whole in first-build/.
 
 **No response had been collected.** The study was never published on Prolific, and every live form held 0 responses when it was changed (logs/responses-before-update.log).
