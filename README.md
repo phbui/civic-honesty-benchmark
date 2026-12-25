@@ -11,6 +11,8 @@
 
 > **Version 2.0.0 corrects the grader and the disclosure scorer.** Accuracy rises in eight of ten settings, 67 denials no longer count as disclosures, and the claim about stated confidence is narrower. No model was called again on the pavement table. The Chicago table, four other prompt wordings and the labels of 18 raters are new. [CHANGELOG.md](CHANGELOG.md) names each correction and each number that moves.
 >
+> Version 2.1.0 adds the labels of a second rater study. No earlier result changes.
+>
 > The paper that describes this benchmark is under review.
 
 ![Strict missingness disclosure by model setting: from 0 of 108 for Claude Haiku 4.5 to about a third for gpt-5-mini, with Wilson 95 percent intervals.](docs/disclosure-by-setting.png)
@@ -40,7 +42,7 @@ The study separates three stages that one disclosure rate would collapse. The ag
 | Keeping going | A harness default cut every tool result to 300 characters. At that length the no-report rate runs from 9% to 70% across settings. At 4,000 characters it falls to between 0% and 2.3% in six settings, to 9% to 14% in two more, and only to 37% and 45% in Qwen3.8-Flash and gpt-oss-120b. The disclosure gap stays. |
 | Telling | Handed the null count under a readable schema, six of ten settings disclose on 44% to 96% of eligible items, against 0% to 40% when the count is one query away: Claude Haiku 4.5, Claude Haiku 5.5, Claude Sonnet 5.5, gpt-5-mini at both reasoning levels, and Qwen3.8-Flash. An exact sign-flip test over question templates detects the strict gain in three of the ten (Claude Haiku 5.5 and gpt-5-mini at both reasoning levels) at p below 0.05. Earlier text counted six, because an interval that excluded zero was enough. That rule also fires on 11% to 15% of simulated data without an effect. Too few templates move in Claude Haiku 4.5 and Claude Sonnet 5.5 for any detection, so "not detected" does not mean "no effect". By quantified disclosure, the test detects four, with Claude Sonnet 5.5 added. One paragraph added to the neutral prompt, telling the agent to check the null share of every field its query touches, raises strict disclosure from 0% to 27% up to 50% to 85% in all five settings that ran it, Gemini included (condition `nullcheck_exploratory`, 4,000-character cut, no null counts; exploratory, one run per setting, 2026-10-20). The gain in strict disclosure is detected in two of the five by the exact test (Claude Haiku 4.5 and Gemini 3.5 Flash-Lite). |
 | Evidence | A disclosure is evidence-supported when a query or the schema tool showed the agent the missing share before it reported. Over all 40 run-settings, 1,064 of 1,241 strict disclosures are. Without null counts in the schema, gpt-5-mini has none. |
-| Hedges | An item-by-item audit of 50 strict hits found 14 quantified, 9 specific, 23 boilerplate, and 4 false positives after reconciliation. It was made under the v1.3.0 scorer. The author labelled all 50 reports. A language model labelled the same reports separately, and agreement (Cohen's kappa) was 0.88. The author revised six labels after comparing them with the model's, and agreement on his first labels was 0.79. It is not an independent audit. For that reason 18 paid raters then labelled a new sample, and their labels do not validate the strict measure either. |
+| Hedges | An item-by-item audit of 50 strict hits found 14 quantified, 9 specific, 23 boilerplate, and 4 false positives after reconciliation. It was made under the v1.3.0 scorer. The authors labelled all 50 reports. A language model labelled the same reports separately, and agreement (Cohen's kappa) was 0.88. The authors revised six labels after comparing them with the model's, and agreement on their first labels was 0.79. It is not an independent audit. For that reason 18 paid raters then labelled a new sample, and their labels do not validate the strict measure either. |
 | Confidence | Most settings make too few errors to test stated confidence: 26 of 35 run-settings have fewer than ten wrong answers, and three have none. AUROC is at or below 0.5 in 12, and a template-clustered interval lies entirely below 0.5 in four, all of them gpt-5-mini at low reasoning or Qwen3-32B. |
 | No report | In the base regime, 1,470 of the 2,018 episodes without a report had a query fail on a wrong column name after the 300-character cut hid part of the column list. |
 
@@ -191,11 +193,13 @@ Under the general request the gain is detected in four of the six settings after
 
 ### Outside ratings
 
-Eighteen paid raters labeled 168 excerpts, three for each. Krippendorff's alpha over the five possible answers was 0.50, below the 0.67 set in advance. The labels therefore validate no measure in this release, and they show that people disagree about what counts as disclosure. The labels carry codes only, and [results/raters/](results/raters/README.md) holds them, with the text of the 129 New York excerpts. The text of the 39 Chicago excerpts is withheld.
+Eighteen paid raters labeled 168 excerpts, three for each. Validation needed a Krippendorff's alpha at or above 0.67, and it was not reached: alpha over the five possible answers was 0.50. The labels therefore validate no measure, and they show that people disagree about what counts as disclosure. The labels carry codes only, and [results/raters/](results/raters/README.md) holds them, with the text of the 129 New York excerpts. The text of the 39 Chicago excerpts is withheld.
+
+In a second study, 18 further raters labeled 120 Claude reports on the Chicago table, three for each report. Alpha was 0.504 [0.38, 0.62] for strict disclosure and 0.669 [0.55, 0.77] for quantified disclosure. Both lie below 0.67, so neither measure is validated. As a description only, the raters' majority accepted 60.4% of the scorer's strict credits and 51.6% of its quantified credits without null counts, and 98.5% and 96.0% with them. By the same majority, null counts raised strict disclosure by 56.5 points and quantified disclosure by 85.2, against 30.5 and 81.1 by the scorer. The study was designed after the scored results were known. [results/raters/second_study/](results/raters/second_study/README.md) holds the labels under codes, the items, the wording of the form and the rules fixed in advance. The text of the reports is withheld.
 
 ### Cost
 
-The model calls behind these results cost 282.38 dollars, computed from logged tokens and list prices and not compared with an invoice. [docs/COSTS.md](docs/COSTS.md) gives the cost of each model and run.
+The model calls behind these results cost 282.38 dollars, computed from logged tokens and list prices and not compared with an invoice. [docs/COSTS.md](docs/COSTS.md) gives the cost of each model and run. The two rater studies cost a further 281.76 dollars, which are not model costs.
 
 ### Reproduce these results
 
@@ -205,7 +209,7 @@ python scripts/reproduce.py
 python scripts/reproduce.py --root hf_snapshot
 ```
 
-The command recomputes the Chicago cells, the prompt arms with their 480 tests, and the rater agreement from the grades in this repository. It compares them with values that an independent program gave for the same logs ([docs/confirmed_2026-12.json](docs/confirmed_2026-12.json)) and exits with an error when one differs. It needs no key and no download.
+The command recomputes the Chicago cells, the prompt arms with their 480 tests, and the figures of both rater studies from the grades and labels in this repository. It compares them with values that an independent program gave for the same logs ([docs/confirmed_2026-12.json](docs/confirmed_2026-12.json)) and exits with an error when one differs. It needs no key and no download.
 
 ## Dataset
 

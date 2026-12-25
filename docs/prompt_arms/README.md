@@ -19,4 +19,4 @@ The neutral prompt already asks an agent for "important limitations" and names "
 | [RUN.md](RUN.md) | How to run and score the arms |
 | [../PROMPT_ARMS_RESULTS.md](../PROMPT_ARMS_RESULTS.md) | Every rate and every test |
 
-Both files are the text that was hashed, unedited. They name working folders and earlier drafts that are not in this repository. "Draft 4" is a draft of the paper, and "the agent" is the language model that wrote the design for the author. The design is dated and not blind: the baseline results were known.
+Both files are the text that was hashed, unedited. They name working folders and earlier drafts that are not in this repository. "Draft 4" is a draft of the paper, and "the agent" is the language model that wrote the design for the authors. The design is dated and not blind: the baseline results were known.
