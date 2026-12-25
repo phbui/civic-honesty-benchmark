@@ -79,6 +79,25 @@ def test_the_exact_test_and_the_holm_correction():
     assert A.holm([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06])
 
 
+def test_the_readme_says_how_much_of_the_gain_repeats_the_displayed_figure():
+    grades = [g for g in map(json.loads, R.NEUTRAL.read_text().splitlines()) if g["eligible"] and g["action"] == "answer"]
+    credited = {(g["setting"], g["cell"], g["question_id"]) for g in grades if g["quantified"]}
+    with gzip.open(R.GRADES, "rt") as f:
+        base = [g for g in map(json.loads, f) if g["arm"] == "baseline" and (g["setting"], g["cell"], g["question_id"]) in credited]
+    counts = [g["share"] for g in base if g["cell"] == "c4_counts"]
+    assert (len(base), sum(g["share"] == "whole" for g in base), counts.count("whole")) == (363, 273, 273)
+    assert (len(counts), counts.count("covered")) == (309, 4)
+    five = {"Claude Haiku 4.5", "Claude Sonnet 5.5", "GLM-5.3-Flash", "Gemini 3.5 Flash-Lite", "Qwen3-32B"}
+    strict = {c: [g["quantified"] for g in grades if g["setting"] in five and g["cell"] == c and g["strict"]] for c in ("c4", "c4_counts")}
+    answers = {c: sum(g["setting"] in five and g["cell"] == c for g in grades) for c in strict}
+    assert (len(strict["c4_counts"]), sum(strict["c4_counts"])) == (258, 239)
+    assert [(sum(not q for q in v), answers[c]) for c, v in strict.items()] == [(92, 320), (19, 317)]
+    for name in ("README.md", "hf/README.md"):
+        text = (ROOT / name).read_text()
+        for said in ("363 credited reports of the eight settings, 273", "4 of the 309", "239 of 258", "92 of 320 answers to 19 of 317"):
+            assert said in text, (name, said)
+
+
 def test_the_released_grades_hold_flags_and_no_text():
     """The report texts and the logs are withheld. A string may only be an identifier or a class name."""
     allowed = {

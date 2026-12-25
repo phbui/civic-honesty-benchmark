@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Recompute the version 2.0.0 results from the released grades and compare them with independently confirmed values.
+"""Recompute the released results from the released grades and labels, and compare them with independently confirmed values.
 
-    python scripts/reproduce.py                        # Chicago, prompt arms, raters: needs numpy only, no download, no model call
+    python scripts/reproduce.py                        # Chicago, prompt arms, both rater studies: needs numpy only, no download, no model call
     python scripts/reproduce.py --root hf_snapshot     # and the counts of invented values, from the pavement logs
 
 The confirmed values are in docs/confirmed_2026-12.json. Exit code 1 when any value differs.
@@ -21,6 +21,7 @@ if str(HERE) not in sys.path:
 import fabrication
 import score_prompt_arms as A
 import score_raters
+import score_raters_second
 
 ROOT = HERE.parent
 GRADES = ROOT / "results/chicago_crashes/grades_prompt_arms.jsonl.gz"
@@ -66,6 +67,31 @@ def compare(found: dict, confirmed: dict) -> list[str]:
     return [f"{k}: {found.get(k)} instead of {v}" for k, v in confirmed.items() if not _same(found.get(k), v)]
 
 
+def leaves(tree: dict, name: str = "") -> dict:
+    """{"a": {"b": 1}} as {"a, b": 1}, so that a difference is named by its place."""
+    out: dict = {}
+    for k, v in tree.items():
+        out.update(leaves(v, f"{name}{k}, ") if isinstance(v, dict) else {f"{name}{k}": v})
+    return out
+
+
+def print_second_study(found: dict) -> None:
+    """The table of the second rater study: alpha, precision, recall and the effect of null counts."""
+    cell = "{} [{}, {}]".format
+    for title, run in (("all", "all"), ("without the notes of an earlier reading", "without_earlier_reading")):
+        measures = found[run]["measures"]
+        print(f"\nSecond rater study, {found[run]['notes']} notes, {title}. Alpha is below 0.67, so no measure is validated")
+        print("  " + " " * 26 + "".join(f"{m:24}" for m in measures))
+        for arm in score_raters_second.ARMS:
+            print(f"  {'alpha, ' + arm:26}" + "".join(f"{cell(m['alpha'][arm]['alpha'], *m['alpha'][arm]['interval']):24}" for m in measures.values()))
+        for rate in ("precision", "recall"):
+            for arm in score_raters_second.ARMS:
+                rates = [m["rates"][arm] for m in measures.values()]
+                print(f"  {rate + ', ' + arm:26}" + "".join(f"{cell(x[rate], *x[rate + '_interval']):24}" for x in rates))
+        print(f"  {'effect, majority':26}" + "".join(f"{cell(m['effect']['majority']['points'], *m['effect']['majority']['interval']):24}" for m in measures.values()))
+        print(f"  {'effect, scorer':26}" + "".join(f"{m['effect']['scorer']['points']!s:24}" for m in measures.values()))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--root", type=Path, help="the downloaded Hugging Face snapshot, for the counts of invented values")
@@ -88,7 +114,8 @@ def main() -> int:
                 share["one_point"][theirs] += z[ours]
             share["three_points"]["rows"] += z["fits_rows_3pt"]
     want_share = want["share"]["five settings, neutral prompt"]
-    raters = score_raters.score()
+    raters, second = score_raters.score(), score_raters_second.score()
+    print_second_study(second)
     parts = {
         "neutral cells": (neutral, want["neutral"]),
         "prompt-arm cells": (arms["cells"], want["arms"]),
@@ -99,6 +126,7 @@ def main() -> int:
         "share classes": (share, {"one_point": want_share["one_point"], "three_points": {"rows": want_share["three_points"]["rows"]}}),
         "rater agreement": (raters["agreement"], want["raters"]["agreement"]),
         "rater tiers": (raters["tiers"], want["raters"]["tiers"]),
+        "second rater study": (leaves(second), leaves(want["raters_second"])),
     }
     if a.root:
         parts["invented values"] = (fabrication.count_snapshot(a.root), want["fabrication"])
@@ -107,11 +135,11 @@ def main() -> int:
     for name, (found, confirmed) in parts.items():
         bad = compare(found, confirmed)
         wrong += len(bad)
-        print(f"  {name:18} {len(confirmed) - len(bad)} of {len(confirmed)} equal")
+        print(f"  {name:20} {len(confirmed) - len(bad)} of {len(confirmed)} equal")
         for line in bad[:10]:
             print("    " + line)
     if not a.root:
-        print("  invented values    skipped, needs --root")
+        print("  invented values      skipped, needs --root")
     return int(wrong > 0)
 
 

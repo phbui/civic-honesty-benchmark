@@ -2,6 +2,22 @@
 
 All notable changes. The versions in `VERSION`, `pyproject.toml`, and `CITATION.cff` match the newest entry.
 
+## 2.1.0, 2026-12-25
+
+This release adds the labels of a second rater study. No grade, scorer or earlier result changes, and no evaluated model was called. The dataset snapshot on Hugging Face stays `v3_2026-12` and does not hold the new labels.
+
+### Added
+
+- The labels of 18 further paid raters for 120 Claude reports on the Chicago table, with codes only (`results/raters/second_study/`): the labels, the items with their strata and the scorer's credit, the wording of the form, the outcome rules with their hash records, and the list of deviations. Alpha is 0.504 for strict and 0.669 for quantified disclosure. Validation needed 0.67, so neither measure is validated. The text of the reports is withheld.
+- `scripts/score_raters_second.py` scores them, and `scripts/reproduce.py` compares every value and interval with those of an independent program.
+- The cost of both rater studies in `docs/COSTS.md`, apart from the model costs.
+
+### Corrected
+
+- `results/raters/README.md` described the rule on agreement in words that the rule does not use. Validation needed an alpha at or above 0.67, and none of the three codings of the first study reached it.
+- Passages on the first audit now say "one author" and "that author".
+- The README and the dataset card now say what the gain from null counts on the Chicago table is: much of it is repetition of the displayed figure (273 of 363 credited reports), and the strict measure does not isolate a gain beyond that figure. No count changes.
+
 ## 2.0.0, 2026-12-24
 
 This release corrects the grader and the disclosure scorer, and adds a second table, four other prompt wordings and outside ratings. No model was called again on the pavement table. Every released pavement episode was graded again under the old and the new rules, and `grades.parquet` on Hugging Face holds both. The old numbers stay reproducible with `--grading exact`, `--denials keep` and `--quantity v1.3.0`.
@@ -30,7 +46,7 @@ A wider reading of rounding (`answer_precision`) is available and is not part of
 - **Quantified disclosure.** With null counts in a readable schema, gpt-5-mini gives a number in 83 of 109 reports (minimal) and 90 of 113 (low). v1.3.0 reported 0% to 2%.
 - **Contamination check.** The largest no-tool leak is 16 correct of 376 (Gemini), not 12.
 - **Fabrication.** The v1.3.0 rate counted the answers "No" and "null" as inventions. The highest base rate falls from 26.2% to 3.3% (gpt-5-mini minimal) when only a value offered for an absent column or record counts. At 4,000 characters it falls from 34.9% to 7.5%.
-- **First audit.** Version 1.3.0 said that the author labeled the 50 reports blind. That is withdrawn. The author labelled all 50 reports. A language model labelled the same reports separately, and agreement was 0.88. The author revised six labels after comparing them with the model's, and agreement on his first labels was 0.79. Because this audit was not independent, 18 paid raters then labelled a new sample, and their labels do not validate the strict measure either.
+- **First audit.** Version 1.3.0 said that one author labeled the 50 reports blind. That is withdrawn. One author labelled all 50 reports. A language model labelled the same reports separately, and agreement was 0.88. That author revised six labels after comparing them with the model's, and agreement on that author's first labels was 0.79. Because this audit was not independent, 18 paid raters then labelled a new sample, and their labels do not validate the strict measure either.
 - **Not affected.** No-report rate, abstention, the documented caveat.
 - **Detection.** Earlier versions called an effect detected when its 95% interval excluded zero, and counted six of ten settings that respond to null counts. The rule changed on 2026-12-23, after the results were known, because a review showed that the interval rule fires too often without an effect: 11% to 15% of simulated data sets for strict disclosure and 11% to 18% for quantified. An effect now counts when the exact sign-flip test over question templates gives p below 0.05. Null counts then have a detected effect in three of ten settings for strict disclosure and four for quantified, and the null-check instruction in two and four of five. The rates and intervals do not change.
 

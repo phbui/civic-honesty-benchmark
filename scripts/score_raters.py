@@ -8,7 +8,7 @@ excerpts.csv        the design of the 168 excerpts: the episode each came from, 
 
 Agreement is Krippendorff's alpha over the 161 excerpts drawn at random. Precision and recall weight each stratum by its size and take the
 majority of three raters as the truth. The analysis rules were fixed before any label was read. Their rule 5 fired: alpha for the five
-buttons lies below 0.67, so the labels are evidence of disagreement and validate no tier. The flags are those of the scorer when the
+buttons lies below 0.67, the level that validation needed, so the labels are evidence of disagreement and validate no tier. The flags are those of the scorer when the
 excerpts were drawn, before the Chicago reports were joined across fields. Intervals are in results/raters/README.md and are not computed here.
 """
 

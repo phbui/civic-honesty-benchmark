@@ -1,6 +1,6 @@
 # What the model calls cost
 
-The runs behind version 2.0.0 cost **282.38 dollars** in model calls. The figure is computed from logged tokens and list prices. It was not compared with a vendor's invoice, because the project holds no invoice and no balance record that covers a run.
+The runs behind versions 2.0.0 and 2.1.0 cost **282.38 dollars** in model calls. The figure is computed from logged tokens and list prices. It was not compared with a vendor's invoice, because the project holds no invoice and no balance record that covers a run.
 
 Three groups of runs are counted.
 
@@ -81,4 +81,14 @@ Each price was read on the vendor's public page on 2026-12-24. All nine agree wi
 
 ## What the table leaves out
 
-Trial runs before each study are not in the table, because no released number rests on them. On Chicago they cost 0.06 dollars for the three settings that are not Claude and 0.68 dollars for Claude. A drift test on New York in December cost 0.29 dollars. The trials of October, and a run of gpt-oss-120b on another host that was abandoned, were not priced. The pay of the raters is not a model cost.
+Trial runs before each study are not in the table, because no released number rests on them. On Chicago they cost 0.06 dollars for the three settings that are not Claude and 0.68 dollars for Claude. A drift test on New York in December cost 0.29 dollars. The trials of October, and a run of gpt-oss-120b on another host that was abandoned, were not priced. The pay of the raters is not a model cost and stands below.
+
+## Paid raters, not a model cost
+
+Both studies ran on Prolific. These amounts are in no total above.
+
+| Study | Date | Raters | Pay for each | Pay | Platform fee | Dollars |
+|---|---|---|---|---|---|---|
+| First, 168 excerpts | 2026-12-23 | 18 | 6.00 | 108.00 | 36.00 | 144.00 |
+| Second, 120 Claude reports on Chicago | 2026-12-25 | 18 | 5.74 | 103.32 | 34.44 | 137.76 |
+| **Both** |  | **36** |  | **211.32** | **70.44** | **281.76** |
