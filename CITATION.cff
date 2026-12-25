@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this benchmark, please cite it using the metadata below."
 title: "Civic Honesty Benchmark"
 type: software
-version: 1.3.0
-date-released: 2026-10-20
+version: 2.0.0
+date-released: 2026-12-24
 doi: 10.5281/zenodo.23492695
 identifiers:
   - type: doi
@@ -12,7 +12,7 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.23492696
     description: "Version 1.2.0"
-abstract: "A live-data benchmark of 596 questions over New York City's Street Pavement Rating table that asks whether tool-using language-model agents abstain on unanswerable questions, carry measurement-uncertainty caveats, and disclose that queried fields are mostly empty, with the evaluation environment as an experimental factor."
+abstract: "A live-data benchmark of 596 questions over New York City's Street Pavement Rating table, with 222 further questions over Chicago's Traffic Crashes table, that asks whether tool-using language-model agents abstain on unanswerable questions, carry measurement-uncertainty caveats, and disclose that queried fields are mostly empty, with the evaluation environment as an experimental factor."
 keywords:
   - language-model agents
   - evaluation
@@ -32,3 +32,8 @@ references:
     authors:
       - name: "New York City Department of Transportation"
     url: "https://data.cityofnewyork.us"
+  - type: data
+    title: "Traffic Crashes - Crashes (Chicago Data Portal)"
+    authors:
+      - name: "City of Chicago"
+    url: "https://data.cityofchicago.org/d/85ca-t3if"

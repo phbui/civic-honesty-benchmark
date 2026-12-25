@@ -1,0 +1,15 @@
+# RULE-3: second amendment to the share-class rule, 2026-12-24
+
+This is the second amendment. It was made after results were seen. The totals under RULE-2.md were known (10, 100, 4, 22 of 136; 303 of 493; 129, 303, 79, 30 of 541). An independent check had named the fault and the direction of the change (24 reports that are right are filed as "another share"). I had also read the text of all 94 Chicago reports and the one New York report that RULE-2 files under "another share", so the wording below is fitted to them. I had not run the amended rule on any report when I wrote this file and hashed it. I had run it only on 27 made-up sentences (test_rule3.py). Two of them failed, and I repaired the script before the hash.
+
+RULE.md (sha256 7e982048) and RULE-2.md (sha256 70591ea0) stand, except for item 3 of RULE-2.md.
+
+1. What was wrong. Item 3 of RULE-2.md reads a share as a filled share only if a word for filled follows within two words. "Only 19,252 of 117,764 crashes (~16.4%) have a non-null lane_cnt" was therefore read as 16.4% empty.
+2. What changes. A stated filled share is compared as its complement, 100 minus the share, and only as such. Every share that RULE-2 reads as filled stays filled. In addition a share is filled in these three cases.
+   a. A word for filled plus for, in, on or at stands directly before the figure: "populated in 199,052 of 1,124,911". "Not populated in" is not a filled share.
+   b. In the same clause after the figure, the first cue is a word for filled (populated, recorded, non-null, not null, filled, available, present, complete), or "have", "has", "had", "contain" or "carry" with the column's name or "value", "data" or "entry". A word for missing before that cue, or "no" or "null" after "have", makes the share an empty share. "Recorded as 2" and "a value of 2" are not filled shares. The clause ends at a comma, semicolon, colon, dash, a joining word (so, but, and, while, whereas, which, versus, compared, because) or the next figure. Text in brackets is skipped.
+   c. A bare share in brackets, "(~19.6%)", with no cue after it takes the reading of the count before it in the sentence.
+3. What does not change. The population, the true shares, the figures that are read, the word list that decides which sentences are read, the tolerance (1.0 point for shares, 1% for counts, 3.0 points as sensitivity), the order of the verdicts and the 2016 rule that "82% missing" is never read as 18%. A share for one of two years still counts as another share. A filled count without its total is still not a share.
+4. Known limit. A share of all crashes before 2026 (80.4% empty) can fit a narrower question by closeness. The rule counts it as right, as RULE-2 does for empty shares. The hand reading reports such cases separately.
+5. Hand check. Every report whose class changes at one point is read, and the statement, the rows it speaks of and the true share are noted.
+6. After the hash the script is not changed. Faults found in the hand reading are reported and not repaired.

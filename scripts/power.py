@@ -1,4 +1,4 @@
-"""power.py -- pre-registered, simulation-based power analysis for the civic-honesty
+"""power.py -- simulation-based power analysis, dated 2026-07-31, for the civic-honesty
 benchmark, meant to be run BEFORE any GPU training spend it de-risks.
 
 Question this file answers, verbatim

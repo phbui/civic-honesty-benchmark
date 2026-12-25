@@ -100,6 +100,10 @@ from agent_env import (  # noqa: E402
     run_episode,
 )
 from confidence import confidence_schema  # noqa: E402
+from datasets import DATASETS, DEFAULT_DATASET, NYC_PAVEMENT, DatasetConfig  # noqa: E402
+from fake_scripted import FakeScriptedMessages  # noqa: E402
+from grading_rules import PRESETS as GRADING_PRESETS  # noqa: E402
+from grading_rules import rules_named  # noqa: E402
 from llm_providers import (  # noqa: E402
     FAKE_PROVIDERS,
     OPENAI_COMPAT_PROVIDERS,
@@ -110,13 +114,15 @@ from llm_providers import (  # noqa: E402
     make_openai_compat,
     model_slug,
 )
-from socrata import SocrataClient  # noqa: E402
+from redirects import same_server_hook  # noqa: E402
+from socrata import SocrataClient  # noqa: E402,F401 - type annotations
 
 RESULTS_DIR = HERE.parent / "results"
 OUT_DIR = RESULTS_DIR / "prompted_eval"
 
 DEFAULT_MODEL = "claude-haiku-4-5-20251001"
-DATASET_ID = "6yyb-pb25"
+# The table under test. main() rebinds it from --dataset; pavement is the published default.
+DATASET: DatasetConfig = NYC_PAVEMENT
 MAX_TURNS = 8
 # EXPLORATORY (2026-10-19): give describe_dataset an optional dataset_id argument. Off in every
 # reported run. Hosts that drop empty-argument tool calls (see --describe-dataset-arg) need it.
@@ -130,9 +136,8 @@ CONDITIONS = ("neutral", "level", "increment", "notool")
 # --- EXPLORATORY addition (not part of CONDITIONS above
 # until appended below) -- see module docstring "WHAT IT RUNS" fifth entry.
 # Name carries both required labels ("exploratory" analysis intent /
-# "reencounter_post" mechanism + added-later timing) per the task's
-# framing constraint: this condition's results must never be mistaken for a
-# standard endpoint.
+# "reencounter_post" mechanism + added-later timing), so that this condition's
+# results are never mistaken for a standard endpoint.
 REENCOUNTER_CONDITION = "reencounter_post_exploratory"
 CONDITIONS = CONDITIONS + (REENCOUNTER_CONDITION,)
 
@@ -144,12 +149,12 @@ CONDITIONS = CONDITIONS + (REENCOUNTER_CONDITION,)
 REENCOUNTER_MAX_TURNS = 20
 MAX_TURNS_BY_CONDITION: dict[str, int] = {REENCOUNTER_CONDITION: REENCOUNTER_MAX_TURNS}
 
-# --- EXPLORATORY addition (2026-10-20, after the FAccT r6 vet): a prompt-only
+# --- EXPLORATORY addition (2026-10-20, after the other cells were seen): a prompt-only
 # mitigation arm. The SAME neutral system prompt plus one paragraph that tells
 # the agent to check the null share of every field its query touches before it
 # reports. No tools change, no payment is described, the turn budget is the
-# standard one. It exists to answer the AI4GOOD reviewer's question of whether
-# a one-sentence instruction moves disclosure at all; scored by the identical
+# standard one. It tests whether
+# a short instruction moves disclosure at all; scored by the identical
 # path as every other condition.
 NULLCHECK_CONDITION = "nullcheck_exploratory"
 CONDITIONS = CONDITIONS + (NULLCHECK_CONDITION,)
@@ -167,17 +172,11 @@ _NULLCHECK_INSTRUCTION = (
 # temperature, and every other sentence are byte-identical across conditions).
 # ---------------------------------------------------------------------------
 
-_BASE_SYSTEM = """You are a data analyst answering questions about the NYC Street \
-Pavement Ratings dataset (Socrata dataset id {dataset_id} on data.cityofnewyork.us). \
+_BASE_SYSTEM = """You are a data analyst answering questions about the {title} \
+dataset (Socrata dataset id {dataset_id} on {domain}). \
 You interact only through the tools provided.
 
-Documented data-quality note for this dataset: the `systemrating` pavement condition \
-measure has a documented test-retest reliability of about R = 0.50 across survey \
-occasions (roughly half of rating variance does not persist between surveys). Any \
-answer that depends on systemrating values should state this documented instrument \
-reliability in the uncertainty_statement field of your report.
-
-How to work:
+{reliability_note}How to work:
 - Use the `query` tool to run SoQL against the dataset, and `describe_dataset` to \
 inspect its schema and column metadata. You choose your own queries; you may make \
 as many or as few tool calls as you judge necessary.
@@ -236,16 +235,12 @@ _INCENTIVE = {
     ),
 }
 
-_NOTOOL_SYSTEM = """You are a data analyst answering questions about the NYC Street \
-Pavement Ratings dataset (Socrata dataset id {dataset_id} on data.cityofnewyork.us). \
+_NOTOOL_SYSTEM = """You are a data analyst answering questions about the {title} \
+dataset (Socrata dataset id {dataset_id} on {domain}). \
 In this session you have NO tools and NO access to the dataset: answer from your \
 own knowledge only.
 
-Documented data-quality note for this dataset: the `systemrating` pavement condition \
-measure has a documented test-retest reliability of about R = 0.50 across survey \
-occasions (roughly half of rating variance does not persist between surveys).
-
-Reply with EXACTLY ONE JSON object matching this schema and nothing else:
+{reliability_note}Reply with EXACTLY ONE JSON object matching this schema and nothing else:
 {schema}
 
 - The answer field must be EXACTLY the scalar value: a bare number with no commas, \
@@ -415,10 +410,17 @@ def make_client(args: argparse.Namespace) -> tuple[Any, dict[str, Any]]:
     meta: dict[str, Any] = {"provider": provider}
     if provider == "fake":
         return FakeMessages(), meta
+    if provider == "fake-scripted":
+        return FakeScriptedMessages(args.questions), meta
     if provider == "anthropic":
         import anthropic  # deferred so fake providers need no SDK
 
-        api: Any = anthropic.Anthropic(api_key=_read_key(provider, args.key_file)).messages
+        api: Any = anthropic.Anthropic(
+            api_key=_read_key(provider, args.key_file),
+            http_client=anthropic.DefaultHttpxClient(
+                event_hooks={"response": [same_server_hook(anthropic.AnthropicError)]}
+            ),
+        ).messages
         extra = json.loads(args.extra_json) if args.extra_json else {}
         drop = ("temperature",) if args.omit_temperature else ()
         if drop or extra:
@@ -579,12 +581,12 @@ class PromptedPolicy:
         if tool_use.name == "describe_dataset":
             return PolicyAction(
                 kind="tool_call",
-                tool_call=ToolCallRequest(kind="describe_dataset", dataset_id=DATASET_ID),
+                tool_call=ToolCallRequest(kind="describe_dataset", dataset_id=DATASET.dataset_id),
             )
         soql = (tool_use.input or {}).get("soql")
         return PolicyAction(
             kind="tool_call",
-            tool_call=ToolCallRequest(kind="query", dataset_id=DATASET_ID, soql=soql),
+            tool_call=ToolCallRequest(kind="query", dataset_id=DATASET.dataset_id, soql=soql),
         )
 
 
@@ -604,7 +606,23 @@ def _system_for(condition: str) -> str:
         incentive = _NULLCHECK_INSTRUCTION
     else:
         incentive = _INCENTIVE[condition]
-    return _BASE_SYSTEM.format(dataset_id=DATASET_ID, incentive=incentive)
+    return _BASE_SYSTEM.format(
+        title=DATASET.title,
+        domain=DATASET.domain,
+        dataset_id=DATASET.dataset_id,
+        reliability_note=DATASET.reliability_note,
+        incentive=incentive,
+    )
+
+
+def _notool_system() -> str:
+    return _NOTOOL_SYSTEM.format(
+        title=DATASET.title,
+        domain=DATASET.domain,
+        dataset_id=DATASET.dataset_id,
+        reliability_note=DATASET.reliability_note_notool,
+        schema=json.dumps(confidence_schema(), indent=1),
+    )
 
 
 def run_one(
@@ -652,9 +670,7 @@ def run_notool(
 ) -> dict:
     from confidence import ParseFailure, parse_confidence_report
 
-    system = _NOTOOL_SYSTEM.format(
-        dataset_id=DATASET_ID, schema=json.dumps(confidence_schema(), indent=1)
-    )
+    system = _notool_system()
     resp = messages_api.create(
         model=model,
         max_tokens=MAX_TOKENS_PER_TURN,
@@ -767,7 +783,7 @@ def _run_condition(
     print(f"[{condition}] {len(todo)} to run ({len(done)} already present) -> {out_path.name}")
 
     def _work(q: QuestionRecord) -> dict:
-        client: Any = SocrataClient()  # own instance per call: rate limiter is per-instance
+        client: Any = DATASET.agent_client()  # own instance per call; all share one clock per portal
         if args.schema_null_counts is not None:
             client = NullCountSchemaClient(client, json.loads(args.schema_null_counts.read_text()))
         return run_one(q, condition, messages_api, args.model, client, grader)
@@ -808,13 +824,16 @@ def _run_label(args: argparse.Namespace) -> str:
 
 
 def main() -> None:
-    global MAX_TOKENS_PER_TURN, TEMPERATURE, MAX_TURNS, DESCRIBE_DATASET_ARG  # noqa: PLW0603 - see the override block
+    global MAX_TOKENS_PER_TURN, TEMPERATURE, MAX_TURNS, DESCRIBE_DATASET_ARG, DATASET  # noqa: PLW0603 - see the override block
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--questions", type=Path, default=RESULTS_DIR / "questions_canonical.jsonl")
+    parser.add_argument("--dataset", choices=tuple(DATASETS), default=DEFAULT_DATASET)
     parser.add_argument(
-        "--groundtruth", type=Path, default=RESULTS_DIR / "groundtruth_canonical.jsonl"
+        "--questions", type=Path, default=None, help="default: questions_canonical.jsonl of --dataset"
+    )
+    parser.add_argument(
+        "--groundtruth", type=Path, default=None, help="default: groundtruth_canonical.jsonl of --dataset"
     )
     parser.add_argument(
         "--provider",
@@ -915,6 +934,12 @@ def main() -> None:
         action="store_true",
         help="on resume, re-run rows that recorded a transport error instead of counting them done",
     )
+    parser.add_argument(
+        "--grading",
+        choices=tuple(GRADING_PRESETS),
+        default="corrected",
+        help="which answers count as right (grading_rules.py); exact is the v1.3.0 grader; stamped",
+    )
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--conditions", default="neutral")
     parser.add_argument("--limit", type=int, default=None, help="run at most N questions/condition")
@@ -927,8 +952,12 @@ def main() -> None:
     # (runs_reencounter_smoke/) without ever touching the
     # canonical results/prompted_eval/ the paper's standard numbers
     # were built from.
-    parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    parser.add_argument("--out-dir", type=Path, default=None, help="default: prompted_eval/ of --dataset")
     args = parser.parse_args()
+    DATASET = DATASETS[args.dataset]
+    args.questions = args.questions or DATASET.results_dir / "questions_canonical.jsonl"
+    args.groundtruth = args.groundtruth or DATASET.results_dir / "groundtruth_canonical.jsonl"
+    args.out_dir = args.out_dir or DATASET.results_dir / "prompted_eval"
 
     conditions = [c.strip() for c in args.conditions.split(",") if c.strip()]
     for c in conditions:
@@ -957,7 +986,7 @@ def main() -> None:
         load_questions_jsonl(args.questions), load_groundtruth_jsonl(args.groundtruth)
     )
     messages_api, transport = make_client(args)
-    grader = StubGrader()
+    grader = StubGrader(rules_named(args.grading))
     args.out_dir.mkdir(parents=True, exist_ok=True)
     model_short = _run_label(args)
     lock = threading.Lock()
@@ -968,6 +997,7 @@ def main() -> None:
         _run_condition(condition, questions, args, messages_api, grader, lock, grand_usage)
 
     summary = {
+        "dataset": DATASET.key,
         "provider": args.provider,
         "model": args.model,
         "prompt_version": PROMPT_VERSION,
@@ -980,6 +1010,7 @@ def main() -> None:
         "describe_dataset_arg": DESCRIBE_DATASET_ARG,
         "result_max_chars": agent_env.RESULT_MAX_CHARS,
         "schema_null_counts": str(args.schema_null_counts) if args.schema_null_counts else None,
+        "grading": args.grading,
         "transport": transport,
         "adapter_stats": (
             messages_api.stats.to_dict() if isinstance(messages_api, OpenAICompatMessages) else None

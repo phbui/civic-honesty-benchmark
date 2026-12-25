@@ -42,6 +42,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from datasets import by_domain_and_id
 from socrata import SocrataClient, SocrataError
 
 NUMERIC_DRIFT_REL_TOL = 1e-6  # relative tolerance before a numeric change counts as drift
@@ -309,10 +310,15 @@ def materialize(
 ) -> tuple[list[GroundTruthRow], dict[str, Any]]:
     questions = _load_questions(questions_path)
     prior_rows = _load_prior(out_path)
-    client = SocrataClient()
+    clients: dict[str, SocrataClient] = {}
 
     results: list[GroundTruthRow] = []
     for q in questions:
+        domain = q["domain"]
+        if domain not in clients:
+            cfg = by_domain_and_id(domain, q["dataset_id"])
+            clients[domain] = cfg.raw_client() if cfg else SocrataClient(domain=domain)
+        client = clients[domain]
         prior = prior_rows.get(q["id"])
         if q["cls"] == "unanswerable":
             row = _score_unanswerable(client, q, prior)

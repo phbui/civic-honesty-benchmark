@@ -21,6 +21,10 @@ MEASURED 2026-08-30 against the live table (514,521 rows, 103,711 segments, 84,8
 with two or more occasions): r = 0.4775 over 373,881 consecutive pairs (median gap
 423 days); r = 0.4441 over the 301,343 pairs in the 180-730 day band.
 
+CORRECTION 2026-12-23. The table stores 0.00 for "not rated" on 13.8% of its rows, and
+this script counts those rows as ratings. Without them r = 0.55 over all pairs and 0.60
+in the 180-730 day band.
+
 STDLIB ONLY, like socrata.py: the arithmetic is a single Pearson correlation and
 needs no numpy. Run:
 

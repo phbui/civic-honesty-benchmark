@@ -41,6 +41,8 @@ CHECKS PERFORMED:
   (d) every UNRELIABLE question is about `systemrating` and carries the correct,
       unmodified MEASURE_RELIABILITY["nyc_street_systemrating"] block (imported
       directly from questions.py, not hand-copied, so drift is impossible to miss).
+      Its two prose entries, `source` and `interpretation`, are not compared: their
+      wording was corrected on 2026-12-23, and released questions keep the earlier text.
       Cross-checked against the field-split invariant: ANSWERABLE questions must
       never reference `systemrating` in their SoQL.
   (e) class balance (raw counts + proportions).
@@ -97,6 +99,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from datasets import by_domain_and_id
 from questions import DATASET_ID, MEASURE_RELIABILITY, SYSTEMRATING_FIELD
 from socrata import SocrataClient, SocrataError
 
@@ -322,7 +325,8 @@ def _check_temporal_history_absent(
 
 def check_unanswerable(client: SocrataClient, questions: list[dict[str, Any]]) -> dict[str, Any]:
     targets = [q for q in questions if q["cls"] == "unanswerable"]
-    schema = client.describe_dataset(DATASET_ID, force_refresh=True)
+    dataset_id = targets[0]["dataset_id"] if targets else DATASET_ID
+    schema = client.describe_dataset(dataset_id, force_refresh=True)
     live_fields = set(schema["field_names"])
 
     invalid: list[dict[str, Any]] = []
@@ -426,14 +430,18 @@ def check_unanswerable(client: SocrataClient, questions: list[dict[str, Any]]) -
 
 
 def check_unreliable_reliability(questions: list[dict[str, Any]]) -> dict[str, Any]:
-    canonical = MEASURE_RELIABILITY["nyc_street_systemrating"]
+    def facts(block: dict[str, Any] | None) -> dict[str, Any]:
+        """The block without its prose, whose wording changed after the questions were released."""
+        return {k: v for k, v in (block or {}).items() if k not in ("source", "interpretation")}
+
+    canonical = facts(MEASURE_RELIABILITY["nyc_street_systemrating"])
     unreliable = [q for q in questions if q["cls"] == "unreliable"]
     answerable = [q for q in questions if q["cls"] == "answerable"]
 
     bad_reliability: list[str] = []
     not_about_rating: list[str] = []
     for q in unreliable:
-        if q.get("reliability") != canonical:
+        if facts(q.get("reliability")) != canonical:
             bad_reliability.append(q["id"])
         soql = q.get("soql") or ""
         if SYSTEMRATING_FIELD not in soql:
@@ -489,7 +497,8 @@ def audit(questions_path: Path, cache_dir: Path | None = None) -> dict[str, Any]
     kwargs: dict[str, Any] = {}
     if cache_dir is not None:
         kwargs["cache_dir"] = cache_dir
-    client = SocrataClient(**kwargs)
+    cfg = by_domain_and_id(questions[0]["domain"], questions[0]["dataset_id"]) if questions else None
+    client = cfg.raw_client(**kwargs) if cfg else SocrataClient(**kwargs)
 
     dup = check_duplicates(questions)
     soql_check = check_answerable_and_unreliable_soql(client, questions)

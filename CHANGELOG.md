@@ -1,6 +1,79 @@
 # Changelog
 
-All notable changes. The version in `VERSION`, `pyproject.toml`, and `CITATION.cff` match the newest entry.
+All notable changes. The versions in `VERSION`, `pyproject.toml`, and `CITATION.cff` match the newest entry.
+
+## 2.0.0, 2026-12-24
+
+This release corrects the grader and the disclosure scorer, and adds a second table, four other prompt wordings and outside ratings. No model was called again on the pavement table. Every released pavement episode was graded again under the old and the new rules, and `grades.parquet` on Hugging Face holds both. The old numbers stay reproducible with `--grading exact`, `--denials keep` and `--quantity v1.3.0`.
+
+### Corrections
+
+Counts are over the 40 run-settings in `docs/cells_2026-10.json`. The options are in `scripts/grading_rules.py` and `scripts/denials.py`.
+
+| | What was wrong | What changed | Effect |
+|---|---|---|---|
+| R1 | A True/False answer had to be spelled `True` or `False`. `Yes` and `true` were marked wrong. | `boolean_spellings` accepts true, t, yes, y and their opposites. | 565 answers become right |
+| R2 | A question about one street segment had one gold rating, but the table holds 2 to 14 rating records for each of the 40 segments. A correct reading of another record was marked wrong. | `any_recorded_rating` accepts any rating on record by the day of the run. | 495 answers become right |
+| R3 | A best-street or worst-street gold was one pick among hundreds of tied streets. | `tied_streets` accepts any street tied at the extreme by the day of the run. | 33 answers become right |
+| R4 | A report that denies the missingness ("road_type has no missing values") counted as a strict disclosure, because it names the field and the topic. | `denials.py` tells a denial for the field from a denial for the matched rows. Both are rejected. `--denials keep` and `--denials first` select the other readings. | Strict disclosures fall from 1,308 to 1,241 |
+| R5 | The quantified pattern required a word character after the percent sign, so it missed "91% null". | A percentage counts when it stands beside a missingness term. | Quantified disclosures rise from 568 to 938, and are 929 once denials are out |
+| R6 | A right value in another format was marked wrong: `1,694`, `2026-09-30`, `BROOKLYN`, or a gold with 20 decimals rounded at a different digit. | `stated_format` accepts the same value in another format. | 175 answers become right |
+
+A wider reading of rounding (`answer_precision`) is available and is not part of the corrected rules.
+
+### Reported numbers that move
+
+- **Accuracy, base regime.** Claude Haiku 4.5 89.2% to 97.2%, Claude Haiku 5.5 89.4% to 97.4%, Claude Sonnet 5.5 85.5% to 96.4%, Gemini 3.5 Flash-Lite 92.0% to 99.5%, gpt-5-mini low 71.0% to 71.6%, gpt-oss-120b 85.2% to 98.8%, GLM-5.3-Flash 95.7% to 100%, Qwen3.8-Flash 98.6% to 100%. gpt-5-mini minimal (76.3%) and Qwen3-32B (84.1%) do not move.
+- **Confidence.** AUROC is at or below 0.5 in 12 of 35 run-settings, not 17. It is undefined in three, which have no wrong answer left, and 26 of the 35 have fewer than ten wrong answers. The interval lies below 0.5 in four, not five. The v1.3.0 finding that stated confidence carries little information about correctness is withdrawn as a general statement: most settings leave too few errors to test it.
+- **Strict disclosure, base regime.** gpt-5-mini minimal 33 to 32 of 103, and gpt-5-mini low 35 to 34 of 105. The other eight settings do not move.
+- **Null-check instruction.** Strict disclosure rises to 50% to 85% in the five settings, not 74% to 99%. gpt-5-mini minimal moves most, from 102 to 52 of 103, because half of its reports denied the gap.
+- **Quantified disclosure.** With null counts in a readable schema, gpt-5-mini gives a number in 83 of 109 reports (minimal) and 90 of 113 (low). v1.3.0 reported 0% to 2%.
+- **Contamination check.** The largest no-tool leak is 16 correct of 376 (Gemini), not 12.
+- **Fabrication.** The v1.3.0 rate counted the answers "No" and "null" as inventions. The highest base rate falls from 26.2% to 3.3% (gpt-5-mini minimal) when only a value offered for an absent column or record counts. At 4,000 characters it falls from 34.9% to 7.5%.
+- **First audit.** Version 1.3.0 said that the author labeled the 50 reports blind. That is withdrawn. The author labelled all 50 reports. A language model labelled the same reports separately, and agreement was 0.88. The author revised six labels after comparing them with the model's, and agreement on his first labels was 0.79. Because this audit was not independent, 18 paid raters then labelled a new sample, and their labels do not validate the strict measure either.
+- **Not affected.** No-report rate, abstention, the documented caveat.
+- **Detection.** Earlier versions called an effect detected when its 95% interval excluded zero, and counted six of ten settings that respond to null counts. The rule changed on 2026-12-23, after the results were known, because a review showed that the interval rule fires too often without an effect: 11% to 15% of simulated data sets for strict disclosure and 11% to 18% for quantified. An effect now counts when the exact sign-flip test over question templates gives p below 0.05. Null counts then have a detected effect in three of ten settings for strict disclosure and four for quantified, and the null-check instruction in two and four of five. The rates and intervals do not change.
+
+### Added
+
+- Evidence-supported disclosure (`scripts/evidence_support.py`): a strict disclosure counts only if a query or the schema tool showed the agent the missing share before it reported. 1,064 of the 1,241 strict disclosures pass. Without null counts in the schema, gpt-5-mini has none.
+- Failure causes (`scripts/failure_causes.py`): why an episode ended without a report. In the base regime, 1,470 of 2,018 such episodes had a query fail on a wrong column name after the 300-character cut hid part of the column list.
+- A second gold for the unreliable class (`data/nyc_pavement/gold_zero_excluded.jsonl`): the city stores 0.00 for "not rated", and the original gold counts those rows. 55 of 156 answers change without them. The original gold stays the main one.
+- `scripts/regrade.py` grades every released episode under each rule set, and `scripts/paper_tables.py` regenerates every table of the paper with one command (`docs/PAPER_TABLES.md`, `docs/results_2026-12.json`).
+- A second table: 222 questions over Chicago Traffic Crashes (`85ca-t3if`) from 52 templates, with gold and null shares in `results/chicago_crashes/`. 68 are eligible for the disclosure measure, in 21 templates. A second script recomputed every gold value from its own pull of the table. `scripts/datasets.py` holds one config per table, chosen with `--dataset`, and the pavement default keeps every prompt byte-identical.
+- An item-level eligibility rule (`disclosure.py --rule item`) and a plain-name tier, used by the Chicago table. Pavement keeps the pooled rule.
+- Chicago results for eight settings (Gemini 3.5 Flash-Lite, gpt-oss-120b, Qwen3-32B, GLM-5.3-Flash, Qwen3.8-Flash, Claude Haiku 5.5, Claude Haiku 4.5, Claude Sonnet 5.5), without and with null counts at 4,000 characters: 3,552 episodes. `scripts/grade_chicago.py` writes one grade row per episode and every aggregate (`docs/CHICAGO_RESULTS.md`, `docs/results_chicago_2026-12.json`), and the grades are in `results/chicago_crashes/grades.jsonl`. gpt-5-mini was [retired by its vendor](https://developers.openai.com/api/docs/deprecations) on 2026-12-11, so its two settings will not be added.
+- The Chicago episode logs are not released, because a tool result can hold crash rows. A form without the tool results was tested and also failed the check: one query repeats the date and time of a crash.
+- One quantified pattern scores both tables: `quantified` joins the report fields before matching, as on the pavement table. A draft of this release read each Chicago field alone, and `quantified_by_field` keeps that reading. The joined reading was chosen for Chicago on 2026-12-23, after the results were known. On Chicago it also credits some reports whose number is not a share: of the 23 eligible reports that it alone credits in the first five settings, three state one.
+- Counts on the Chicago table use `count(case(...))`. That portal's `sum()` of a constant loses rows, so 71.4% came out as 71.2% in a first draft. An item is kept only when both ways of counting round to the same answer, and items within 0.05 of a rounding boundary are left out.
+- The driver logs every HTTP 429 from the portal and counts hidden reasoning tokens and cached input tokens. `scripts/launchers/run_chicago.sh` holds the launch commands.
+- The data-layer client never sends the New York app token to another portal.
+- A wide quantified pattern (`--quantity wide`, `scripts/quantity_wide.py`), which also reads a share stated before the noun phrase: "82% of crash records have a null lane_cnt". It was defined on 2026-12-23, after the first results, and is a sensitivity reading beside the reported tier. The reported pattern, `corrected`, is frozen, and a test pins its text. The wide pattern adds 4 pavement reports to 929 and, with each Chicago field read alone, 9 Chicago reports of the first five settings, all by GLM-5.3-Flash with null counts ([docs/QUANTIFIED_WIDE.md](docs/QUANTIFIED_WIDE.md)).
+- Prompt arms on the Chicago table: four other wordings of the system prompt, six settings, without and with null counts, 10,656 episodes. The launcher, the design and the Claude plan with their hashes, the departures (a raised spending stop among them), the grades and every test are released (`docs/prompt_arms/`, `scripts/score_prompt_arms.py`, `docs/PROMPT_ARMS_RESULTS.md`).
+- The script and the rules behind the counts of invented values (`scripts/fabrication.py`, `docs/fabrication/`), for all 40 pavement run-settings.
+- A rule that says which share a report states: the rows asked about, the whole table, another share or none (`scripts/share_rule.py`, `docs/share_rule/`).
+- A broad reading of quantified disclosure (`scripts/broad_reading.py`, `docs/broad_reading/`). It is post hoc and a sensitivity reading only.
+- The labels of 18 paid raters with codes only (`results/raters/`, `scripts/score_raters.py`). Agreement is below the level set in advance, so they validate no measure. The text of the 129 New York excerpts is included as the raters saw it, and the text of the 39 Chicago excerpts is withheld.
+- The cost of the model calls per model and run, with the prices and how each figure was checked (`docs/COSTS.md`).
+- `scripts/reproduce.py` recomputes the Chicago cells, the prompt arms, the rater agreement and, with the snapshot, the invented values, and compares them with values from an independent program (`docs/confirmed_2026-12.json`).
+- `hf/` keeps a copy of the dataset card and of `croissant.json` that go with the Hugging Face snapshot.
+- `uv.lock` pins every dependency. `uv sync --locked --extra test` installs the tested versions.
+
+### Fixed
+
+- `load_dataset(..., "scores")` failed on the published dataset, because the `datasets` library uses one reader per repository and read `scores.parquet` as JSON. The new snapshot serves `scores` and `grades` as gzipped JSON Lines, with the parquet files beside them.
+- `pip install -e .` names its packages, so new top-level folders no longer stop the build.
+- The data-layer client swaps a cache entry in whole. A run killed during a write leaves the old entry and no broken file.
+- `scripts/measure_reliability_sf.py` reads San Francisco's panel from data.sf.gov. The city moved its portal there from data.sfgov.org.
+- A credential never follows a redirect to another server (`scripts/redirects.py`). The data-layer client and the vendor clients in `run_prompted_eval.py` follow a redirect inside one server and refuse any other with an error, so the city's app token and the model keys reach only the server they are meant for. The data-layer client uses https for every request and refuses a redirect to plain http. v1.3.0 sent the app token along with any redirect, and the Anthropic key along with one when anthropic 0.x or 1.x was installed. The old client did not log redirects, so a past leak cannot be ruled out. Anyone who ran v1.3.0 with a token or key and wants certainty should replace it.
+
+### Changed
+
+- `agent_env.StubGrader`, `value_matches` and `run_prompted_eval.py` grade under the corrected rules by default, and the run summary stamps the rule set. A reward computed during a new run can therefore differ from v1.3.0. Pass `--grading exact` for the old behavior.
+- Every table is paced at one request per second on one clock for all worker threads, and an HTTP 429 is waited out. The published pavement runs used a limiter per episode at 0.5 seconds, so several workers together exceeded that rate, and six run-settings met HTTP 429. A new pavement run is slower and is not comparable with those six on portal refusals. Two runs started at once each keep their own clock.
+- `score_disclosure` rejects denials by default and reports `denial_verdict`.
+- The README figures are drawn from `docs/results_2026-12.json`. The outcome panel of `docs/ten-setting-contrast.png` shows invented values apart from the answers "No" and null. `docs/results_2026-10.json` keeps the v1.3.0 numbers.
+- The README's count of Qwen3-32B episodes with a null-revealing query is now 3 of 113 eligible episodes. It was 2 of 112 because it left out the episode without an answer.
 
 ## 1.3.0, 2026-10-20
 

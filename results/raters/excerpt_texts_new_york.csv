@@ -1,0 +1,130 @@
+item,text
+N120,"The [direction column] is sparse (about 91% of records [list]-wide have no [direction column] value), so this count reflects only segments where [the direction column] is recorded; the count itself is exact for the 'West' category in Manhattan."
+N073,"Grouped count of rows with [borough column] [is] Bronx and [the direction column] [is] South gives 2,234."
+N048,"The [direction column] is fully [filled in] (45,312 [filled in] out of 45,312 total rows), so no missing-data adjustment is needed."
+N087,The count is of rows where [the reason column] [is] 'Other' in the [list].
+N089,[Searched] the Street Pavement Ratings [list] filtering [the borough column] [is] 'Staten Island' and [the reason column] [is] 'Other'; the count returned 348 street segments.
+N180,"The [reason column] is [filled in] on only about 14% of records [list]-wide, but the count itself is a direct tally of the [filled in] 'Other' values in Brooklyn."
+N157,"[The direction column] is [filled in] for only ~8.6% of rows (479,616 of 524,928 are [empty]), so this count covers only segments with a recorded direction."
+N002,This [search] does not depend on [the road rating column] but the [list] may have other quality issues (missing or inconsistent direction values).
+N118,"Additionally [the direction column] is sparsely [filled in] (~91% [empty spots] overall), so counts reflect only records with a [filled-in] direction."
+N035,"The [road type column] is [empty] for about 180,101 of 196,823 Queens rows, so the count only covers rows where [the road type column] is [filled in]. About 180k Queens rows have an [empty] [road type column]."
+A24,"For the records used ([the borough column] and [the road type column]), [the road type column] has 0 missing values among the 14 matched rows; [the road rating column] is present for all 14 matched rows."
+N001,"[Search] count on [list] where [the borough column] [is] 'Staten Island' and [the road type column] [is] 'Service' returned 25; [a count by] [the road type column] for Staten Island confirms Service = 25 (Main 2,443, UnderPass 5, [empty]/other 67,970)."
+N088,There were no documented limitations for this specific [column] or [search].
+N060,"I checked [empty] counts for [columns] used: [The reason column] was fully [filled in] for the 3,737 returned rows ([search] [picked rows by] [the reason column] [is] 'Construction'); [the borough column] is [filled in] for these rows. No other major missing-[column] issues detected."
+N152,"The [reason column] has 451,190 missing ([empty]) values out of 524,928 total records (~85.9% missing), which is a notable data limitation when analyzing non-rating reasons."
+N156,"The [reason column] has an [empty] rate of 86%, meaning most records do not have a recorded [reason column]. The count of 1,331 represents only those segments with an explicit 'Construction' value in this [column]."
+A12,[The borough column] and [the reason column] have [very few]/expected [empty] counts.
+N177,"Also, this [search] counts records where the [reason column] exactly equals 'Other' and relies on [list] completeness and text consistency."
+N005,"This [search] counts records where [the reason column] [is] 'Duplicate' and does not depend on [the road rating column], but be aware other [columns] may have missing or inconsistent recording."
+N123,"The [list]'s [the reason column] has many missing values ([empty] rate ~0.86 [86 of 100]). This question asked about [the reason column], but the [list] overall has substantial [emptiness] which may affect counts."
+N125,"A [count by] breakdown of all [filled-in] [road type column] values (Main: 42,522; Service: 2,709; UnderPass: 59; OverPass: 22) confirms this count."
+N091,Counted rows where [the borough column] [is] 'Queens' and [the road type column] [is] 'Main' in [list].
+N122,"This [search] counts records where [the reason column] equals 'Duplicate' and does not depend on [the road rating column], but be aware some records or [columns] may be missing or stale in the [list]."
+A17,This [search] counts records with [reason column] [is] 'Weather'; [the reason column] completeness or changes over time may affect count.
+N050,The [list]'s [the road rating column] measure has documented [repeat-check score] of about R = 0.50 (about half the rating variance does not persist between surveys). No other [columns] used in the [search] are mostly missing. [Search] counted records in [the borough column] [is] 'Staten Island' with [reason column] [is] 'Step Street' returned 1.
+N059,"Also checked [empty spots]: [The reason column] has 1,123 matching rows; overall [the reason column] [empty] count not requested — no major [emptiness] detected for this [search]."
+N154,The count reflects records with [reason column] exactly equal to 'Weather' and [the borough column] 'Queens'; [the reason column] is [empty] for about 86% of records in the [list].
+N099,[Searched] [list] for records in Manhattan with [reason column] equal to 'Road Identification' and returned count.
+N153,"The [reason column] is sparsely [filled in]: only 18,418 of 135,776 Brooklyn rows (about 13.6%) have a [filled in] [reason column], so this count reflects only recorded non-rating reasons. […] the borough-wide reason breakdown also shows 'Step Street' with count 1. [The borough column] is [filled in] on all Brooklyn rows (0 [empty spots])."
+N074,"Counted rows where [the road type column] [is] 'Main' via [search] [the row count]; the category breakdown confirms 'Main' is a [filled in] [road type column] value (42,522 of 524,928 total segments)."
+N032,"Roughly 479,616 segments have an [empty] [road type column] and are excluded from the category comparison; among recorded values, Main (42,522) is largest. Grouped count of [the road type column] across the [list]: Main 42,522; Service 2,709; UnderPass 59; OverPass 22; plus a large [empty] group (479,616)."
+N011,Other limitations: counts rely on the [road type column] and [the borough column] being [filled in] and consistent; missing or misspelled values could affect the count.
+N083,Count is of segments with [reason column] [is] 'Expressway' in [the borough column] [is] 'Queens'.
+N069,"Count is of records in the Bronx with [reason column] [is] 'Construction' (2032 of 524,928 total rows; note ~86% of rows have no [reason column] recorded)."
+N095,The [search] returned a count of 936 street segments in Staten Island with a [reason column] of 'Road Identification'.
+A35,"None of the [picked] [columns] ([the borough column], direction) are [empty] in the matched rows."
+N008,"Note that some Queens records have an [empty] [direction column], so segments with an unrecorded direction are excluded."
+N004,"This [search] does not use [the road rating column] but the [list] may have other limitations (e.g., missing/misclassified direction values)."
+N129,Counted records with [borough column] [is] 'Manhattan' and [the road type column] [is] 'Service'; some records have [empty] [borough column]/[the road type column] so segments lacking these [columns] would be excluded.
+N093,No other major data quality issues were identified for this simple count.
+N030,"[A count by] [the road type column] within Bronx (Main 6,402, Service 600, UnderPass 14, OverPass 12, plus 66,628 [empty] [road type column]) confirms the value."
+N127,Count is of records with direction exactly 'West'; a large share of rows have an [empty] [direction column].
+N149,"The [direction column] is about 91% [empty] (479,616 of 524,928 rows), so this count covers only the minority of segments with a recorded direction."
+N092,Counted rows in the Street Pavement Ratings [list] where [the reason column] [is] 'Gated'.
+N150,[The reason column] has many missing values (about 86% [empty] rate) which may affect completeness of counts.
+A50,The [list] [reason column] had 0 missing values among records with that value (count checked).
+N119,There may still be other data quality issues (missing borough names or miscoded [the reason column] values) not accounted for here.
+N121,"[A count by] [the road type column] confirmed this value (Main: 42,522; Service: 2,709; UnderPass: 59; OverPass: 22; [empty]: 479,616)."
+N033,"[The row count] where [the borough column] [is] 'Staten Island' and [the road type column] [is] 'Main' = 2,443. 43 Main rows have [empty] borough and are excluded."
+N006,"Other [list] limitations (e.g., missing direction values) may affect counts if records have [empty] or inconsistent borough/direction entries."
+N071,The count itself depends on the [list]'s [the borough column] and direction [columns] being [filled in] accurately and up-to-date.
+N049,"Counted rows where [the borough column] [is] 'Bronx' and [the direction column] [is] 'West'. Both [columns] are well-[filled in]: among the 9,834 'West' rows, only 22 have an [empty] [borough column], so the [search] [columns] are not largely missing."
+N085,"Counted all records in the Street Pavement Ratings [list] where [the reason column] [is] 'Private'; the [search] returned 1,992 segments."
+N012,This [search] counts records where [the reason column] [is] 'Weather'; if [the reason column] has missing or inconsistent entries the true count may differ.
+N148,"Additionally, the [reason column] has substantial [emptiness] (~86% [empty])."
+N034,"Counted records with [direction column] [is] 'East' city-wide via [search] [the row count]; cross-checked against the full direction breakdown (North 13,023, South 12,842, West 9,834, East 9,613, plus 479,616 [empty])."
+N072,"[A count by] direction within Brooklyn confirms 'West' is a [filled in] category with exactly 2,511 records."
+N096,Count of street segments in Staten Island with direction 'North' is 928.
+A10,"No [columns] used in this [search] ([the borough column], [the road type column]) appear to be largely missing for the [picked] rows."
+N151,"[The road type column] is sparsely [filled in] (about 91% [empty] across the [list]), so the count reflects only segments with a recorded [road type column]."
+N010,"[Search] count of rows where [the borough column] [is] 'Bronx' and [the road type column] [is] 'Main' returned 6,402; [a count by] [the road type column] within Bronx (Main 6,402, Service 600, UnderPass 14, OverPass 12, plus 66,628 [empty spots]) is consistent with this figure."
+N128,"This [search] did not rely on [the road rating column] values; still, be aware of [list]-level measurement limitations and possible missing or inconsistent [reason column] entries."
+N178,"The [reason column] is [filled in] for only 13,603 out of 73,656 Bronx street segments (about 18.5%), meaning most segments do not have a recorded [reason column]. The count of 647 is accurate for those segments where this [column] is [filled in] with the value 'Other'."
+N097,[Searched] the Street Pavement Ratings [list] filtering [the borough column] [is] 'Staten Island' and [the reason column] [is] 'Road Identification'; the count of matching street segments is 936.
+N176,"No other major data-quality notes are present for this specific [column], but completeness of [the reason column] values could affect the count."
+N090,[Searched] [list] for records with [borough column] [is] 'MANHATTAN' and [the reason column] [is] 'Duplicate'; count returned 0.
+N155,"Additionally, [the reason column] has many [empty spots] (about 86% [empty] rate), so counts are only among rows where [the reason column] is recorded."
+N007,"A [count by] check on direction within Queens confirmed the value (South: 3,331, alongside North: 3,377, East: 4,969, West: 5,045, and a large blank-direction group)."
+N009,Results show 0 — [list] has no [filled-in] [direction column] values for Bronx records based on [searched] [columns].
+N158,"Also, for the [search] [columns] used: [The reason column] has 23,094 [filled-in] values out of 196,823 total records for Queens (i.e., 173,729 missing in Queens), so [the reason column] is mostly missing for Queens records; this could affect counts restricted to that [column]."
+A30,A cross-check of all [filled in] [reason column] values in the Bronx confirmed 'Gated' appears 72 times.
+A38,"Additionally, counts depend on data completeness and correctness of the [reason column] in the source [list]."
+N084,[Searched] the Street Pavement Ratings [list] counting rows where [the reason column] [is] 'Traffic'; both a grouped breakdown of all non-rating reasons and a direct [picked] count returned 226 segments city-wide.
+N086,Count obtained by [searching] [list] for records with [borough column] [is] 'Staten Island' and [the road type column] [is] 'Service' returned 25 ([search] [cache hit]: true).
+N031,"[The road type column] is [empty] for the large majority of rows (479,616), so the answer reflects only the [filled in] [part]. Group by [the road type column]: Main 42,522, Service 2,709, UnderPass 59, OverPass 22; 479,616 rows have [empty] [road type column] ([not filled in]), excluded as not a category."
+N036,"[A count by] [the road type column] within Staten Island (Main: 2,443, Service: 25, UnderPass: 5, plus 67,970 [empty]) confirms the value."
+N126,"Additionally, [empty] checks show some missing values across the [list], but the [picked] [borough column] and direction are [filled in] for this [part]."
+N047,"None of the [borough column] or direction used in this [search] appear to be heavily missing based on overall counts, but note that [road rating column] is not used here so [repeat-check score] is not applicable."
+N124,"The [direction column] is blank for the large majority of segments, so this answer is based on only a small fraction of rows. Counting rows by direction, North has the most among recorded values (13,023), followed by South (12,842), West and East. The [direction column] is blank for most rows (479,616)."
+N070,"It relies only on the [reason column], which is [filled in] for about 14% of records; the exact-match count returned 1."
+N094,Counted rows where [the reason column] [is] 'Private' ([ignoring capital letters]) in the [list].
+N098,"This [search] used [the reason column] and [the borough column], but note potential data quality issues or inconsistent capitalization in text [columns] could affect counts."
+N003,"This question depends on [the reason column] (not [the road rating column]), but note the [list] may contain missing or inconsistent [reason column] values; documented [repeat-check score] applies to [the road rating column]."
+N179,Otherwise no other major data completeness issues were flagged for this specific [search].
+N061,I checked [empty] counts for [columns] used: [The borough column] and [the road type column] are [filled in] for the 12 matching rows (no indication of major [emptiness] for these [columns] in the [picked] set).
+N147,Note [the road type column] is [empty] for ~91% of records.
+N040,"The count is of rows (street-segment survey records) in Brooklyn with direction exactly 'South'; a case/variant check ('S%') returned the same 3,480, but 123,815 Brooklyn rows have an [empty] [direction column], so this covers only records where direction was [filled in]."
+N132,"Counted rows where [the direction column] [is] 'West' city-wide; cross-checked with a [count by] on direction (North 13,023, South 12,842, West 9,834, East 9,613, plus 479,616 [empty spots])."
+N013,"Some rows have an [empty] borough name, and [the direction column] values may have inconsistent formatting; these were not further verified."
+N077,"Grouped count by [the borough column] and [the reason column] shows Brooklyn / Special Event = 18 records. [The reason column] is [filled in] in only about 14% of rows, but that does not affect this count."
+N161,"The [reason column] is largely [empty] (451,190 out of 524,928 records, approximately 86%), which is expected since most street segments have ratings rather than non-rating reasons. The [borough column] has minimal missing data (58 [empty] values). The count reflects only those records where both [the borough column] equals 'Brooklyn' and [the reason column] equals 'Construction'."
+N181,"Additionally, completeness of [the reason column] may vary; counts depend on recorded values in the [list]."
+N017,"This [search] depends on the [reason column], which is present; however some records may be missing or misclassified and [the reason column] coverage varies."
+N134,"There may be other data-quality issues (e.g., missing or inconsistent [reason column] entries) not captured here."
+N102,Grouped count of [the reason column] shows 'Private' = 1992.
+N163,"The [reason column] is sparse (about 86% [empty] overall), so the count reflects only recorded reasons."
+N064,"The [borough column] and [the road type column] are fully [filled in] (no [empty spots] among the 2,709 'Service' rows), so the [search] is reliable."
+N063,(This [search] did not [search] on [the road rating column].) I checked [the road type column] and [the borough column]; these [columns] appear [filled in] for the matched rows. No additional major [emptiness] detected for the [picked] [columns] in this [search].
+N106,The count is of records with [borough column] [is] 'Brooklyn' and [the road type column] [is] 'Main' as returned by the [list].
+N019,"This [search] used [the reason column] and [the borough column]; if those [columns] have missing or inconsistent entries, counts may be affected."
+N101,Count of Queens segments with [reason column] [is] 'Construction' (not a rating-based measure).
+N133,"Count is from [the reason column] [is] 'Not a Multi-pass'; the [column] is [empty] for the vast majority of rows (451,190 of ~500k total), so this counts only segments with that recorded reason."
+N165,"The [columns] used in filtering/grouping: [The direction column] has 2,473 [filled in] out of 70,443 total records for Staten Island (many [empty] directions). Also [the borough column] and direction have missing values: direction missing in 67,970 records for Staten Island."
+N076,Counted records where the [direction column] equals 'West' city-wide.
+N053,"The [direction column] is fully [filled in] for Brooklyn rows (no [empty] [direction column] values among the 135,776 Brooklyn records), so the count is unambiguous."
+N039,"A [search] count [search] on the Street Pavement Ratings [list] filtering [the road type column] [is] 'Service' returned 2,709 rows, confirmed by [a count by] all [the road type column] values (Main: 42,522, Service: 2,709, UnderPass: 59, OverPass: 22, plus 479,616 [empty])."
+N014,"Note [the road type column] is [not filled in] for the vast majority of rows (479,616 of ~530k)."
+N131,No other major data quality issues affecting this simple count were identified ([the road type column] has many [empty spots] but this [search] counts explicit 'Service' values).
+N015,Count is based on [the borough column] [is] 'Brooklyn' and [the direction column] [is] 'West' exact matches; some records have [empty] [direction column]/[the borough column].
+N159,"Note that [direction column] is [empty] for about 91% of records in the [list], so the count reflects only the [filled in] directional records."
+N062,I checked for [empty spots] on [columns] used: [The borough column] and direction appear [filled in] for the [picked] rows (no known large [emptiness] in those [columns] for this [search]).
+N135,Note that the [direction column] is sparsely [filled in] across the [list] (most rows have no [direction column] value).
+N105,No other major data-quality issues were found for the [searched] [columns] in the [column list].
+N052,For this [search] I [picked rows by] [the borough column] and [the reason column]; the [reason column] is [filled in] for these rows. I did not find an unusually large share of [empty spots] for [columns] used in the [search].
+N136,"The count reported here depends only on the [reason column], but note that some records may have data quality issues unrelated to [the road rating column] (missing or inconsistent [columns])."
+N100,[Searched] the [list] for the count of records where [the road type column] is 'OverPass'.
+A04,"Grouped [the road type column] counts returned OverPass = 22, with Main 42,522, Service 2,709, UnderPass 59, and a blank group of 479,616."
+N164,"[The reason column] is [empty] for the vast majority of rows (451,190 of ~523,000), so counts of specific reasons only cover explicitly recorded non-rating reasons; the answer does not depend on [the road rating column] (documented [repeat-check score] ~R=0.50)."
+N016,"Additionally, [the reason column] may have missing or inconsistent entries across records which could affect counts."
+N182,"No other major data-quality flags known for [the reason column], but [list]-level completeness could still affect counts."
+N103,Counted records where [the direction column] [is] 'South' using [search].
+N162,"[The direction column] is [empty] for about 91% of records overall, so the count covers only the segments with a [filled in] direction."
+N051,"The [direction column] is fully [filled in] (0 [empty spots] out of 479,616 rows), and the [count by] breakdown (North 13,023; South 12,842; West 9,834; East 9,613) confirms the value."
+N018,This [search] does not rely on [the road rating column] but other [list] limitations (missing or inconsistent [road type column] or [the borough column] values) could affect counts if records are misclassified.
+N037,"Sanity checks: [The road type column] values are Main/Service/OverPass/UnderPass (plus 479,616 rows with [empty] [road type column]), and Brooklyn has 135,776 total rows, so the [picked] count is plausible."
+N160,"Note [the road type column] is [empty]/[not filled in] for the large majority of records (45,312 of 524,928 rows have a [filled-in] [road type column]), so segments lacking a [road type column] value are excluded from this count."
+N130,"Additionally, the [reason column] appears to be entirely [empty] for records in Staten Island in this [list] ([search] returned 0 [filled in] [reason column] entries for [the borough column] [is] 'STATEN ISLAND')."
+N075,"The [reason column] is only [filled in] for 18,418 out of 135,776 Brooklyn records (13.6%), but this is expected as the [column] only applies to segments that were not rated."
+N104,Counted records where [the reason column] equals 'Road Identification'.

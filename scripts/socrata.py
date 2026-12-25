@@ -35,6 +35,7 @@ RATE LIMITS — VERIFIED 2026-07-31 against https://dev.socrata.com/docs/app-tok
 APP TOKEN HOOK. Set the `SOCRATA_APP_TOKEN` environment variable; if unset, requests
 are sent unauthenticated (still works against data.cityofnewyork.us, just subject to
 the unauthenticated IP-throttling above). No token is required to run this pipeline.
+Every request uses https. A redirect to another server is refused (redirects.py).
 
 CACHE. Every GET is cached at `<cache_dir>/<sha256(url)>.json` as
 `{"url", "fetched_at", "body"}`. Cache is keyed on the full resolved URL (domain +
@@ -54,6 +55,7 @@ import argparse
 import hashlib
 import json
 import os
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -61,6 +63,8 @@ import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+
+from redirects import refusal
 
 DEFAULT_DOMAIN = "data.cityofnewyork.us"
 HERE = Path(__file__).parent
@@ -73,12 +77,46 @@ MIN_INTERVAL_S_DEFAULT = 0.5  # polite fixed pacing; no published exact quota to
 MAX_RETRIES_DEFAULT = 4
 BACKOFF_BASE_S = 1.5
 TIMEOUT_S_DEFAULT = 30.0
+MAX_429_WAITS = 8  # shared_pacing only: how often one request waits out "too many requests"
+
+# One clock per domain, used only by clients built with shared_pacing=True, as every table config in datasets.py
+# does. A bare client's limiter is per instance, and the runner builds one instance per episode, so with bare
+# clients N workers would send N times the stated rate. The clock is per process: two runs at once each keep it.
+_SHARED_LOCK = threading.Lock()
+_SHARED_NEXT_TS: dict[str, float] = {}
+
+
+def _log_429(domain: str, waits: int, retry_after: str | None) -> None:
+    """One JSON line per refused request, in the file SOCRATA_429_LOG names. Unset: nothing is written."""
+    path = os.environ.get("SOCRATA_429_LOG")
+    if path:
+        with _SHARED_LOCK, open(path, "a") as f:
+            f.write(json.dumps({"t": time.time(), "domain": domain, "waits_before": waits, "retry_after": retry_after}) + "\n")
 
 
 class SocrataError(RuntimeError):
     """Raised for any non-recoverable SODA API failure (HTTP error, malformed
     response, exhausted retries). Never swallowed silently — the whole point of this
     benchmark is that fabricated/guessed data is worse than an explicit failure."""
+
+
+class _SameServerRedirects(urllib.request.HTTPRedirectHandler):
+    """Follows a redirect inside the portal and refuses any other, plain http included. urllib alone would send the
+    app token along to whatever server the redirect names."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001, ANN201
+        why = refusal(req.full_url, newurl)
+        if why:
+            raise SocrataError(f"GET {req.full_url} failed: HTTP {code}, {why}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_OPENER = urllib.request.build_opener(_SameServerRedirects)
+
+
+def _open(req: urllib.request.Request, timeout: float) -> Any:  # noqa: ANN401
+    """The only place this module touches the network."""
+    return _OPENER.open(req, timeout=timeout)
 
 
 @dataclass
@@ -89,10 +127,12 @@ class SocrataClient:
     min_interval_s: float = MIN_INTERVAL_S_DEFAULT
     max_retries: int = MAX_RETRIES_DEFAULT
     timeout_s: float = TIMEOUT_S_DEFAULT
+    shared_pacing: bool = False
     _last_request_ts: float = field(default=0.0, init=False, repr=False)
 
     def __post_init__(self) -> None:
-        if self.app_token is None:
+        # The token belongs to the NYC portal. No other city's portal ever receives it.
+        if self.app_token is None and self.domain == DEFAULT_DOMAIN:
             self.app_token = os.environ.get(APP_TOKEN_ENV_VAR) or None
         self.cache_dir = Path(self.cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
@@ -105,7 +145,25 @@ class SocrataClient:
         h = hashlib.sha256(url.encode("utf-8")).hexdigest()
         return self.cache_dir / f"{h}.json"
 
+    @staticmethod
+    def _write_cache(cache_path: Path, payload: dict[str, Any]) -> None:
+        """Write to a temporary file in the same folder, then swap it in. A reader or a killed run never sees half
+        an entry, and a failed write leaves the old one."""
+        tmp = cache_path.with_name(f"{cache_path.stem}.{os.getpid()}.{threading.get_ident()}.tmp")
+        try:
+            tmp.write_text(json.dumps(payload))
+            os.replace(tmp, cache_path)
+        finally:
+            tmp.unlink(missing_ok=True)
+
     def _rate_limit(self) -> None:
+        if self.shared_pacing:
+            with _SHARED_LOCK:
+                now = time.monotonic()
+                start = max(now, _SHARED_NEXT_TS.get(self.domain, 0.0))
+                _SHARED_NEXT_TS[self.domain] = start + self.min_interval_s
+            time.sleep(max(0.0, start - now))
+            return
         elapsed = time.monotonic() - self._last_request_ts
         if elapsed < self.min_interval_s:
             time.sleep(self.min_interval_s - elapsed)
@@ -128,20 +186,30 @@ class SocrataClient:
             headers["X-App-Token"] = self.app_token
 
         last_exc: Exception | None = None
-        for attempt in range(self.max_retries + 1):
+        waits_429 = 0
+        attempt = -1
+        while attempt < self.max_retries:
+            attempt += 1
             self._rate_limit()
             req = urllib.request.Request(url, headers=headers)
             self._last_request_ts = time.monotonic()
             try:
-                with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+                with _open(req, timeout=self.timeout_s) as resp:
                     raw = resp.read().decode("utf-8")
                 body = json.loads(raw)
-                cache_path.write_text(
-                    json.dumps({"url": url, "fetched_at": time.time(), "body": body})
-                )
+                self._write_cache(cache_path, {"url": url, "fetched_at": time.time(), "body": body})
                 return body, False
             except urllib.error.HTTPError as e:
                 last_exc = e
+                if e.code == 429:
+                    _log_429(self.domain, waits_429, e.headers.get("Retry-After") if e.headers else None)
+                if e.code == 429 and self.shared_pacing and waits_429 < MAX_429_WAITS:
+                    waits_429 += 1
+                    attempt -= 1  # a refusal to serve is not a failed attempt
+                    retry_after = e.headers.get("Retry-After") if e.headers else None
+                    wait = float(retry_after) if (retry_after or "").isdigit() else 5.0 * waits_429
+                    time.sleep(min(wait, 60.0))
+                    continue
                 if e.code >= 500 and attempt < self.max_retries:
                     sleep_s = BACKOFF_BASE_S * (2**attempt)
                     time.sleep(sleep_s)

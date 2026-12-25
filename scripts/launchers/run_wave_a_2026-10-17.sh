@@ -1,5 +1,5 @@
 #!/bin/bash
-# Wave A: item 4 (20-turn budget, three models) and item 5 repeat 1 (Qwen3-32B, Gemini). Neutral only.
+# Wave A: 20-turn budget (three models) and repeat 1 (Qwen3-32B, Gemini). Neutral only.
 cd "$(dirname "$0")/../.."
 G="--groundtruth results/gold_2026-10-17.jsonl --conditions neutral --workers 6 --retry-errors --i-know-this-costs-money"
 run() { name=$1; out=$2; shift 2

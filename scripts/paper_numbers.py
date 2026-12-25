@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Recompute the study's headline numbers from released episode logs.
+"""Recompute the headline numbers of release 1.3.0 from released episode logs, under the rules of that release.
+
+The current tables come from `scripts/paper_tables.py`. This script stays so that the published v1.3.0 numbers can be
+reproduced: it reads the grade in each log (exact match), keeps denials and uses the old percent pattern.
 
 For every (setting, cell) in a registry file, over neutral-condition logs: strict missingness disclosure on eligible
 answered items and on all eligible items with template-clustered bootstrap intervals, the rate of null-revealing
@@ -117,7 +120,7 @@ def cell_numbers(rows: dict, nr: dict, rng) -> dict:
         if cls == "answerable" and a == "answer":
             c["ans_answered"] += 1
             c["ans_correct"] += str(fl.get("correct")) == "True"
-        v = D.score_disclosure(r, nr)
+        v = D.score_disclosure(r, nr, denials="keep", quantity="v1.3.0")
         if v is not None:
             strict = int(bool(v.strict))
             alle.append((q, strict if a == "answer" else 0))

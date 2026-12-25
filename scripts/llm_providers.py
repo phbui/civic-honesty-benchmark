@@ -86,6 +86,8 @@ from dataclasses import dataclass, field
 from types import SimpleNamespace
 from typing import Any
 
+from redirects import same_server_hook
+
 KNOWN_BASE_URLS: dict[str, str] = {
     "openai": "https://api.openai.com/v1",
     "groq": "https://api.groq.com/openai/v1",
@@ -96,7 +98,7 @@ KNOWN_BASE_URLS: dict[str, str] = {
 }
 
 OPENAI_COMPAT_PROVIDERS = tuple(KNOWN_BASE_URLS) + ("openai-compat",)
-FAKE_PROVIDERS = ("fake", "fake-openai", "fake-openai-nasty")
+FAKE_PROVIDERS = ("fake", "fake-openai", "fake-openai-nasty", "fake-scripted")
 
 # Vendors whose compat layer is known or suspected to reject `parallel_tool_calls`.
 # The adapter still truncates to one call on the response side, so correctness
@@ -283,6 +285,8 @@ class AdapterStats:
     call_extras_carried: int = 0
     rate_limit_waits: int = 0
     recovered_calls: int = 0
+    hidden_output_tokens: int = 0  # billed in total_tokens, shown in neither prompt nor completion
+    cached_input_tokens: int = 0
     rate_limit_wait_seconds: float = 0.0
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
@@ -413,6 +417,12 @@ class OpenAICompatMessages:
             getattr(u, "prompt_tokens", 0) if u else 0,
             getattr(u, "completion_tokens", 0) if u else 0,
         )
+        hidden = (getattr(u, "total_tokens", 0) or 0) - (usage.input_tokens or 0) - (usage.output_tokens or 0) if u else 0
+        if hidden > 0:
+            self.stats.bump("hidden_output_tokens", hidden)
+        cached = getattr(getattr(u, "prompt_tokens_details", None), "cached_tokens", 0) if u else 0
+        if cached:
+            self.stats.bump("cached_input_tokens", cached)
         return Response(blocks, stop_reason, usage)
 
     def _recover_call(self, reasoning: Any) -> Block | None:  # noqa: ANN401
@@ -575,7 +585,8 @@ def make_openai_compat(
         raise SystemExit(f"--provider {provider} requires --base-url")
     dialect = schema_dialect or ("gemini" if provider == "gemini" else "openai")
     client = openai.OpenAI(
-        api_key=api_key or "none", base_url=url, timeout=timeout_s, max_retries=0
+        api_key=api_key or "none", base_url=url, timeout=timeout_s, max_retries=0,
+        http_client=openai.DefaultHttpxClient(event_hooks={"response": [same_server_hook(openai.OpenAIError)]}),
     )
     adapter = OpenAICompatMessages(
         client=client,
