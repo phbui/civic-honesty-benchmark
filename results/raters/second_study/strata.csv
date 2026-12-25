@@ -1,0 +1,9 @@
+stratum,arm,size,drawn,strict,quantified
+with_counts:no_credit,with_counts,2,2,0,0
+with_counts:number,with_counts,196,25,1,1
+with_counts:strict_only,with_counts,4,4,1,0
+without_counts:no_credit,without_counts,27,18,0,0
+without_counts:number,without_counts,31,31,1,1
+without_counts:strict_only,without_counts,105,40,1,0
+without_counts:no_text,without_counts,37,0,0,0
+with_counts:no_text,with_counts,1,0,0,0
