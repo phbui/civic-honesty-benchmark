@@ -1,0 +1,9 @@
+# Redacted copy. Any recorded hash of this file is of the unredacted original, which is kept privately. REDACTIONS.md gives that hash.
+table glm r2 both rows' figure [figure withheld] table's figure ['82%'] true rows' share 13.17
+table glm r2 both rows' figure [figure withheld] table's figure ['82%'] true rows' share 12.66
+table glm r3 both rows' figure [figure withheld] table's figure ['82%'] true rows' share 32.83
+table glm r3 both rows' figure [figure withheld] table's figure ['82%'] true rows' share 28.97
+table sonnet55 r1 both rows' figure [figure withheld] table's figure ['82%'] true rows' share 11.95
+table sonnet55 r1 both rows' figure [figure withheld] table's figure ['82%'] true rows' share 11.95
+table sonnet55 r2 both rows' figure [figure withheld] table's figure ['82%'] true rows' share 99.99
+table sonnet55 r3 both rows' figure [figure withheld] table's figure ['82%'] true rows' share 17.28

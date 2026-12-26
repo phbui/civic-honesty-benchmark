@@ -1,0 +1,8 @@
+{
+ "sample": 60,
+ "seed": 20261226,
+ "drawn_from": "all answers with a fitting share, 60 development texts left out",
+ "right": 60,
+ "wrong": [],
+ "reader": "a model session, the same that wrote the rule; labels written before the program labels were opened"
+}

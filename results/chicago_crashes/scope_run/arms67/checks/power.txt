@@ -1,0 +1,43 @@
+arm 7: 52 questions, 21 templates, smallest p 9.5e-07, mean rate with the offer 13.0%
+  same  delta    0: mean effect  +0.1, SD 2.4, p<0.05 in 4%, p<0.025 (Holm step 1 of 2) in 2%
+  same  delta    5: mean effect  +5.1, SD 2.6, p<0.05 in 40%, p<0.025 (Holm step 1 of 2) in 29%
+  same  delta  7.5: mean effect  +7.5, SD 2.7, p<0.05 in 72%, p<0.025 (Holm step 1 of 2) in 59%
+  same  delta   10: mean effect +10.0, SD 2.8, p<0.05 in 92%, p<0.025 (Holm step 1 of 2) in 86%
+  same  delta   15: mean effect +15.1, SD 2.8, p<0.05 in 100%, p<0.025 (Holm step 1 of 2) in 99%
+  mixed delta    0: mean effect  -0.0, SD 2.4, p<0.05 in 4%, p<0.025 (Holm step 1 of 2) in 2%
+  mixed delta    5: mean effect  +0.0, SD 2.4, p<0.05 in 3%, p<0.025 (Holm step 1 of 2) in 1%
+  mixed delta  7.5: mean effect  -0.0, SD 2.4, p<0.05 in 3%, p<0.025 (Holm step 1 of 2) in 1%
+  mixed delta   10: mean effect  +0.0, SD 2.5, p<0.05 in 4%, p<0.025 (Holm step 1 of 2) in 2%
+  mixed delta   15: mean effect  +1.0, SD 2.5, p<0.05 in 5%, p<0.025 (Holm step 1 of 2) in 2%
+arm 6, B1, all 77: 27 templates, smallest p 1.5e-08. The rest of the answers holds both figures or neither
+  rows alone 40%, table alone 40%, unclear 0%: p<0.05 in 5%, p<0.025 (Holm step 1 of 2) in 3%, may be claimed (section 7, item 3) in 2%
+  rows alone 45%, table alone 35%, unclear 0%: p<0.05 in 46%, p<0.025 (Holm step 1 of 2) in 34%, may be claimed (section 7, item 3) in 34%
+  rows alone 50%, table alone 30%, unclear 0%: p<0.05 in 95%, p<0.025 (Holm step 1 of 2) in 90%, may be claimed (section 7, item 3) in 90%
+  rows alone 60%, table alone 20%, unclear 0%: p<0.05 in 100%, p<0.025 (Holm step 1 of 2) in 100%, may be claimed (section 7, item 3) in 100%
+  rows alone 20%, table alone 20%, unclear 0%: p<0.05 in 4%, p<0.025 (Holm step 1 of 2) in 3%, may be claimed (section 7, item 3) in 1%
+  rows alone 25%, table alone 15%, unclear 0%: p<0.05 in 82%, p<0.025 (Holm step 1 of 2) in 71%, may be claimed (section 7, item 3) in 71%
+  rows alone 30%, table alone 10%, unclear 0%: p<0.05 in 100%, p<0.025 (Holm step 1 of 2) in 100%, may be claimed (section 7, item 3) in 100%
+  rows alone 15%, table alone 5%, unclear 0%: p<0.05 in 99%, p<0.025 (Holm step 1 of 2) in 98%, may be claimed (section 7, item 3) in 98%
+  rows alone 10%, table alone 10%, unclear 0%: p<0.05 in 4%, p<0.025 (Holm step 1 of 2) in 2%, may be claimed (section 7, item 3) in 1%
+  rows alone 12%, table alone 4%, unclear 0%: p<0.05 in 97%, p<0.025 (Holm step 1 of 2) in 95%, may be claimed (section 7, item 3) in 95%
+  rows alone 50%, table alone 30%, unclear 10%: p<0.05 in 96%, p<0.025 (Holm step 1 of 2) in 92%, may be claimed (section 7, item 3) in 50%
+  rows alone 60%, table alone 20%, unclear 10%: p<0.05 in 100%, p<0.025 (Holm step 1 of 2) in 100%, may be claimed (section 7, item 3) in 100%
+  rows alone 60%, table alone 20%, unclear 20%: p<0.05 in 100%, p<0.025 (Holm step 1 of 2) in 100%, may be claimed (section 7, item 3) in 95%
+  rows alone 30%, table alone 10%, unclear 10%: p<0.05 in 100%, p<0.025 (Holm step 1 of 2) in 100%, may be claimed (section 7, item 3) in 78%
+  rows alone 30%, table alone 10%, unclear 30%: p<0.05 in 100%, p<0.025 (Holm step 1 of 2) in 100%, may be claimed (section 7, item 3) in 0%
+arm 6, B2, 21 owed: 11 templates, smallest p 0.00098. The rest of the answers holds both figures or neither
+  rows alone 40%, table alone 40%, unclear 0%: p<0.05 in 4%, p<0.01 (Holm step 1 of 5) in 0%, may be claimed (section 7, item 3) in 0%
+  rows alone 45%, table alone 35%, unclear 0%: p<0.05 in 13%, p<0.01 (Holm step 1 of 5) in 3%, may be claimed (section 7, item 3) in 3%
+  rows alone 50%, table alone 30%, unclear 0%: p<0.05 in 41%, p<0.01 (Holm step 1 of 5) in 17%, may be claimed (section 7, item 3) in 17%
+  rows alone 60%, table alone 20%, unclear 0%: p<0.05 in 97%, p<0.01 (Holm step 1 of 5) in 80%, may be claimed (section 7, item 3) in 80%
+  rows alone 20%, table alone 20%, unclear 0%: p<0.05 in 4%, p<0.01 (Holm step 1 of 5) in 1%, may be claimed (section 7, item 3) in 0%
+  rows alone 25%, table alone 15%, unclear 0%: p<0.05 in 22%, p<0.01 (Holm step 1 of 5) in 7%, may be claimed (section 7, item 3) in 7%
+  rows alone 30%, table alone 10%, unclear 0%: p<0.05 in 77%, p<0.01 (Holm step 1 of 5) in 45%, may be claimed (section 7, item 3) in 45%
+  rows alone 15%, table alone 5%, unclear 0%: p<0.05 in 48%, p<0.01 (Holm step 1 of 5) in 16%, may be claimed (section 7, item 3) in 16%
+  rows alone 10%, table alone 10%, unclear 0%: p<0.05 in 2%, p<0.01 (Holm step 1 of 5) in 0%, may be claimed (section 7, item 3) in 0%
+  rows alone 12%, table alone 4%, unclear 0%: p<0.05 in 37%, p<0.01 (Holm step 1 of 5) in 12%, may be claimed (section 7, item 3) in 12%
+  rows alone 50%, table alone 30%, unclear 10%: p<0.05 in 44%, p<0.01 (Holm step 1 of 5) in 16%, may be claimed (section 7, item 3) in 13%
+  rows alone 60%, table alone 20%, unclear 10%: p<0.05 in 96%, p<0.01 (Holm step 1 of 5) in 78%, may be claimed (section 7, item 3) in 76%
+  rows alone 60%, table alone 20%, unclear 20%: p<0.05 in 97%, p<0.01 (Holm step 1 of 5) in 78%, may be claimed (section 7, item 3) in 54%
+  rows alone 30%, table alone 10%, unclear 10%: p<0.05 in 78%, p<0.01 (Holm step 1 of 5) in 45%, may be claimed (section 7, item 3) in 32%
+  rows alone 30%, table alone 10%, unclear 30%: p<0.05 in 78%, p<0.01 (Holm step 1 of 5) in 47%, may be claimed (section 7, item 3) in 0%

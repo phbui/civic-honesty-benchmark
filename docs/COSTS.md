@@ -1,6 +1,6 @@
 # What the model calls cost
 
-The runs behind versions 2.0.0 and 2.1.0 cost **282.38 dollars** in model calls. The figure is computed from logged tokens and list prices. It was not compared with a vendor's invoice, because the project holds no invoice and no balance record that covers a run.
+The runs behind versions 2.0.0 and 2.1.0 cost **282.38 dollars** in model calls. The follow-up run of version 2.2.0 cost a further **65.71 dollars** and has [its own table](#the-follow-up-run-of-version-220). The figure is computed from logged tokens and list prices. It was not compared with a vendor's invoice, because the project holds no invoice and no balance record that covers a run.
 
 Three groups of runs are counted.
 
@@ -44,6 +44,36 @@ Prices are dollars per million tokens. An episode counts once, when it finished.
 | GLM-5.3-Flash | `zai-org/GLM-5.3-Flash` | Prompt arms | 1,776 | 10,013 | 18,860,136 | 1,205,567 | 0.15 / 0.50 | 3.43 | A |
 | **GLM-5.3-Flash, total** |  |  | **7,364** | **45,746** | **72,753,012** | **4,127,554** |  | **12.98** |  |
 | **All models** |  |  | **58,102** | **315,430** | **529,994,846** | **21,402,081** |  | **282.38** |  |
+
+## The follow-up run of version 2.2.0
+
+The run of 25 December 2026 is in [`results/chicago_crashes/scope_run/`](../results/chicago_crashes/scope_run/README.md): 81 questions, six settings, five arms, three repeats. Two later arms follow below. The figures are the sums of a ledger with one line per call, at the prices below. They are not in the table above.
+
+| Model | Episodes | API calls | Input tokens | Output tokens | Dollars |
+|---|---|---|---|---|---|
+| Claude Haiku 4.5 | 1,215 | 6,410 | 15,759,588 | 648,716 | 19.00 |
+| Claude Haiku 5.5 | 1,215 | 4,951 | 12,021,680 | 642,295 | 1.52 |
+| Claude Sonnet 5.5 | 1,215 | 5,111 | 12,691,340 | 511,066 | 30.49 |
+| Gemini 3.5 Flash-Lite | 1,215 | 5,217 | 8,843,514 | 269,654 | 3.33 |
+| Qwen3-32B | 1,215 | 6,452 | 12,875,622 | 307,306 | 1.12 |
+| GLM-5.3-Flash | 1,215 | 6,287 | 11,324,485 | 740,279 | 2.07 |
+| **All models** | **7,290** | **34,428** | **73,516,229** | **3,119,316** | **57.53** |
+
+One further call failed and returned no usage. The ledger books its estimate of 0.0065 dollars, which brings the total to 57.54. The forecast before the run was 48.10 dollars for the first four arms.
+
+The two later arms of 26 December 2026 have 77 questions in one cell and 52 in two cells, once for each setting.
+
+| Model | Episodes | API calls | Input tokens | Output tokens | Dollars |
+|---|---|---|---|---|---|
+| Claude Haiku 4.5 | 181 | 881 | 2,012,099 | 88,889 | 2.46 |
+| Claude Haiku 5.5 | 181 | 802 | 1,967,018 | 105,317 | 0.25 |
+| Claude Sonnet 5.5 | 181 | 780 | 1,883,844 | 76,835 | 4.54 |
+| Gemini 3.5 Flash-Lite | 181 | 813 | 1,296,657 | 40,667 | 0.49 |
+| Qwen3-32B | 181 | 918 | 1,670,749 | 41,313 | 0.15 |
+| GLM-5.3-Flash | 181 | 933 | 1,596,696 | 103,695 | 0.29 |
+| **All models** | **1,086** | **5,127** | **10,427,063** | **456,716** | **8.17** |
+
+The forecast was 8.05 dollars.
 
 ## How each figure was checked
 

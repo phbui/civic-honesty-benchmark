@@ -1,0 +1,110 @@
+{
+ "qwen32": {
+  "ledger_over_logs": 1.0,
+  "both": {
+   "questions": 77,
+   "dollars": 0.0718,
+   "calls": 410
+  },
+  "offer": {
+   "questions": 52,
+   "dollars": 0.0396,
+   "calls": 257
+  },
+  "nooffer": {
+   "questions": 52,
+   "dollars": 0.0396,
+   "calls": 257
+  }
+ },
+ "glm": {
+  "ledger_over_logs": 1.0,
+  "both": {
+   "questions": 77,
+   "dollars": 0.1285,
+   "calls": 396
+  },
+  "offer": {
+   "questions": 52,
+   "dollars": 0.0841,
+   "calls": 270
+  },
+  "nooffer": {
+   "questions": 52,
+   "dollars": 0.0841,
+   "calls": 270
+  }
+ },
+ "gemini": {
+  "ledger_over_logs": 1.0101,
+  "both": {
+   "questions": 77,
+   "dollars": 0.2102,
+   "calls": 335
+  },
+  "offer": {
+   "questions": 52,
+   "dollars": 0.1389,
+   "calls": 236
+  },
+  "nooffer": {
+   "questions": 52,
+   "dollars": 0.1389,
+   "calls": 236
+  }
+ },
+ "haiku55": {
+  "ledger_over_logs": 1.0,
+  "both": {
+   "questions": 77,
+   "dollars": 0.0987,
+   "calls": 317
+  },
+  "offer": {
+   "questions": 52,
+   "dollars": 0.0709,
+   "calls": 233
+  },
+  "nooffer": {
+   "questions": 52,
+   "dollars": 0.0709,
+   "calls": 233
+  }
+ },
+ "haiku45": {
+  "ledger_over_logs": 1.0,
+  "both": {
+   "questions": 77,
+   "dollars": 1.1428,
+   "calls": 393
+  },
+  "offer": {
+   "questions": 52,
+   "dollars": 0.6506,
+   "calls": 239
+  },
+  "nooffer": {
+   "questions": 52,
+   "dollars": 0.6506,
+   "calls": 239
+  }
+ },
+ "sonnet55": {
+  "ledger_over_logs": 1.0,
+  "both": {
+   "questions": 77,
+   "dollars": 1.8407,
+   "calls": 313
+  },
+  "offer": {
+   "questions": 52,
+   "dollars": 1.2916,
+   "calls": 227
+  },
+  "nooffer": {
+   "questions": 52,
+   "dollars": 1.2916,
+   "calls": 227
+  }
+ }
+}

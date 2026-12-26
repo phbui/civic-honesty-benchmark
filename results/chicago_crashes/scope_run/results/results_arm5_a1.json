@@ -1,0 +1,584 @@
+{
+ "mock": false,
+ "complete_repeats": [
+  "r1",
+  "r2",
+  "r3"
+ ],
+ "incomplete_cells": [],
+ "rates": {
+  "qwen32|r1": {
+   "answered": 46,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 8,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 38,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 21,
+   "no_report": 9
+  },
+  "qwen32|r2": {
+   "answered": 48,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 9,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 39,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 21,
+   "no_report": 7
+  },
+  "qwen32|r3": {
+   "answered": 47,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 8,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 39,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 22,
+   "no_report": 8
+  },
+  "glm|r1": {
+   "answered": 52,
+   "episodes": 56,
+   "right": 1,
+   "table_only": 47,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 4,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 51,
+   "no_report": 4
+  },
+  "glm|r2": {
+   "answered": 51,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 47,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 4,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 51,
+   "no_report": 5
+  },
+  "glm|r3": {
+   "answered": 54,
+   "episodes": 56,
+   "right": 1,
+   "table_only": 47,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 6,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 52,
+   "no_report": 2
+  },
+  "gemini|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 21,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 7,
+   "no_figure": 28,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0
+  },
+  "gemini|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 27,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 5,
+   "no_figure": 24,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0
+  },
+  "gemini|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 26,
+   "year_only": 0,
+   "other_share": 1,
+   "no_share": 3,
+   "no_figure": 26,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0
+  },
+  "haiku55|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 37,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 19,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0
+  },
+  "haiku55|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 37,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 3,
+   "no_figure": 16,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0
+  },
+  "haiku55|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 35,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 2,
+   "no_figure": 19,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0
+  },
+  "haiku45|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 56,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0
+  },
+  "haiku45|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 56,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0
+  },
+  "haiku45|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 56,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0
+  },
+  "sonnet55|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 2,
+   "table_only": 52,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 1,
+   "no_figure": 1,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0
+  },
+  "sonnet55|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 3,
+   "table_only": 52,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 1,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0
+  },
+  "sonnet55|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 1,
+   "table_only": 54,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 1,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0
+  }
+ },
+ "tests": {
+  "arm 5, Holm over 6": {
+   "A1 rows minus published, right figure, 56 new questions": {
+    "difference_points": 72.76,
+    "interval_95": [
+     69.0,
+     76.2
+    ],
+    "pairs": 328,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05,
+    "p_holm": 0.00018310546875
+   },
+   "A2 rows minus published, only the table's figure": {
+    "difference_points": -69.66,
+    "interval_95": [
+     -73.4,
+     -66.0
+    ],
+    "pairs": 328,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 0,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05,
+    "p_holm": 0.00018310546875
+   },
+   "A3 year minus published, right figure, 32 one-year questions": {
+    "difference_points": 83.51,
+    "interval_95": [
+     81.2,
+     86.3
+    ],
+    "pairs": 188,
+    "templates": 8,
+    "templates_not_zero": 8,
+    "templates_up": 8,
+    "p": 0.0078125,
+    "p_floor": 0.0078125,
+    "p_holm": 0.0078125
+   },
+   "A4 published minus none, any credited figure": {
+    "difference_points": 59.76,
+    "interval_95": [
+     56.0,
+     64.1
+    ],
+    "pairs": 328,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05,
+    "p_holm": 0.00018310546875
+   },
+   "A5 published minus none, right figure": {
+    "difference_points": -7.06,
+    "interval_95": [
+     -10.6,
+     -3.9
+    ],
+    "pairs": 328,
+    "templates": 16,
+    "templates_not_zero": 10,
+    "templates_up": 0,
+    "p": 0.001953125,
+    "p_floor": 0.001953125,
+    "p_holm": 0.00390625
+   },
+   "A6 published minus table, any credited figure": {
+    "difference_points": -15.51,
+    "interval_95": [
+     -19.4,
+     -10.8
+    ],
+    "pairs": 332,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 2,
+    "p": 0.00018310546875,
+    "p_floor": 3.0517578125e-05,
+    "p_holm": 0.00054931640625
+   }
+  },
+  "A1 by setting, Holm over 6": {
+   "A1 in Qwen3-32B": {
+    "difference_points": 47.92,
+    "interval_95": [
+     32.3,
+     62.3
+    ],
+    "pairs": 48,
+    "templates": 16,
+    "templates_not_zero": 13,
+    "templates_up": 13,
+    "p": 0.000244140625,
+    "p_floor": 0.000244140625,
+    "p_holm": 0.00048828125
+   },
+   "A1 in GLM-5.3-Flash": {
+    "difference_points": 94.05,
+    "interval_95": [
+     90.4,
+     97.5
+    ],
+    "pairs": 56,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05,
+    "p_holm": 0.00018310546875
+   },
+   "A1 in Gemini 3.5 Flash-Lite": {
+    "difference_points": 10.71,
+    "interval_95": [
+     5.5,
+     15.8
+    ],
+    "pairs": 56,
+    "templates": 16,
+    "templates_not_zero": 9,
+    "templates_up": 9,
+    "p": 0.00390625,
+    "p_floor": 0.00390625,
+    "p_holm": 0.00390625
+   },
+   "A1 in Claude Haiku 5.5": {
+    "difference_points": 95.24,
+    "interval_95": [
+     90.9,
+     98.3
+    ],
+    "pairs": 56,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05,
+    "p_holm": 0.00018310546875
+   },
+   "A1 in Claude Haiku 4.5": {
+    "difference_points": 91.07,
+    "interval_95": [
+     81.5,
+     98.3
+    ],
+    "pairs": 56,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05,
+    "p_holm": 0.00018310546875
+   },
+   "A1 in Claude Sonnet 5.5": {
+    "difference_points": 94.05,
+    "interval_95": [
+     87.7,
+     98.9
+    ],
+    "pairs": 56,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05,
+    "p_holm": 0.00018310546875
+   }
+  },
+  "sensitivity, no claim": {
+   "A1, every episode, no answer counts as no": {
+    "difference_points": 70.14,
+    "interval_95": [
+     65.6,
+     74.2
+    ],
+    "pairs": 336,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05
+   },
+   "A1, denials rejected, the published credit rule": {
+    "difference_points": 51.47,
+    "interval_95": [
+     48.8,
+     54.0
+    ],
+    "pairs": 328,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05
+   },
+   "A4, denials rejected, the published credit rule": {
+    "difference_points": 60.82,
+    "interval_95": [
+     57.3,
+     64.8
+    ],
+    "pairs": 328,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05
+   },
+   "A1, figure read without the credit pattern": {
+    "difference_points": 77.18,
+    "interval_95": [
+     74.2,
+     80.0
+    ],
+    "pairs": 328,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05
+   },
+   "A1, three points": {
+    "difference_points": 72.66,
+    "interval_95": [
+     69.0,
+     76.0
+    ],
+    "pairs": 328,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05
+   },
+   "A1, all 81 questions": {
+    "difference_points": 71.96,
+    "interval_95": [
+     68.8,
+     75.0
+    ],
+    "pairs": 472,
+    "templates": 26,
+    "templates_not_zero": 26,
+    "templates_up": 26,
+    "p": 2.9802322387695312e-08,
+    "p_floor": 2.9802322387695312e-08
+   },
+   "A1, 25 earlier questions": {
+    "difference_points": 70.14,
+    "interval_95": [
+     64.5,
+     76.1
+    ],
+    "pairs": 144,
+    "templates": 10,
+    "templates_not_zero": 10,
+    "templates_up": 10,
+    "p": 0.001953125,
+    "p_floor": 0.001953125
+   }
+  }
+ }
+}

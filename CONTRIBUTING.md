@@ -14,7 +14,7 @@ One change per pull request, a test for every behaviour change, and a commit mes
 
 ## What will not be merged
 
-Anything that bundles episode logs or source rows. Logs live on Hugging Face under their own license and are fetched at run time. The repository holds only small derived files: the Chicago questions, gold and aggregates, the second pavement gold, and the accepted answers. Anything that puts a paid call on a default path. Anything that changes a gold label without the relabeling protocol in `scripts/groundtruth.py` and a drift check.
+Anything that bundles episode logs or source rows. Logs live on Hugging Face under their own license and are fetched at run time. The repository holds only small derived files: the questions on both tables, the Chicago gold and aggregates, the second pavement gold, and the accepted answers. Anything that puts a paid call on a default path. Anything that changes a gold label without the relabeling protocol in `scripts/groundtruth.py` and a drift check.
 
 ## Adding a city or a table
 

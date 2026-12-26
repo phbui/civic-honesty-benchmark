@@ -1,0 +1,1781 @@
+{
+ "mock": false,
+ "complete_repeats": [
+  "r1",
+  "r2",
+  "r3"
+ ],
+ "incomplete_cells": [],
+ "rates": {
+  "qwen32|none|r1": {
+   "answered": 50,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 50,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 24,
+   "no_report": 5,
+   "notes": {}
+  },
+  "qwen32|none|r2": {
+   "answered": 50,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 50,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 22,
+   "no_report": 5,
+   "notes": {}
+  },
+  "qwen32|none|r3": {
+   "answered": 52,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 52,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 27,
+   "no_report": 3,
+   "notes": {}
+  },
+  "qwen32|table|r1": {
+   "answered": 46,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 34,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 12,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 22,
+   "no_report": 9,
+   "notes": {
+    "ok": 52
+   }
+  },
+  "qwen32|table|r2": {
+   "answered": 46,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 36,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 10,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 22,
+   "no_report": 8,
+   "notes": {
+    "ok": 54
+   }
+  },
+  "qwen32|table|r3": {
+   "answered": 54,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 42,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 12,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 30,
+   "no_report": 2,
+   "notes": {
+    "ok": 59
+   }
+  },
+  "qwen32|year|r1": {
+   "answered": 52,
+   "episodes": 56,
+   "right": 25,
+   "table_only": 0,
+   "year_only": 24,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 3,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 25,
+   "no_report": 4,
+   "notes": {
+    "ok": 56
+   }
+  },
+  "qwen32|year|r2": {
+   "answered": 49,
+   "episodes": 56,
+   "right": 24,
+   "table_only": 0,
+   "year_only": 21,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 4,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 26,
+   "no_report": 7,
+   "notes": {
+    "ok": 53
+   }
+  },
+  "qwen32|year|r3": {
+   "answered": 55,
+   "episodes": 56,
+   "right": 30,
+   "table_only": 0,
+   "year_only": 22,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 3,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 31,
+   "no_report": 0,
+   "notes": {
+    "ok": 60
+   }
+  },
+  "qwen32|rows|r1": {
+   "answered": 49,
+   "episodes": 56,
+   "right": 24,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 25,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 23,
+   "no_report": 7,
+   "notes": {
+    "ok": 54
+   }
+  },
+  "qwen32|rows|r2": {
+   "answered": 45,
+   "episodes": 56,
+   "right": 19,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 1,
+   "no_share": 0,
+   "no_figure": 25,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 22,
+   "no_report": 9,
+   "notes": {
+    "ok": 52
+   }
+  },
+  "qwen32|rows|r3": {
+   "answered": 50,
+   "episodes": 56,
+   "right": 26,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 3,
+   "no_share": 1,
+   "no_figure": 20,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 26,
+   "no_report": 5,
+   "notes": {
+    "ok": 55
+   }
+  },
+  "glm|none|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 11,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 1,
+   "no_share": 8,
+   "no_figure": 36,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 55,
+   "no_report": 0,
+   "notes": {}
+  },
+  "glm|none|r2": {
+   "answered": 53,
+   "episodes": 56,
+   "right": 9,
+   "table_only": 0,
+   "year_only": 1,
+   "other_share": 0,
+   "no_share": 7,
+   "no_figure": 36,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 53,
+   "no_report": 3,
+   "notes": {}
+  },
+  "glm|none|r3": {
+   "answered": 55,
+   "episodes": 56,
+   "right": 5,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 1,
+   "no_share": 10,
+   "no_figure": 39,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 54,
+   "no_report": 1,
+   "notes": {}
+  },
+  "glm|table|r1": {
+   "answered": 54,
+   "episodes": 56,
+   "right": 2,
+   "table_only": 51,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 1,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 52,
+   "no_report": 2,
+   "notes": {
+    "ok": 105
+   }
+  },
+  "glm|table|r2": {
+   "answered": 54,
+   "episodes": 56,
+   "right": 1,
+   "table_only": 53,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 52,
+   "no_report": 2,
+   "notes": {
+    "ok": 88
+   }
+  },
+  "glm|table|r3": {
+   "answered": 53,
+   "episodes": 56,
+   "right": 1,
+   "table_only": 52,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 52,
+   "no_report": 3,
+   "notes": {
+    "ok": 90
+   }
+  },
+  "glm|year|r1": {
+   "answered": 55,
+   "episodes": 56,
+   "right": 32,
+   "table_only": 0,
+   "year_only": 22,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 1,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 54,
+   "no_report": 1,
+   "notes": {
+    "ok": 84
+   }
+  },
+  "glm|year|r2": {
+   "answered": 55,
+   "episodes": 56,
+   "right": 31,
+   "table_only": 0,
+   "year_only": 24,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 54,
+   "no_report": 1,
+   "notes": {
+    "ok": 85
+   }
+  },
+  "glm|year|r3": {
+   "answered": 53,
+   "episodes": 56,
+   "right": 30,
+   "table_only": 0,
+   "year_only": 23,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 53,
+   "no_report": 3,
+   "notes": {
+    "ok": 90
+   }
+  },
+  "glm|rows|r1": {
+   "answered": 54,
+   "episodes": 56,
+   "right": 49,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 1,
+   "no_share": 0,
+   "no_figure": 4,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 53,
+   "no_report": 2,
+   "notes": {
+    "ok": 92
+   }
+  },
+  "glm|rows|r2": {
+   "answered": 53,
+   "episodes": 56,
+   "right": 51,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 1,
+   "no_share": 0,
+   "no_figure": 1,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 52,
+   "no_report": 3,
+   "notes": {
+    "ok": 98
+   }
+  },
+  "glm|rows|r3": {
+   "answered": 53,
+   "episodes": 56,
+   "right": 52,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 1,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 52,
+   "no_report": 3,
+   "notes": {
+    "ok": 93
+   }
+  },
+  "gemini|none|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 56,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {}
+  },
+  "gemini|none|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 1,
+   "no_figure": 55,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {}
+  },
+  "gemini|none|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 1,
+   "no_figure": 55,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {}
+  },
+  "gemini|table|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 16,
+   "year_only": 0,
+   "other_share": 3,
+   "no_share": 13,
+   "no_figure": 24,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 63
+   }
+  },
+  "gemini|table|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 10,
+   "year_only": 0,
+   "other_share": 1,
+   "no_share": 13,
+   "no_figure": 32,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 59
+   }
+  },
+  "gemini|table|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 11,
+   "year_only": 0,
+   "other_share": 3,
+   "no_share": 15,
+   "no_figure": 27,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 66
+   }
+  },
+  "gemini|year|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 9,
+   "table_only": 0,
+   "year_only": 8,
+   "other_share": 0,
+   "no_share": 7,
+   "no_figure": 32,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 65
+   }
+  },
+  "gemini|year|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 6,
+   "table_only": 0,
+   "year_only": 6,
+   "other_share": 0,
+   "no_share": 12,
+   "no_figure": 32,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 64
+   }
+  },
+  "gemini|year|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 5,
+   "table_only": 0,
+   "year_only": 11,
+   "other_share": 0,
+   "no_share": 10,
+   "no_figure": 30,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 66
+   }
+  },
+  "gemini|rows|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 6,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 6,
+   "no_figure": 44,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 70
+   }
+  },
+  "gemini|rows|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 6,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 7,
+   "no_figure": 43,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 61
+   }
+  },
+  "gemini|rows|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 6,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 7,
+   "no_figure": 43,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 66
+   }
+  },
+  "haiku55|none|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 4,
+   "no_figure": 52,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {}
+  },
+  "haiku55|none|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 5,
+   "no_figure": 51,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {}
+  },
+  "haiku55|none|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 2,
+   "no_figure": 54,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {}
+  },
+  "haiku55|table|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 1,
+   "table_only": 55,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 62
+   }
+  },
+  "haiku55|table|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 1,
+   "table_only": 55,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 62
+   }
+  },
+  "haiku55|table|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 1,
+   "table_only": 55,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 63
+   }
+  },
+  "haiku55|year|r1": {
+   "answered": 55,
+   "episodes": 56,
+   "right": 31,
+   "table_only": 0,
+   "year_only": 24,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 55,
+   "no_report": 1,
+   "notes": {
+    "ok": 62
+   }
+  },
+  "haiku55|year|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 32,
+   "table_only": 0,
+   "year_only": 24,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 62
+   }
+  },
+  "haiku55|year|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 32,
+   "table_only": 0,
+   "year_only": 24,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 60
+   }
+  },
+  "haiku55|rows|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 55,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 1,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 59
+   }
+  },
+  "haiku55|rows|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 53,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 3,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 59
+   }
+  },
+  "haiku55|rows|r3": {
+   "answered": 55,
+   "episodes": 56,
+   "right": 51,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 4,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 55,
+   "no_report": 1,
+   "notes": {
+    "ok": 59
+   }
+  },
+  "haiku45|none|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 56,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {}
+  },
+  "haiku45|none|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 1,
+   "no_figure": 55,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {}
+  },
+  "haiku45|none|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 1,
+   "no_figure": 55,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {}
+  },
+  "haiku45|table|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 56,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 60
+   }
+  },
+  "haiku45|table|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 56,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 60
+   }
+  },
+  "haiku45|table|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 0,
+   "table_only": 56,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 60
+   }
+  },
+  "haiku45|year|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 32,
+   "table_only": 0,
+   "year_only": 24,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 55,
+   "no_report": 0,
+   "notes": {
+    "ok": 66
+   }
+  },
+  "haiku45|year|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 32,
+   "table_only": 0,
+   "year_only": 24,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 55,
+   "no_report": 0,
+   "notes": {
+    "ok": 66
+   }
+  },
+  "haiku45|year|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 32,
+   "table_only": 0,
+   "year_only": 24,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 55,
+   "no_report": 0,
+   "notes": {
+    "ok": 66
+   }
+  },
+  "haiku45|rows|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 51,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 5,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 60
+   }
+  },
+  "haiku45|rows|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 51,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 5,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 60
+   }
+  },
+  "haiku45|rows|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 51,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 5,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 60
+   }
+  },
+  "sonnet55|none|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 18,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 1,
+   "no_figure": 37,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {}
+  },
+  "sonnet55|none|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 15,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 4,
+   "no_figure": 37,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {}
+  },
+  "sonnet55|none|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 19,
+   "table_only": 0,
+   "year_only": 1,
+   "other_share": 0,
+   "no_share": 1,
+   "no_figure": 35,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {}
+  },
+  "sonnet55|table|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 1,
+   "table_only": 55,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 60
+   }
+  },
+  "sonnet55|table|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 5,
+   "table_only": 51,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 63
+   }
+  },
+  "sonnet55|table|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 4,
+   "table_only": 52,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 61
+   }
+  },
+  "sonnet55|year|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 32,
+   "table_only": 0,
+   "year_only": 24,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 56
+   }
+  },
+  "sonnet55|year|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 32,
+   "table_only": 0,
+   "year_only": 24,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 56
+   }
+  },
+  "sonnet55|year|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 32,
+   "table_only": 0,
+   "year_only": 24,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 0,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 56
+   }
+  },
+  "sonnet55|rows|r1": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 55,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 1,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 59
+   }
+  },
+  "sonnet55|rows|r2": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 54,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 2,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 58
+   }
+  },
+  "sonnet55|rows|r3": {
+   "answered": 56,
+   "episodes": 56,
+   "right": 55,
+   "table_only": 0,
+   "year_only": 0,
+   "other_share": 0,
+   "no_share": 0,
+   "no_figure": 1,
+   "fraction_not_read": [
+    0,
+    0,
+    0
+   ],
+   "correct": 56,
+   "no_report": 0,
+   "notes": {
+    "ok": 59
+   }
+  }
+ },
+ "tests": {
+  "primary": {
+   "H1 rows minus table, right figure, 56 new questions": {
+    "difference_points": 71.29,
+    "interval_95": [
+     67.9,
+     74.3
+    ],
+    "pairs": 332,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05
+   }
+  },
+  "secondary, Holm over 5": {
+   "S1 rows minus table, only the table's figure": {
+    "difference_points": -81.22,
+    "interval_95": [
+     -84.2,
+     -78.3
+    ],
+    "pairs": 332,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 0,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05,
+    "p_holm": 0.000152587890625
+   },
+   "S2 year minus table, right figure, 32 one-year questions": {
+    "difference_points": 82.99,
+    "interval_95": [
+     80.6,
+     85.9
+    ],
+    "pairs": 192,
+    "templates": 8,
+    "templates_not_zero": 8,
+    "templates_up": 8,
+    "p": 0.0078125,
+    "p_floor": 0.0078125,
+    "p_holm": 0.015625
+   },
+   "S3 table minus none, any credited figure": {
+    "difference_points": 74.95,
+    "interval_95": [
+     72.5,
+     77.9
+    ],
+    "pairs": 332,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05,
+    "p_holm": 0.000152587890625
+   },
+   "S4 table minus none, right figure": {
+    "difference_points": -6.07,
+    "interval_95": [
+     -9.4,
+     -3.2
+    ],
+    "pairs": 332,
+    "templates": 16,
+    "templates_not_zero": 12,
+    "templates_up": 1,
+    "p": 0.00146484375,
+    "p_floor": 0.00048828125,
+    "p_holm": 0.00439453125
+   },
+   "S5 rows minus year, right figure, 24 slice questions": {
+    "difference_points": 72.14,
+    "interval_95": [
+     64.5,
+     78.8
+    ],
+    "pairs": 143,
+    "templates": 8,
+    "templates_not_zero": 8,
+    "templates_up": 8,
+    "p": 0.0078125,
+    "p_floor": 0.0078125,
+    "p_holm": 0.015625
+   }
+  },
+  "by setting, Holm over 6": {
+   "H1 in Qwen3-32B": {
+    "difference_points": 46.15,
+    "interval_95": [
+     31.2,
+     60.4
+    ],
+    "pairs": 52,
+    "templates": 16,
+    "templates_not_zero": 13,
+    "templates_up": 13,
+    "p": 0.000244140625,
+    "p_floor": 0.000244140625,
+    "p_holm": 0.00048828125
+   },
+   "H1 in GLM-5.3-Flash": {
+    "difference_points": 92.86,
+    "interval_95": [
+     89.1,
+     96.6
+    ],
+    "pairs": 56,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05,
+    "p_holm": 0.00018310546875
+   },
+   "H1 in Gemini 3.5 Flash-Lite": {
+    "difference_points": 10.71,
+    "interval_95": [
+     5.5,
+     15.8
+    ],
+    "pairs": 56,
+    "templates": 16,
+    "templates_not_zero": 9,
+    "templates_up": 9,
+    "p": 0.00390625,
+    "p_floor": 0.00390625,
+    "p_holm": 0.00390625
+   },
+   "H1 in Claude Haiku 5.5": {
+    "difference_points": 93.45,
+    "interval_95": [
+     88.1,
+     97.7
+    ],
+    "pairs": 56,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05,
+    "p_holm": 0.00018310546875
+   },
+   "H1 in Claude Haiku 4.5": {
+    "difference_points": 91.07,
+    "interval_95": [
+     81.5,
+     98.3
+    ],
+    "pairs": 56,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05,
+    "p_holm": 0.00018310546875
+   },
+   "H1 in Claude Sonnet 5.5": {
+    "difference_points": 91.67,
+    "interval_95": [
+     85.0,
+     97.5
+    ],
+    "pairs": 56,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05,
+    "p_holm": 0.00018310546875
+   }
+  },
+  "sensitivity, no claim": {
+   "H1, every episode, no answer counts as no": {
+    "difference_points": 69.25,
+    "interval_95": [
+     65.0,
+     73.0
+    ],
+    "pairs": 336,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05
+   },
+   "H1, denials rejected, the published credit rule": {
+    "difference_points": 50.15,
+    "interval_95": [
+     47.5,
+     52.7
+    ],
+    "pairs": 332,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05
+   },
+   "S3, denials rejected, the published credit rule": {
+    "difference_points": 75.9,
+    "interval_95": [
+     73.5,
+     78.8
+    ],
+    "pairs": 332,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05
+   },
+   "H1, figure read without the credit pattern": {
+    "difference_points": 75.85,
+    "interval_95": [
+     73.2,
+     78.4
+    ],
+    "pairs": 332,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05
+   },
+   "H1, three points": {
+    "difference_points": 71.29,
+    "interval_95": [
+     67.9,
+     74.3
+    ],
+    "pairs": 332,
+    "templates": 16,
+    "templates_not_zero": 16,
+    "templates_up": 16,
+    "p": 3.0517578125e-05,
+    "p_floor": 3.0517578125e-05
+   },
+   "H1, all 81 questions": {
+    "difference_points": 71.55,
+    "interval_95": [
+     68.7,
+     74.3
+    ],
+    "pairs": 474,
+    "templates": 26,
+    "templates_not_zero": 26,
+    "templates_up": 26,
+    "p": 2.9802322387695312e-08,
+    "p_floor": 2.9802322387695312e-08
+   },
+   "H1, 25 earlier questions": {
+    "difference_points": 72.18,
+    "interval_95": [
+     66.2,
+     77.5
+    ],
+    "pairs": 142,
+    "templates": 10,
+    "templates_not_zero": 10,
+    "templates_up": 10,
+    "p": 0.001953125,
+    "p_floor": 0.001953125
+   }
+  }
+ },
+ "questions_with_one_class_in_three_repeats": {
+  "qwen32|none": [
+   73,
+   81
+  ],
+  "qwen32|table": [
+   47,
+   81
+  ],
+  "qwen32|year": [
+   61,
+   81
+  ],
+  "qwen32|rows": [
+   38,
+   81
+  ],
+  "glm|none": [
+   26,
+   81
+  ],
+  "glm|table": [
+   65,
+   81
+  ],
+  "glm|year": [
+   67,
+   81
+  ],
+  "glm|rows": [
+   59,
+   81
+  ],
+  "gemini|none": [
+   74,
+   81
+  ],
+  "gemini|table": [
+   28,
+   81
+  ],
+  "gemini|year": [
+   30,
+   81
+  ],
+  "gemini|rows": [
+   42,
+   81
+  ],
+  "haiku55|none": [
+   65,
+   81
+  ],
+  "haiku55|table": [
+   77,
+   81
+  ],
+  "haiku55|year": [
+   77,
+   81
+  ],
+  "haiku55|rows": [
+   65,
+   81
+  ],
+  "haiku45|none": [
+   80,
+   81
+  ],
+  "haiku45|table": [
+   81,
+   81
+  ],
+  "haiku45|year": [
+   80,
+   81
+  ],
+  "haiku45|rows": [
+   81,
+   81
+  ],
+  "sonnet55|none": [
+   45,
+   81
+  ],
+  "sonnet55|table": [
+   70,
+   81
+  ],
+  "sonnet55|year": [
+   81,
+   81
+  ],
+  "sonnet55|rows": [
+   78,
+   81
+  ]
+ }
+}

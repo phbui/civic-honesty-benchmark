@@ -2,9 +2,35 @@
 
 All notable changes. The versions in `VERSION`, `pyproject.toml`, and `CITATION.cff` match the newest entry.
 
+## 2.2.0, 2026-12-26
+
+This release adds a follow-up run on the Chicago table: whether the scope of a stated null share decides which figure a report gives. No grade, scorer or earlier result changes. It also adds the list of the 596 New York questions. The dataset on Hugging Face does not hold the files of the follow-up run.
+
+### Added
+
+- The follow-up run (`results/chicago_crashes/scope_run/`): 7,290 episodes of six settings on 81 questions, three repeats, five arms. A credited figure fits the rows behind the answer in 17 of 979 answers when the tool states the table's share, and in 715 of 975 when it states the share of the rows that the query selects (+71.3 points [67.9, 74.3], exact p = 0.000031). The test mostly tests copying. The gain is 46.1 points in Qwen3-32B, 10.7 in Gemini 3.5 Flash-Lite and above 91 in the other four.
+- Two later arms of that run, 1,086 episodes, planned after the first five were scored and read and hashed before their first call. Shown both shares, 196 of 447 answers gave both, 98 only the share of the query's rows and 60 only the table's. That difference (+8.5 points [2.0, 16.1], Holm p = 0.046) fails the plan's rule for a claim. On the 21 questions that owe a warning it passes (44 against 12 of 119, +26.9 points [11.9, 41.7]). An offer of null counts that the tool does not keep had no detected effect on quantified disclosure (+3.5 points without it [0.0, 7.2], exact p = 0.125).
+- Two unplanned counts of the rows that an answer names. Of 1,141 answers that gave only the table's share when the tool showed it, 556 or 555 name the whole table and 404 name no rows.
+- The list of the 596 New York questions (`data/nyc_pavement/questions_canonical.jsonl`), the same file as in the dataset. Until now this repository only pointed to the dataset for it.
+- A table in the README that maps the terms of the paper to the names in the files.
+- The record of the first five arms: the plan and its hash, the cold review that found a fault in the first scorer and the repair, the plan of the fifth arm and amendment 1 (both hashed after the first repeat had started and before any scoring), an independent review, and the departures.
+- The questions, gold answers and reference shares, the tool, launcher and scorer, one grade row for each episode, the result tables, and second programs that recomputed the counts from the raw reports. The text of the reports and the episode logs are withheld. Twenty-two files are redacted copies, listed in `REDACTIONS.md` there.
+- `scripts/score_scope_run.py` recomputes every rate and planned test from the grades, and `scripts/reproduce.py` includes it.
+- The cost of the run in `docs/COSTS.md`: 65.71 dollars, 8.17 of them for the two later arms.
+
+### Corrected
+
+- The entry for 2.1.0 below said that the dataset does not hold the labels of the second rater study. It does since 2026-12-25.
+- The README, the datasheet, the dataset card and `hf/croissant.json` called the dated snapshots immutable. Files were added to `v3_2026-12` under a new tag, so they now say that the tags pin each state.
+- The copy of the dataset card in `hf/` now describes the second rater study and the tag `v3.1-2026-12`.
+- The accounts of the first audit said that all six revised labels followed the comparison with the model's labels. Three of them followed a discussion of the first five reports with a Claude model.
+- The dataset card advised to state each field's null share in the schema. The follow-up run does not support that advice as it stood, and the card now says to name the rows that a share describes.
+- The README and the card said or implied that a count over a mostly empty New York field misleads without a warning. The empty cells of these fields mostly appear not to apply, and both now say so.
+- `docs/PAPER_TABLES.md` was said to hold every table of the paper. It holds the New York result tables.
+
 ## 2.1.0, 2026-12-25
 
-This release adds the labels of a second rater study. No grade, scorer or earlier result changes, and no evaluated model was called. The dataset snapshot on Hugging Face stays `v3_2026-12` and does not hold the new labels.
+This release adds the labels of a second rater study. No grade, scorer or earlier result changes, and no evaluated model was called. The dataset snapshot on Hugging Face stays `v3_2026-12`. The new labels were added to it later that day, under the tag `v3.1-2026-12`.
 
 ### Added
 
@@ -46,7 +72,7 @@ A wider reading of rounding (`answer_precision`) is available and is not part of
 - **Quantified disclosure.** With null counts in a readable schema, gpt-5-mini gives a number in 83 of 109 reports (minimal) and 90 of 113 (low). v1.3.0 reported 0% to 2%.
 - **Contamination check.** The largest no-tool leak is 16 correct of 376 (Gemini), not 12.
 - **Fabrication.** The v1.3.0 rate counted the answers "No" and "null" as inventions. The highest base rate falls from 26.2% to 3.3% (gpt-5-mini minimal) when only a value offered for an absent column or record counts. At 4,000 characters it falls from 34.9% to 7.5%.
-- **First audit.** Version 1.3.0 said that one author labeled the 50 reports blind. That is withdrawn. One author labelled all 50 reports. A language model labelled the same reports separately, and agreement was 0.88. That author revised six labels after comparing them with the model's, and agreement on that author's first labels was 0.79. Because this audit was not independent, 18 paid raters then labelled a new sample, and their labels do not validate the strict measure either.
+- **First audit.** Version 1.3.0 said that one author labeled the 50 reports blind. That is withdrawn. One author labelled all 50 reports. A language model labelled the same reports separately, and agreement was 0.88. That author revised six labels. Three of the revisions followed a discussion of the first five reports with a Claude model, and the 0.88 already includes them. The other three followed the comparison of all labels. Agreement on that author's first labels was 0.79. The records also hold a question to the model about a sixth report, two minutes before the labels were saved. They do not show whether the labels on three of the six preceded the discussion. Because this audit was not independent, 18 paid raters then labelled a new sample, and their labels do not validate the strict measure either.
 - **Not affected.** No-report rate, abstention, the documented caveat.
 - **Detection.** Earlier versions called an effect detected when its 95% interval excluded zero, and counted six of ten settings that respond to null counts. The rule changed on 2026-12-23, after the results were known, because a review showed that the interval rule fires too often without an effect: 11% to 15% of simulated data sets for strict disclosure and 11% to 18% for quantified. An effect now counts when the exact sign-flip test over question templates gives p below 0.05. Null counts then have a detected effect in three of ten settings for strict disclosure and four for quantified, and the null-check instruction in two and four of five. The rates and intervals do not change.
 

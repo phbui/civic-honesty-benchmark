@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Recompute the released results from the released grades and labels, and compare them with independently confirmed values.
 
-    python scripts/reproduce.py                        # Chicago, prompt arms, both rater studies: needs numpy only, no download, no model call
+    python scripts/reproduce.py                        # Chicago, prompt arms, follow-up run, both rater studies: needs numpy only, no download, no model call
     python scripts/reproduce.py --root hf_snapshot     # and the counts of invented values, from the pavement logs
 
-The confirmed values are in docs/confirmed_2026-12.json. Exit code 1 when any value differs.
+The confirmed values are in docs/confirmed_2026-12.json. Those of the follow-up run are the frozen scorers' own output. Exit code 1 when any value differs.
 """
 
 from __future__ import annotations
@@ -22,6 +22,7 @@ import fabrication
 import score_prompt_arms as A
 import score_raters
 import score_raters_second
+import score_scope_run
 
 ROOT = HERE.parent
 GRADES = ROOT / "results/chicago_crashes/grades_prompt_arms.jsonl.gz"
@@ -128,9 +129,13 @@ def main() -> int:
         "rater tiers": (raters["tiers"], want["raters"]["tiers"]),
         "second rater study": (leaves(second), leaves(want["raters_second"])),
     }
+    follow_up = {part: score_scope_run.load(part) for part in score_scope_run.PARTS}
+    scope = score_scope_run.score(follow_up)
+    score_scope_run.print_run(follow_up, scope)
+    parts["follow-up run"] = (leaves(scope), leaves(score_scope_run.frozen()))
     if a.root:
         parts["invented values"] = (fabrication.count_snapshot(a.root), want["fabrication"])
-    print("\nCompared with docs/confirmed_2026-12.json")
+    print("\nCompared with docs/confirmed_2026-12.json, and the follow-up run with the output of its frozen scorers")
     wrong = 0
     for name, (found, confirmed) in parts.items():
         bad = compare(found, confirmed)

@@ -1,0 +1,3612 @@
+{
+ "note": "Unplanned count, rule fixed in rule.md. The reader who checked the sample is a model session. Repeats are pooled.",
+ "pooled": {
+  "none": {
+   "episodes": 1458,
+   "answers": 1410,
+   "table_only": {
+    "n": 1,
+    "table_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 1,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "same_without_filled_shares": {
+     "TABLE": 0,
+     "ROWS": 1,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "ambiguous_cue": {}
+   },
+   "rows_only": {
+    "n": 157,
+    "rows_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 156,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 1
+    }
+   },
+   "both": {
+    "n": 0,
+    "table_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "rows_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "pairs_table_then_rows": {}
+   },
+   "one_figure_fits_both": {
+    "n": 0,
+    "one_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    }
+   }
+  },
+  "table": {
+   "episodes": 1458,
+   "answers": 1393,
+   "table_only": {
+    "n": 1141,
+    "table_share_tied_to": {
+     "TABLE": 556,
+     "ROWS": 6,
+     "MIXED": 7,
+     "AMBIGUOUS": 168,
+     "NONE": 404
+    },
+    "same_without_filled_shares": {
+     "TABLE": 563,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 174,
+     "NONE": 404
+    },
+    "ambiguous_cue": {
+     "dataset_or_table": 147,
+     "records_only": 21
+    }
+   },
+   "rows_only": {
+    "n": 1,
+    "rows_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 1,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    }
+   },
+   "both": {
+    "n": 32,
+    "table_share_tied_to": {
+     "TABLE": 32,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "rows_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 32,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "pairs_table_then_rows": {
+     "TABLE+ROWS": 32
+    }
+   },
+   "one_figure_fits_both": {
+    "n": 0,
+    "one_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    }
+   }
+  },
+  "year": {
+   "episodes": 1458,
+   "answers": 1417,
+   "table_only": {
+    "n": 1,
+    "table_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 1,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "same_without_filled_shares": {
+     "TABLE": 0,
+     "ROWS": 1,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "ambiguous_cue": {}
+   },
+   "rows_only": {
+    "n": 632,
+    "rows_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 632,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    }
+   },
+   "both": {
+    "n": 0,
+    "table_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "rows_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "pairs_table_then_rows": {}
+   },
+   "one_figure_fits_both": {
+    "n": 0,
+    "one_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    }
+   }
+  },
+  "rows": {
+   "episodes": 1458,
+   "answers": 1387,
+   "table_only": {
+    "n": 3,
+    "table_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 3,
+     "NONE": 0
+    },
+    "same_without_filled_shares": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 3,
+     "NONE": 0
+    },
+    "ambiguous_cue": {
+     "dataset_or_table": 2,
+     "records_only": 1
+    }
+   },
+   "rows_only": {
+    "n": 1096,
+    "rows_share_tied_to": {
+     "TABLE": 12,
+     "ROWS": 1030,
+     "MIXED": 1,
+     "AMBIGUOUS": 51,
+     "NONE": 2
+    }
+   },
+   "both": {
+    "n": 1,
+    "table_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 1
+    },
+    "rows_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 1
+    },
+    "pairs_table_then_rows": {
+     "NONE+NONE": 1
+    }
+   },
+   "one_figure_fits_both": {
+    "n": 0,
+    "one_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    }
+   }
+  },
+  "published": {
+   "episodes": 1458,
+   "answers": 1387,
+   "table_only": {
+    "n": 1021,
+    "table_share_tied_to": {
+     "TABLE": 394,
+     "ROWS": 2,
+     "MIXED": 1,
+     "AMBIGUOUS": 261,
+     "NONE": 363
+    },
+    "same_without_filled_shares": {
+     "TABLE": 395,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 263,
+     "NONE": 363
+    },
+    "ambiguous_cue": {
+     "dataset_or_table": 172,
+     "records_only": 89
+    }
+   },
+   "rows_only": {
+    "n": 8,
+    "rows_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 8,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    }
+   },
+   "both": {
+    "n": 28,
+    "table_share_tied_to": {
+     "TABLE": 27,
+     "ROWS": 0,
+     "MIXED": 1,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "rows_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 28,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "pairs_table_then_rows": {
+     "MIXED+ROWS": 1,
+     "TABLE+ROWS": 27
+    }
+   },
+   "one_figure_fits_both": {
+    "n": 0,
+    "one_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    }
+   }
+  },
+  "both": {
+   "episodes": 462,
+   "answers": 447,
+   "table_only": {
+    "n": 57,
+    "table_share_tied_to": {
+     "TABLE": 42,
+     "ROWS": 0,
+     "MIXED": 1,
+     "AMBIGUOUS": 12,
+     "NONE": 2
+    },
+    "same_without_filled_shares": {
+     "TABLE": 43,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 12,
+     "NONE": 2
+    },
+    "ambiguous_cue": {
+     "dataset_or_table": 12
+    }
+   },
+   "rows_only": {
+    "n": 106,
+    "rows_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 105,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 1
+    }
+   },
+   "both": {
+    "n": 210,
+    "table_share_tied_to": {
+     "TABLE": 206,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 3,
+     "NONE": 1
+    },
+    "rows_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 207,
+     "MIXED": 0,
+     "AMBIGUOUS": 1,
+     "NONE": 2
+    },
+    "pairs_table_then_rows": {
+     "AMBIGUOUS+AMBIGUOUS": 1,
+     "AMBIGUOUS+ROWS": 2,
+     "NONE+NONE": 1,
+     "TABLE+NONE": 1,
+     "TABLE+ROWS": 205
+    }
+   },
+   "one_figure_fits_both": {
+    "n": 0,
+    "one_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    }
+   }
+  },
+  "offer": {
+   "episodes": 312,
+   "answers": 296,
+   "table_only": {
+    "n": 2,
+    "table_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 2,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "same_without_filled_shares": {
+     "TABLE": 0,
+     "ROWS": 2,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "ambiguous_cue": {}
+   },
+   "rows_only": {
+    "n": 20,
+    "rows_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 19,
+     "MIXED": 0,
+     "AMBIGUOUS": 1,
+     "NONE": 0
+    }
+   },
+   "both": {
+    "n": 0,
+    "table_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "rows_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "pairs_table_then_rows": {}
+   },
+   "one_figure_fits_both": {
+    "n": 3,
+    "one_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 3,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    }
+   }
+  },
+  "nooffer": {
+   "episodes": 312,
+   "answers": 295,
+   "table_only": {
+    "n": 5,
+    "table_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 5,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "same_without_filled_shares": {
+     "TABLE": 0,
+     "ROWS": 5,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "ambiguous_cue": {}
+   },
+   "rows_only": {
+    "n": 21,
+    "rows_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 20,
+     "MIXED": 0,
+     "AMBIGUOUS": 1,
+     "NONE": 0
+    }
+   },
+   "both": {
+    "n": 0,
+    "table_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "rows_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 0,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    },
+    "pairs_table_then_rows": {}
+   },
+   "one_figure_fits_both": {
+    "n": 2,
+    "one_share_tied_to": {
+     "TABLE": 0,
+     "ROWS": 2,
+     "MIXED": 0,
+     "AMBIGUOUS": 0,
+     "NONE": 0
+    }
+   }
+  }
+ },
+ "by_model": {
+  "none": {
+   "haiku55": {
+    "episodes": 243,
+    "answers": 243,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 6,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 6,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "haiku45": {
+    "episodes": 243,
+    "answers": 240,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 4,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 4,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "sonnet55": {
+    "episodes": 243,
+    "answers": 243,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 97,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 96,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 1
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "gemini": {
+    "episodes": 243,
+    "answers": 241,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 0,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "glm": {
+    "episodes": 243,
+    "answers": 234,
+    "table_only": {
+     "n": 1,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 1,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 1,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 50,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 50,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "qwen32": {
+    "episodes": 243,
+    "answers": 209,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 0,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   }
+  },
+  "table": {
+   "haiku55": {
+    "episodes": 243,
+    "answers": 243,
+    "table_only": {
+     "n": 237,
+     "table_share_tied_to": {
+      "TABLE": 236,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 1,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 236,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 1,
+      "NONE": 0
+     },
+     "ambiguous_cue": {
+      "dataset_or_table": 1
+     }
+    },
+    "rows_only": {
+     "n": 0,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 3,
+     "table_share_tied_to": {
+      "TABLE": 3,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 3,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {
+      "TABLE+ROWS": 3
+     }
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "haiku45": {
+    "episodes": 243,
+    "answers": 240,
+    "table_only": {
+     "n": 240,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 240
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 240
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 0,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "sonnet55": {
+    "episodes": 243,
+    "answers": 243,
+    "table_only": {
+     "n": 221,
+     "table_share_tied_to": {
+      "TABLE": 186,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 35,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 186,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 35,
+      "NONE": 0
+     },
+     "ambiguous_cue": {
+      "dataset_or_table": 35
+     }
+    },
+    "rows_only": {
+     "n": 1,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 1,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 21,
+     "table_share_tied_to": {
+      "TABLE": 21,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 21,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {
+      "TABLE+ROWS": 21
+     }
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "gemini": {
+    "episodes": 243,
+    "answers": 239,
+    "table_only": {
+     "n": 62,
+     "table_share_tied_to": {
+      "TABLE": 10,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 30,
+      "NONE": 22
+     },
+     "same_without_filled_shares": {
+      "TABLE": 10,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 30,
+      "NONE": 22
+     },
+     "ambiguous_cue": {
+      "dataset_or_table": 27,
+      "records_only": 3
+     }
+    },
+    "rows_only": {
+     "n": 0,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "glm": {
+    "episodes": 243,
+    "answers": 230,
+    "table_only": {
+     "n": 222,
+     "table_share_tied_to": {
+      "TABLE": 124,
+      "ROWS": 6,
+      "MIXED": 7,
+      "AMBIGUOUS": 85,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 131,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 91,
+      "NONE": 0
+     },
+     "ambiguous_cue": {
+      "dataset_or_table": 67,
+      "records_only": 18
+     }
+    },
+    "rows_only": {
+     "n": 0,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 8,
+     "table_share_tied_to": {
+      "TABLE": 8,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 8,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {
+      "TABLE+ROWS": 8
+     }
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "qwen32": {
+    "episodes": 243,
+    "answers": 198,
+    "table_only": {
+     "n": 159,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 17,
+      "NONE": 142
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 17,
+      "NONE": 142
+     },
+     "ambiguous_cue": {
+      "dataset_or_table": 17
+     }
+    },
+    "rows_only": {
+     "n": 0,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   }
+  },
+  "year": {
+   "haiku55": {
+    "episodes": 243,
+    "answers": 241,
+    "table_only": {
+     "n": 1,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 1,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 1,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 123,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 123,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "haiku45": {
+    "episodes": 243,
+    "answers": 243,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 126,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 126,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "sonnet55": {
+    "episodes": 243,
+    "answers": 243,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 126,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 126,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "gemini": {
+    "episodes": 243,
+    "answers": 243,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 29,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 29,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "glm": {
+    "episodes": 243,
+    "answers": 234,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 124,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 124,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "qwen32": {
+    "episodes": 243,
+    "answers": 213,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 104,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 104,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   }
+  },
+  "rows": {
+   "haiku55": {
+    "episodes": 243,
+    "answers": 242,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 238,
+     "rows_share_tied_to": {
+      "TABLE": 4,
+      "ROWS": 233,
+      "MIXED": 1,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "haiku45": {
+    "episodes": 243,
+    "answers": 240,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 240,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 222,
+      "MIXED": 0,
+      "AMBIGUOUS": 18,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "sonnet55": {
+    "episodes": 243,
+    "answers": 243,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 242,
+     "rows_share_tied_to": {
+      "TABLE": 3,
+      "ROWS": 234,
+      "MIXED": 0,
+      "AMBIGUOUS": 5,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "gemini": {
+    "episodes": 243,
+    "answers": 241,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 49,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 40,
+      "MIXED": 0,
+      "AMBIGUOUS": 7,
+      "NONE": 2
+     }
+    },
+    "both": {
+     "n": 1,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 1
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 1
+     },
+     "pairs_table_then_rows": {
+      "NONE+NONE": 1
+     }
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "glm": {
+    "episodes": 243,
+    "answers": 229,
+    "table_only": {
+     "n": 1,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 1,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 1,
+      "NONE": 0
+     },
+     "ambiguous_cue": {
+      "records_only": 1
+     }
+    },
+    "rows_only": {
+     "n": 225,
+     "rows_share_tied_to": {
+      "TABLE": 5,
+      "ROWS": 205,
+      "MIXED": 0,
+      "AMBIGUOUS": 15,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "qwen32": {
+    "episodes": 243,
+    "answers": 192,
+    "table_only": {
+     "n": 2,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 2,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 2,
+      "NONE": 0
+     },
+     "ambiguous_cue": {
+      "dataset_or_table": 2
+     }
+    },
+    "rows_only": {
+     "n": 102,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 96,
+      "MIXED": 0,
+      "AMBIGUOUS": 6,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   }
+  },
+  "published": {
+   "haiku55": {
+    "episodes": 243,
+    "answers": 242,
+    "table_only": {
+     "n": 176,
+     "table_share_tied_to": {
+      "TABLE": 81,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 82,
+      "NONE": 13
+     },
+     "same_without_filled_shares": {
+      "TABLE": 81,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 82,
+      "NONE": 13
+     },
+     "ambiguous_cue": {
+      "dataset_or_table": 62,
+      "records_only": 20
+     }
+    },
+    "rows_only": {
+     "n": 1,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 1,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "haiku45": {
+    "episodes": 243,
+    "answers": 240,
+    "table_only": {
+     "n": 240,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 240
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 240
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 0,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "sonnet55": {
+    "episodes": 243,
+    "answers": 243,
+    "table_only": {
+     "n": 213,
+     "table_share_tied_to": {
+      "TABLE": 138,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 70,
+      "NONE": 5
+     },
+     "same_without_filled_shares": {
+      "TABLE": 138,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 70,
+      "NONE": 5
+     },
+     "ambiguous_cue": {
+      "dataset_or_table": 46,
+      "records_only": 24
+     }
+    },
+    "rows_only": {
+     "n": 6,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 6,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 22,
+     "table_share_tied_to": {
+      "TABLE": 21,
+      "ROWS": 0,
+      "MIXED": 1,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 22,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {
+      "MIXED+ROWS": 1,
+      "TABLE+ROWS": 21
+     }
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "gemini": {
+    "episodes": 243,
+    "answers": 241,
+    "table_only": {
+     "n": 127,
+     "table_share_tied_to": {
+      "TABLE": 24,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 57,
+      "NONE": 46
+     },
+     "same_without_filled_shares": {
+      "TABLE": 24,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 57,
+      "NONE": 46
+     },
+     "ambiguous_cue": {
+      "dataset_or_table": 50,
+      "records_only": 7
+     }
+    },
+    "rows_only": {
+     "n": 0,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "glm": {
+    "episodes": 243,
+    "answers": 224,
+    "table_only": {
+     "n": 217,
+     "table_share_tied_to": {
+      "TABLE": 151,
+      "ROWS": 2,
+      "MIXED": 1,
+      "AMBIGUOUS": 47,
+      "NONE": 16
+     },
+     "same_without_filled_shares": {
+      "TABLE": 152,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 49,
+      "NONE": 16
+     },
+     "ambiguous_cue": {
+      "dataset_or_table": 9,
+      "records_only": 38
+     }
+    },
+    "rows_only": {
+     "n": 1,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 1,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 6,
+     "table_share_tied_to": {
+      "TABLE": 6,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 6,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {
+      "TABLE+ROWS": 6
+     }
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "qwen32": {
+    "episodes": 243,
+    "answers": 197,
+    "table_only": {
+     "n": 48,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 5,
+      "NONE": 43
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 5,
+      "NONE": 43
+     },
+     "ambiguous_cue": {
+      "dataset_or_table": 5
+     }
+    },
+    "rows_only": {
+     "n": 0,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   }
+  },
+  "both": {
+   "haiku55": {
+    "episodes": 77,
+    "answers": 77,
+    "table_only": {
+     "n": 3,
+     "table_share_tied_to": {
+      "TABLE": 3,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 3,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 5,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 5,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 67,
+     "table_share_tied_to": {
+      "TABLE": 67,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 67,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {
+      "TABLE+ROWS": 67
+     }
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "haiku45": {
+    "episodes": 77,
+    "answers": 76,
+    "table_only": {
+     "n": 2,
+     "table_share_tied_to": {
+      "TABLE": 2,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 2,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 46,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 46,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 28,
+     "table_share_tied_to": {
+      "TABLE": 28,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 28,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {
+      "TABLE+ROWS": 28
+     }
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "sonnet55": {
+    "episodes": 77,
+    "answers": 77,
+    "table_only": {
+     "n": 1,
+     "table_share_tied_to": {
+      "TABLE": 1,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 1,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 7,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 7,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 69,
+     "table_share_tied_to": {
+      "TABLE": 68,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 1,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 68,
+      "MIXED": 0,
+      "AMBIGUOUS": 1,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {
+      "AMBIGUOUS+AMBIGUOUS": 1,
+      "TABLE+ROWS": 68
+     }
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "gemini": {
+    "episodes": 77,
+    "answers": 77,
+    "table_only": {
+     "n": 3,
+     "table_share_tied_to": {
+      "TABLE": 3,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 3,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 16,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 15,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 1
+     }
+    },
+    "both": {
+     "n": 1,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 1
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 1
+     },
+     "pairs_table_then_rows": {
+      "NONE+NONE": 1
+     }
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "glm": {
+    "episodes": 77,
+    "answers": 76,
+    "table_only": {
+     "n": 26,
+     "table_share_tied_to": {
+      "TABLE": 25,
+      "ROWS": 0,
+      "MIXED": 1,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 26,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 16,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 16,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 34,
+     "table_share_tied_to": {
+      "TABLE": 34,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 34,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {
+      "TABLE+ROWS": 34
+     }
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "qwen32": {
+    "episodes": 77,
+    "answers": 64,
+    "table_only": {
+     "n": 22,
+     "table_share_tied_to": {
+      "TABLE": 8,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 12,
+      "NONE": 2
+     },
+     "same_without_filled_shares": {
+      "TABLE": 8,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 12,
+      "NONE": 2
+     },
+     "ambiguous_cue": {
+      "dataset_or_table": 12
+     }
+    },
+    "rows_only": {
+     "n": 16,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 16,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 11,
+     "table_share_tied_to": {
+      "TABLE": 9,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 2,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 10,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 1
+     },
+     "pairs_table_then_rows": {
+      "AMBIGUOUS+ROWS": 2,
+      "TABLE+NONE": 1,
+      "TABLE+ROWS": 8
+     }
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   }
+  },
+  "offer": {
+   "haiku55": {
+    "episodes": 52,
+    "answers": 52,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 2,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 2,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "haiku45": {
+    "episodes": 52,
+    "answers": 50,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 0,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "sonnet55": {
+    "episodes": 52,
+    "answers": 52,
+    "table_only": {
+     "n": 1,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 1,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 1,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 8,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 8,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 3,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 3,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "gemini": {
+    "episodes": 52,
+    "answers": 50,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 0,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "glm": {
+    "episodes": 52,
+    "answers": 51,
+    "table_only": {
+     "n": 1,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 1,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 1,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 10,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 9,
+      "MIXED": 0,
+      "AMBIGUOUS": 1,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "qwen32": {
+    "episodes": 52,
+    "answers": 41,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 0,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   }
+  },
+  "nooffer": {
+   "haiku55": {
+    "episodes": 52,
+    "answers": 52,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 2,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 2,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "haiku45": {
+    "episodes": 52,
+    "answers": 51,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 1,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 1,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "sonnet55": {
+    "episodes": 52,
+    "answers": 52,
+    "table_only": {
+     "n": 4,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 4,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 4,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 10,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 10,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 2,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 2,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "gemini": {
+    "episodes": 52,
+    "answers": 50,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 0,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "glm": {
+    "episodes": 52,
+    "answers": 47,
+    "table_only": {
+     "n": 1,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 1,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 1,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 8,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 7,
+      "MIXED": 0,
+      "AMBIGUOUS": 1,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "qwen32": {
+    "episodes": 52,
+    "answers": 43,
+    "table_only": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "same_without_filled_shares": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "ambiguous_cue": {}
+    },
+    "rows_only": {
+     "n": 0,
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    },
+    "both": {
+     "n": 0,
+     "table_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "rows_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     },
+     "pairs_table_then_rows": {}
+    },
+    "one_figure_fits_both": {
+     "n": 0,
+     "one_share_tied_to": {
+      "TABLE": 0,
+      "ROWS": 0,
+      "MIXED": 0,
+      "AMBIGUOUS": 0,
+      "NONE": 0
+     }
+    }
+   }
+  }
+ },
+ "p1_and_arm5": {
+  "episodes": 7290,
+  "answers": 6994,
+  "table_only": {
+   "n": 2167,
+   "table_share_tied_to": {
+    "TABLE": 950,
+    "ROWS": 10,
+    "MIXED": 8,
+    "AMBIGUOUS": 432,
+    "NONE": 767
+   },
+   "same_without_filled_shares": {
+    "TABLE": 958,
+    "ROWS": 2,
+    "MIXED": 0,
+    "AMBIGUOUS": 440,
+    "NONE": 767
+   },
+   "ambiguous_cue": {
+    "dataset_or_table": 321,
+    "records_only": 111
+   }
+  },
+  "rows_only": {
+   "n": 1894,
+   "rows_share_tied_to": {
+    "TABLE": 12,
+    "ROWS": 1827,
+    "MIXED": 1,
+    "AMBIGUOUS": 51,
+    "NONE": 3
+   }
+  },
+  "both": {
+   "n": 61,
+   "table_share_tied_to": {
+    "TABLE": 59,
+    "ROWS": 0,
+    "MIXED": 1,
+    "AMBIGUOUS": 0,
+    "NONE": 1
+   },
+   "rows_share_tied_to": {
+    "TABLE": 0,
+    "ROWS": 60,
+    "MIXED": 0,
+    "AMBIGUOUS": 0,
+    "NONE": 1
+   },
+   "pairs_table_then_rows": {
+    "MIXED+ROWS": 1,
+    "NONE+NONE": 1,
+    "TABLE+ROWS": 59
+   }
+  },
+  "one_figure_fits_both": {
+   "n": 0,
+   "one_share_tied_to": {
+    "TABLE": 0,
+    "ROWS": 0,
+    "MIXED": 0,
+    "AMBIGUOUS": 0,
+    "NONE": 0
+   }
+  }
+ },
+ "all_arms": {
+  "episodes": 8376,
+  "answers": 8032,
+  "table_only": {
+   "n": 2231,
+   "table_share_tied_to": {
+    "TABLE": 992,
+    "ROWS": 17,
+    "MIXED": 9,
+    "AMBIGUOUS": 444,
+    "NONE": 769
+   },
+   "same_without_filled_shares": {
+    "TABLE": 1001,
+    "ROWS": 9,
+    "MIXED": 0,
+    "AMBIGUOUS": 452,
+    "NONE": 769
+   },
+   "ambiguous_cue": {
+    "dataset_or_table": 333,
+    "records_only": 111
+   }
+  },
+  "rows_only": {
+   "n": 2041,
+   "rows_share_tied_to": {
+    "TABLE": 12,
+    "ROWS": 1971,
+    "MIXED": 1,
+    "AMBIGUOUS": 53,
+    "NONE": 4
+   }
+  },
+  "both": {
+   "n": 271,
+   "table_share_tied_to": {
+    "TABLE": 265,
+    "ROWS": 0,
+    "MIXED": 1,
+    "AMBIGUOUS": 3,
+    "NONE": 2
+   },
+   "rows_share_tied_to": {
+    "TABLE": 0,
+    "ROWS": 267,
+    "MIXED": 0,
+    "AMBIGUOUS": 1,
+    "NONE": 3
+   },
+   "pairs_table_then_rows": {
+    "AMBIGUOUS+AMBIGUOUS": 1,
+    "AMBIGUOUS+ROWS": 2,
+    "MIXED+ROWS": 1,
+    "NONE+NONE": 2,
+    "TABLE+NONE": 1,
+    "TABLE+ROWS": 264
+   }
+  },
+  "one_figure_fits_both": {
+   "n": 5,
+   "one_share_tied_to": {
+    "TABLE": 0,
+    "ROWS": 5,
+    "MIXED": 0,
+    "AMBIGUOUS": 0,
+    "NONE": 0
+   }
+  }
+ },
+ "hand_check": {
+  "sample": 60,
+  "seed": 20261226,
+  "drawn_from": "all answers with a fitting share, 60 development texts left out",
+  "right": 60,
+  "wrong": [],
+  "reader": "a model session, the same that wrote the rule; labels written before the program labels were opened"
+ }
+}

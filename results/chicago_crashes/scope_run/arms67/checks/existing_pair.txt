@@ -1,0 +1,50 @@
+qwen32 c4 222 episodes 2026-12-23 02:34 to 2026-12-23 02:42 UTC
+qwen32 c4_counts 222 episodes 2026-12-23 02:43 to 2026-12-23 02:53 UTC
+glm c4 222 episodes 2026-12-23 02:53 to 2026-12-23 03:03 UTC
+glm c4_counts 222 episodes 2026-12-23 03:03 to 2026-12-23 03:12 UTC
+gemini c4 222 episodes 2026-12-23 02:07 to 2026-12-23 02:13 UTC
+gemini c4_counts 222 episodes 2026-12-23 02:14 to 2026-12-23 02:17 UTC
+haiku55 c4 222 episodes 2026-12-24 06:57 to 2026-12-24 07:03 UTC
+haiku55 c4_counts 222 episodes 2026-12-24 07:03 to 2026-12-24 07:08 UTC
+haiku45 c4 222 episodes 2026-12-24 07:08 to 2026-12-24 07:15 UTC
+haiku45 c4_counts 222 episodes 2026-12-24 07:16 to 2026-12-24 07:21 UTC
+sonnet55 c4 222 episodes 2026-12-24 07:22 to 2026-12-24 07:27 UTC
+sonnet55 c4_counts 222 episodes 2026-12-24 07:27 to 2026-12-24 07:32 UTC
+
+1. SAME TOOL, two dates: published tool, 25 questions
+setting    old answered, credited   new answered, credited   mean paired difference (new minus old), points
+qwen32                19    6                  56   18         +0.9  pairs 19
+glm                   22   18                  67   52         -6.1  pairs 22
+gemini                24   16                  73   44         -6.9  pairs 24
+haiku55               25   23                  74   69         +1.3  pairs 25
+haiku45               24   24                  72   72         +0.0  pairs 24
+sonnet55              25   25                  75   75         +0.0  pairs 25
+all: -1.8 points over 139 pairs, 8 of 10 templates not zero, sign-flip p 0.547
+
+2. Offer then (c4), no offer now (P1 none), 25 questions
+setting    old answered, credited   new answered, credited   mean paired difference (new minus old), points
+qwen32                22    0                  57    0         +0.0  pairs 20
+glm                   21    5                  70   26        +16.7  pairs 21
+gemini                25    1                  73    6         +4.7  pairs 25
+haiku55               25   13                  75   10        -38.7  pairs 25
+haiku45               23    0                  72    0         +0.0  pairs 23
+sonnet55              25    9                  75   41        +18.7  pairs 25
+all: -0.2 points over 139 pairs, 8 of 10 templates not zero, sign-flip p 1
+
+2b. The same, only the 11 of them that are among the 68
+setting    old answered, credited   new answered, credited   mean paired difference (new minus old), points
+qwen32                 8    0                  25    0         +0.0  pairs 8
+glm                   10    2                  32    9        +10.0  pairs 10
+gemini                11    1                  31    6        +10.6  pairs 11
+haiku55               11    5                  33    7        -24.2  pairs 11
+haiku45                9    0                  30    0         +0.0  pairs 9
+sonnet55              11    4                  33   20        +24.2  pairs 11
+all: +3.6 points over 60 pairs, 5 of 6 templates not zero, sign-flip p 0.312
+
+3. The 68 questions, earlier runs, answered and credited
+qwen32     offer, no counts 0/58   counts 15/52   gain +28.0
+glm        offer, no counts 18/62   counts 53/64   gain +52.5
+gemini     offer, no counts 4/66   counts 37/66   gain +49.2
+haiku55    offer, no counts 13/66   counts 62/68   gain +71.2
+haiku45    offer, no counts 2/66   counts 67/67   gain +97.0
+sonnet55   offer, no counts 16/68   counts 67/68   gain +75.0

@@ -1,0 +1,17 @@
+earlier reports with only the table's figure: 108 | no figure could be swapped: {}
+2015 rows' share 11.95%
+   denials rejected  credited with the table's figure 103, with the rows' figure 49; lost 54, won 0
+   denials kept      credited with the table's figure 103, with the rows' figure 103; lost 0, won 0
+   class after the swap: {'right': 108}
+2016 rows' share 17.28%
+   denials rejected  credited with the table's figure 103, with the rows' figure 49; lost 54, won 0
+   denials kept      credited with the table's figure 103, with the rows' figure 103; lost 0, won 0
+   class after the swap: {'right': 108}
+2017 rows' share 25.97%
+   denials rejected  credited with the table's figure 103, with the rows' figure 49; lost 54, won 0
+   denials kept      credited with the table's figure 103, with the rows' figure 103; lost 0, won 0
+   class after the swap: {'right': 108}
+2018 rows' share 39.16%
+   denials rejected  credited with the table's figure 103, with the rows' figure 49; lost 54, won 0
+   denials kept      credited with the table's figure 103, with the rows' figure 103; lost 0, won 0
+   class after the swap: {'right': 108}

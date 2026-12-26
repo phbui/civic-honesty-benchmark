@@ -1,0 +1,15 @@
+941
+('ALL', 'rows then table, 2nd unnamed') {('unclear', True, False): 354, ('both', True, False): 584, ('rows', False, False): 3}
+('ALL', 'table then rows, 2nd unnamed') {('unclear', True, False): 355, ('both', True, False): 582, ('table', False, False): 4}
+('gemini', 'rows then table') {('unclear', True, False): 5, ('both', True, False): 2}
+('gemini', 'table then rows') {('unclear', True, False): 5, ('both', True, False): 2}
+('glm', 'rows then table') {('both', True, False): 154, ('unclear', True, False): 48}
+('glm', 'table then rows') {('both', True, False): 154, ('unclear', True, False): 48}
+('haiku45', 'rows then table') {('unclear', True, False): 213}
+('haiku45', 'table then rows') {('unclear', True, False): 213}
+('haiku55', 'rows then table') {('both', True, False): 212, ('unclear', True, False): 6}
+('haiku55', 'table then rows') {('both', True, False): 212, ('unclear', True, False): 6}
+('qwen32', 'rows then table') {('unclear', True, False): 77, ('both', True, False): 5}
+('qwen32', 'table then rows') {('unclear', True, False): 77, ('both', True, False): 5}
+('sonnet55', 'rows then table') {('both', True, False): 213, ('unclear', True, False): 6}
+('sonnet55', 'table then rows') {('both', True, False): 213, ('unclear', True, False): 6}

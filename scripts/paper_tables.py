@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate every table of the paper from the released logs. One command, no model call, no API call.
+"""Regenerate the New York result tables from the released logs. One command, no model call, no API call.
 
     python scripts/paper_tables.py --root hf_snapshot --out docs/results_2026-12.json --markdown docs/PAPER_TABLES.md \\
         --by-condition docs/RESULTS_BY_CONDITION.md
