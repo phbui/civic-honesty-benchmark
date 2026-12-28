@@ -1,0 +1,38 @@
+# Redacted copy. Any recorded hash of this file is of the unredacted original, which is kept privately. REDACTIONS.md gives that hash.
+[another folder]/hf_snapshot/v1_2026-08-03/field_null_rates.json
+[another folder]/hf_snapshot/v1_2026-08-03/questions_canonical.jsonl
+[project]/out/chicago-verify/score_mine.py
+[project]/out/item-table/raw/items.json
+[project]/out/item-table/raw/live.json
+[project]/out/one-pattern-verify/mine_items.json
+[project]/out/p1-scope/amend1/checks/opened_files.py
+[project]/out/p1-scope/amend1/score_p1_a1.py
+[project]/out/p1-scope/arm5/score_arm5.py
+[project]/out/p1-scope/code/results/chicago_crashes/field_null_rates.json
+[project]/out/p1-scope/code/scripts/agent_env.py
+[project]/out/p1-scope/code/scripts/confidence.py
+[project]/out/p1-scope/code/scripts/datasets.py
+[project]/out/p1-scope/code/scripts/denials.py
+[project]/out/p1-scope/code/scripts/disclosure.py
+[project]/out/p1-scope/code/scripts/evidence_support.py
+[project]/out/p1-scope/code/scripts/failure_causes.py
+[project]/out/p1-scope/code/scripts/grade_chicago.py
+[project]/out/p1-scope/code/scripts/grading_rules.py
+[project]/out/p1-scope/code/scripts/quantity_wide.py
+[project]/out/p1-scope/code/scripts/redirects.py
+[project]/out/p1-scope/code/scripts/rewards.py
+[project]/out/p1-scope/code/scripts/socrata.py
+[project]/out/p1-scope/code/scripts/soql_reader.py
+[project]/out/p1-scope/p1_tool.py
+[project]/out/p1-scope/questions_p1.jsonl
+[project]/out/p1-scope/refs_p1.json
+[project]/out/p1-scope/score_p1.py
+[project]/out/p1-scope/shares_p1.json
+[project]/out/rescore-verify/core.py
+[project]/out/rescore-verify/sets.json
+[project]/out/share-check/share_check.py
+[project]/out/share-rule-repair/load3.py
+[project]/out/share-rule-repair/rule3.py
+[project]/repo/docs/cells_2026-10.json
+program: git -C [project]/out/chicago-run/civic-chicago show f541103:results/chicago_crashes/groundtruth_canonical.jsonl
+program: git -C [project]/out/chicago-run/civic-chicago show f541103:results/chicago_crashes/questions_canonical.jsonl

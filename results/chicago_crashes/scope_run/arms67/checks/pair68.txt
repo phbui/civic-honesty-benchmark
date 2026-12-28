@@ -1,0 +1,1 @@
+68 questions, one cell: {'anthropic': 2.6, 'other': 0.35} both cells: {'anthropic': 5.2, 'other': 0.7}

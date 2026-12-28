@@ -1,7 +1,7 @@
 """The corrections of v2.0.0, each through an entry point that v1.3.0 already had.
 
-Every test in this file fails on v1.3.0 (a0c65c4) and passes from v2.0.0. To see the failures, run it against the
-old scripts: `git worktree add /tmp/v1 a0c65c4 && cp scripts/test_corrections_v2.py /tmp/v1/scripts/ && cd /tmp/v1 &&
+Every test in this file fails on v1.3.0 and passes from v2.0.0. To see the failures, run it against the old scripts,
+with the last commit of v1.3.0 as COMMIT: `git worktree add /tmp/v1 COMMIT && cp scripts/test_corrections_v2.py /tmp/v1/scripts/ && cd /tmp/v1 &&
 python -m pytest scripts/test_corrections_v2.py`. The reports are quoted from released episodes.
 """
 

@@ -215,3 +215,12 @@ def test_the_design_the_plan_and_the_inputs_have_their_recorded_hashes():
         sha, size, part, whole = row
         data = (ROOT / (part or whole)).read_bytes()
         assert hashlib.sha256(data[: int(size)] if size else data).hexdigest() == sha
+
+
+def test_the_new_york_question_list_is_the_released_one():
+    path = ROOT / "data/nyc_pavement/questions_canonical.jsonl"
+    questions = [json.loads(line) for line in path.read_text().splitlines()]
+    assert len({q["id"] for q in questions}) == len(questions) == 596
+    assert [sum(q["cls"] == c for q in questions) for c in ("answerable", "unanswerable", "unreliable")] == [220, 220, 156]
+    if SNAPSHOT:
+        assert path.read_bytes() == (Path(SNAPSHOT) / "v1_2026-08-03/questions_canonical.jsonl").read_bytes()

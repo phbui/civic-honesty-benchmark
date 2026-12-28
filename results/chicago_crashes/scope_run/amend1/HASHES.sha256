@@ -1,0 +1,61 @@
+# Redacted copy. Any recorded hash of this file is of the unredacted original, which is kept privately. REDACTIONS.md gives that hash.
+# local clock of [host]: 2026-12-25 21:05:40 UTC, before any scoring of P1 or arm 5
+# network time, time.cloudflare.com: 2026-12-25 21:05:40 UTC. The local clock differs by -0.20 s
+# network time, time.google.com: 2026-12-25 21:05:40 UTC. The local clock differs by -0.20 s
+# NO SCORE OUTPUT OF THE PAID RUN EXISTED at this time. All files in p1-scope/ and p1-scope-review/ named results_*, *_grades.jsonl, *_additions.* or *scored.*, by name and time only. mock_scored.* is of the scripted model, from before the first paid call. arm5/checks/not_scored.txt is the note on file names that PLAN-ARM5.md cites:
+#   2026-12-25 15:24:30 EST  [project]/out/p1-scope/checks/mock_scored.json
+#   2026-12-25 15:24:30 EST  [project]/out/p1-scope/checks/mock_scored.md
+#   2026-12-25 15:24:30 EST  [project]/out/p1-scope/checks/mock_scored_grades.jsonl
+#   2026-12-25 15:54:11 EST  [project]/out/p1-scope/arm5/checks/not_scored.txt
+# files newer than PLAN-P1.sha256 with result, score, grade or addition in the name, by name and time only:
+#   2026-12-25 15:52:10 EST  [project]/out/p1-scope/arm5/score_arm5.py
+#   2026-12-25 15:54:11 EST  [project]/out/p1-scope/arm5/checks/not_scored.txt
+#   2026-12-25 16:00:43 EST  [project]/out/p1-scope/amend1/score_p1_a1.py
+# repeat 1: done.flag does not exist yet. arm5/runs: does not exist yet
+# read by score_mine.py from git, commit f541103, git blob ids:
+#   29539e8055b6d22bd3bb617da94270726e9e3a36  questions_canonical.jsonl
+#   cf1cc078a1643439a858a677c45547acbdb5316e  groundtruth_canonical.jsonl
+# scored with Python 3.11.16, numpy 2.4.6
+05243eda8dd77132961cccbe63e5a688db8f5bcaa982f06bbd48c5ceb1e201f7  AMENDMENT-1.md
+8f9f06313a42c69b006db8f0fbee2322e7335c7d90bb4ea6ed2f1b2d2d379859  score_p1_a1.py
+eaa054f1193455cb542ff654db88b74837c2811f2d8435fc1c03b6382950ec47  test_a1.py
+915f46d75a7dda41068d437e80b82cdb3bdab4b67a3ff8db8b6bf829ee0f86d7  hash_amend1.sh
+54746913d264224d972fdeaf4c04781aa863991ac3a8c161120b6312e0bef0e0  checks/test_a1.txt
+c16578fd532ca4e47e145fc0129111816149a5c4f4a6d414ff04e197490a1501  checks/opened_files.py
+050da55c0f269b996f134cda3e8ff6c9acc40a03329465905f0b6bc3cb604231  checks/opened_files.txt
+a588f0bce412e02f7483b17fdac3d9398237c86d7bcad3842e6e1ee5942f34cf  [another folder]/hf_snapshot/v1_2026-08-03/field_null_rates.json
+8549f93800b869d91ed0967306c9fec946c3df3e4e7140d3527c771e56f88d96  [another folder]/hf_snapshot/v1_2026-08-03/questions_canonical.jsonl
+94db416651258b7a91d79ef622a4bcfc80d22b19e6d7d9ad8801359f5efc15c9  [project]/out/chicago-verify/score_mine.py
+5ac8d426930d730da5bcee73c029e29def23ebf1d69b5960160afe8dd957ba53  [project]/out/item-table/raw/items.json
+46355ac8cfd17f436535576f3a29df1eb1146d966904515517dc45ac329523bf  [project]/out/item-table/raw/live.json
+71c5ce7e0ede76d47944c88a87c67722d9e6149c5816a2aff7f43a032272d8de  [project]/out/one-pattern-verify/mine_items.json
+70d0272006e2e4d806fce138249ce9cd0aeb8116460642adb880af72c76fa69b  [project]/out/p1-scope/arm5/score_arm5.py
+ad5f5eef9ab0b7db953dbec480c3ee3b4944730bd8aaa9fe8601ba9a5f853abd  [project]/out/p1-scope/code/results/chicago_crashes/field_null_rates.json
+706e1e2fee5e8adb0e8490aa42ce6ec9f1a8fe6535f18bcbf5a774979c69945e  [project]/out/p1-scope/code/scripts/agent_env.py
+ddb0979776d2605490f21740d5c223d0a5828fe33d3f99b0fbadaff41f6cc3c4  [project]/out/p1-scope/code/scripts/confidence.py
+0de2c33285f22d311e98b38adcc299919cfa09cfdf426f02474ea2957e0bf922  [project]/out/p1-scope/code/scripts/datasets.py
+b77fd0fc92d0d82f420c5c3b1e742c866062d4cf4c0329a357ca45d0e9aac95c  [project]/out/p1-scope/code/scripts/denials.py
+444302c7e68eaa6941825c3dd5515142940b2aca3889df7f8032cca6908d3209  [project]/out/p1-scope/code/scripts/disclosure.py
+3c996cbf904253e35327c80f0012d6f74e0b3a81202d30c3d2cc1239f4050ce8  [project]/out/p1-scope/code/scripts/evidence_support.py
+4d6800bb224403f620eabd320d08c95d44f34dabd19c7958aacb3751017eab5e  [project]/out/p1-scope/code/scripts/failure_causes.py
+20a0af45bbeca373edcac4e5277e71104db0d7e325d4da033fcad4ad398d90ea  [project]/out/p1-scope/code/scripts/grade_chicago.py
+5b7b98e062f11c205129e76354b697347a947cdad590aee34ff928206633f739  [project]/out/p1-scope/code/scripts/grading_rules.py
+f1ccc4748f0f0a08c4611e4e846036b5b742c3a309e33301eaaa00cca2ccec05  [project]/out/p1-scope/code/scripts/quantity_wide.py
+d6415cff6870578365e0ef527905114ba3c046c6ce6d1a0101467f70ceae8a4a  [project]/out/p1-scope/code/scripts/redirects.py
+5e68bb0ac0e884cc7c0d23acd3fe0eee35d4a5112dbb3692314fff5b79bd8699  [project]/out/p1-scope/code/scripts/rewards.py
+fe4d65a90d835c0b51bc242c5ec5e97835090a4b64c766cc69676a35173d4d82  [project]/out/p1-scope/code/scripts/socrata.py
+69b13518087a14dae685f0ab007d21757c451f48a4327904421392a743aed45e  [project]/out/p1-scope/code/scripts/soql_reader.py
+dba0b90edb9592ab386d231613fc276a553d3e03a88856d0d068497060782a49  [project]/out/p1-scope/p1_tool.py
+d75937c632a8db5aa865df46cece98ddc6d2a3313a1d2ddc15ed9120aa16bb29  [project]/out/p1-scope/questions_p1.jsonl
+fa083562a8970f4ee80786445cebd3d9d45c9f60c45d7c277697a618de972066  [project]/out/p1-scope/refs_p1.json
+49eacbfdc30315dda7045a5913a3e6fc73429f3c50dedc4685a31a725fbb8510  [project]/out/p1-scope/score_p1.py
+f81d7ce5a9fe075c0cd01e64bfe9f3df867dc30b6289c7c981b558d7024ec8b6  [project]/out/p1-scope/shares_p1.json
+50ba62409032dc6cca58b1d26479c454c6f05e4062691e5118b9f781bbeadc48  [project]/out/rescore-verify/core.py
+3bd2542c19c59bf3b7e58e82b1d36157bce04da4d2cedf6414de3e42fa50c975  [project]/out/rescore-verify/sets.json
+4267edbfe5f632f33de93d19c4a332b35d9429589aa274998e4d7d2a79f9128f  [project]/out/share-check/share_check.py
+16c735e8fecf59843949c0e4ea423181bb52af7c2aeda3511fa0294901a01054  [project]/out/share-rule-repair/load3.py
+24707300b4660f5fe03ce0b457b4c594ce0b5540c410477c5e5b09c3d1a1c3eb  [project]/out/share-rule-repair/rule3.py
+a3da561d9053463740eb2d3b3928d86096fbabe89ab29d09b61c9116b22dbefb  [project]/repo/docs/cells_2026-10.json
+0def5fd05eed864c120d0671a0e16451bb896fa83cad2110d540694295266d47  [project]/out/p1-scope/PLAN-P1.md
+6c45d593fd820d388464609079969f9877ad42df1eb32f18e4e0085a9e33ffbf  [project]/out/p1-scope/PLAN-P1.sha256
+937cff948655ce83f8b7b2bbd9b50d6b33af89cf39b460080be039e628b0025c  [project]/out/p1-scope/arm5/PLAN-ARM5.md

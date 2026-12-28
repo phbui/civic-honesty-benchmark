@@ -1,0 +1,60 @@
+# Redacted copy. Any recorded hash of this file is of the unredacted original, which is kept privately. REDACTIONS.md gives that hash.
+# local clock of [host]: 2026-12-26 03:08:42 UTC, before any paid call of arms 6 and 7
+# network time, time.cloudflare.com: 2026-12-26 03:08:42 UTC. The local clock differs by -0.14 s
+# network time, time.google.com: 2026-12-26 03:08:42 UTC. The local clock differs by -0.13 s
+# listing by name and time only: no episode file of arms 6 and 7 in arms67/runs and no arms67/results_arms67* file exists. Files under arms67/runs: none. Lines of arms 6 and 7 in P1's ledgers: 0. Names in arms67, with UTC times:
+#   ATTACK-ARMS67.md 2026-12-26 02:57:30
+#   DEVIATIONS-ARMS67.md 2026-12-26 03:08:41
+#   PLAN-ARMS67.md 2026-12-26 03:07:21
+#   READY-ARMS67.md 2026-12-26 02:51:47
+#   arms67_launch.sh 2026-12-26 02:49:17
+#   build_cost_units.py 2026-12-26 02:35:54
+#   cache_snapshot 2026-12-26 02:37:14
+#   checks 2026-12-26 03:06:28
+#   cost_units67.json 2026-12-26 02:37:54
+#   gold_arms67.jsonl 2026-12-26 02:39:54
+#   hash_arms67.sh 2026-12-26 03:02:24
+#   order_arm6.json 2026-12-26 02:37:14
+#   p67_cost.py 2026-12-26 02:35:54
+#   p67_gold.py 2026-12-26 02:49:17
+#   p67_probe.sh 2026-12-26 02:37:53
+#   p67_questions.py 2026-12-26 02:33:04
+#   p67_run.py 2026-12-26 02:41:20
+#   questions_all.jsonl 2026-12-26 02:37:14
+#   questions_arm6.jsonl 2026-12-26 02:37:14
+#   questions_arm7.jsonl 2026-12-26 02:37:14
+#   refs_arms67.json 2026-12-26 02:37:14
+#   score_arms67.py 2026-12-26 03:04:38
+#   start_arms67.sh 2026-12-26 02:37:43
+#   superseded 2026-12-26 02:59:24
+#   test_arms67.py 2026-12-26 03:02:24
+# files that only the scorer reads and that PLAN-P1.sha256 does not list. For the record, not checked at the start:
+# 50ba62409032dc6cca58b1d26479c454c6f05e4062691e5118b9f781bbeadc48  ../../rescore-verify/core.py
+# 94db416651258b7a91d79ef622a4bcfc80d22b19e6d7d9ad8801359f5efc15c9  ../../chicago-verify/score_mine.py
+# 71c5ce7e0ede76d47944c88a87c67722d9e6149c5816a2aff7f43a032272d8de  ../../one-pattern-verify/mine_items.json
+# 5ac8d426930d730da5bcee73c029e29def23ebf1d69b5960160afe8dd957ba53  ../../item-table/raw/items.json
+# 46355ac8cfd17f436535576f3a29df1eb1146d966904515517dc45ac329523bf  ../../item-table/raw/live.json
+88d3f2feb223c317064579fa1603cd25ddda4762979506421a9dcb7609cc7c98  PLAN-ARMS67.md
+e6ac3ea47cbbe40f033eb7b6c5d9315e19c7ff5519a63472f5d2002bd697de2e  arms67_launch.sh
+f7fbee7e75b5ebaf6aa76ab5cfa62e3547afa73af784148748a686db1747175b  start_arms67.sh
+e926f408813c433393b697c6ce96b9939fcdad80075c5e464f94e7c19cdb0b4f  p67_run.py
+a302214f8066c615573b505d0f247edaf307fbd442ffd1abc6c5980ec167e243  p67_gold.py
+16eb193cc050efb6bea886f39fbf8a988063546a19f136bf3dfae0ac7d7f27e5  p67_probe.sh
+186ac8820fa51f27b035ec5b3cc5b0c8e380fb3b867ac8c20728939830fbcfd2  p67_cost.py
+f020cbcd2267709912be4aa14d16887996e98770caa14aefa66dd9efa6b80a14  p67_questions.py
+9a2f5504cfd952c72787969ccf7c3535e05fa4d78a24d88ec34f96df32dc6b2f  build_cost_units.py
+82572261f155d1ae752badb9232d5b3077b4602b300788878bb491a98c8b8b57  cost_units67.json
+21af3aeb36bafcfb17ff553c0c8c4b0c05f624b23fdd0f58f7a0b06395204c0e  questions_arm6.jsonl
+1f34934394b8d89f62df5659d4d10eb6204f56ab6f52ea2e53d432e1760302ea  questions_arm7.jsonl
+a39cb22f3fe7ec050ce4d74ae01d10f8ea78d96aadd30ca5132fd29899fbb66a  questions_all.jsonl
+1977a8d915395733d4274e3ce773bdc945673ff0d5bf40ebbb240eebac5ae4ac  refs_arms67.json
+5fa78cd865c937bdc130f589adaf7ee21faf8b686f0ab750e7d4e1f6eaf7c6ff  order_arm6.json
+d63b6ca06864c77b06c3e1b06880c0b19b71daf764a92f6aaf42b5a27d6ed7ab  gold_arms67.jsonl
+7b7e7696928d68ca732be26a821bc90ba7606c327412c51cc7308a798e706037  score_arms67.py
+7a6fc4228a4ffe205cbf85208ccbbf13502395e94f1fa0dd77abfcbc58762dbe  test_arms67.py
+3e2f46c3259969537faadd8cbc88cbcc62d310f692346ef132dc4940f5b351c1  hash_arms67.sh
+6ec406076ba4a92850727e75a9ab2f6be648f55669c65eab4093ca1792f5f639  checks/dry_tests.sh
+6c45d593fd820d388464609079969f9877ad42df1eb32f18e4e0085a9e33ffbf  ../PLAN-P1.sha256
+19b666474c1d78d8a219fe8ed627aa9bcf305c46b795cc0c8a786efdbc6481a6  ../arm5/PLAN-ARM5.sha256
+70d0272006e2e4d806fce138249ce9cd0aeb8116460642adb880af72c76fa69b  ../arm5/score_arm5.py
+8f9f06313a42c69b006db8f0fbee2322e7335c7d90bb4ea6ed2f1b2d2d379859  ../amend1/score_p1_a1.py

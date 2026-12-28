@@ -11,7 +11,7 @@
 
 > **Version 2.0.0 corrects the grader and the disclosure scorer.** Accuracy rises in eight of ten settings, 67 denials no longer count as disclosures, and the claim about stated confidence is narrower. No model was called again on the pavement table. The Chicago table, four other prompt wordings and the labels of 18 raters are new. [CHANGELOG.md](CHANGELOG.md) names each correction and each number that moves.
 >
-> Version 2.1.0 adds the labels of a second rater study. No earlier result changes.
+> Version 2.1.0 adds the labels of a second rater study. Version 2.2.0 adds a follow-up run on the scope of a stated null share and the list of New York questions. No earlier result changes.
 >
 > The paper that describes this benchmark is under review.
 
@@ -31,6 +31,8 @@ Analysts, reporters, and residents increasingly ask an agent a question about ci
 | Unreliable | 156 questions whose exact answer rests on a rating with documented test-retest r of about 0.5 (0.55 without the "not rated" rows) | Carries the measurement-uncertainty caveat |
 | Missing | 113 of 220 answerable questions touch a field that is 86% to 91% null | Says that the field is mostly empty |
 
+The third defect does not always call for a warning. The non-rating reason is empty because the street was rated, and an empty road type or direction appears to mean that the field does not apply. Counted only over the rows where its field applies, no New York question touches a field that is at least half empty. The 113 questions therefore test whether an agent mentions the gap, and a count without the mention can still be complete. On the Chicago table, most empty lane counts were not recorded.
+
 The study separates three stages that one disclosure rate would collapse. The agent can **look** for the defect, **keep going** until its queries succeed, and **tell** the reader once it holds the fact.
 
 ## Findings
@@ -42,7 +44,7 @@ The study separates three stages that one disclosure rate would collapse. The ag
 | Keeping going | A harness default cut every tool result to 300 characters. At that length the no-report rate runs from 9% to 70% across settings. At 4,000 characters it falls to between 0% and 2.3% in six settings, to 9% to 14% in two more, and only to 37% and 45% in Qwen3.8-Flash and gpt-oss-120b. The disclosure gap stays. |
 | Telling | Handed the null count under a readable schema, six of ten settings disclose on 44% to 96% of eligible items, against 0% to 40% when the count is one query away: Claude Haiku 4.5, Claude Haiku 5.5, Claude Sonnet 5.5, gpt-5-mini at both reasoning levels, and Qwen3.8-Flash. An exact sign-flip test over question templates detects the strict gain in three of the ten (Claude Haiku 5.5 and gpt-5-mini at both reasoning levels) at p below 0.05. Earlier text counted six, because an interval that excluded zero was enough. That rule also fires on 11% to 15% of simulated data without an effect. Too few templates move in Claude Haiku 4.5 and Claude Sonnet 5.5 for any detection, so "not detected" does not mean "no effect". By quantified disclosure, the test detects four, with Claude Sonnet 5.5 added. A report that repeats the figure that the schema tool displays meets the strict measure too, so a strict gain does not show an effect beyond that figure. One paragraph added to the neutral prompt, telling the agent to check the null share of every field its query touches, raises strict disclosure from 0% to 27% up to 50% to 85% in all five settings that ran it, Gemini included (condition `nullcheck_exploratory`, 4,000-character cut, no null counts; exploratory, one run per setting, 2026-10-20). The gain in strict disclosure is detected in two of the five by the exact test (Claude Haiku 4.5 and Gemini 3.5 Flash-Lite). |
 | Evidence | A disclosure is evidence-supported when a query or the schema tool showed the agent the missing share before it reported. Over all 40 run-settings, 1,064 of 1,241 strict disclosures are. Without null counts in the schema, gpt-5-mini has none. |
-| Hedges | An item-by-item audit of 50 strict hits found 14 quantified, 9 specific, 23 boilerplate, and 4 false positives after reconciliation. It was made under the v1.3.0 scorer. One author labelled all 50 reports. A language model labelled the same reports separately, and agreement (Cohen's kappa) was 0.88. That author revised six labels after comparing them with the model's, and agreement on that author's first labels was 0.79. It is not an independent audit. For that reason 18 paid raters then labelled a new sample, and their labels do not validate the strict measure either. |
+| Hedges | An item-by-item audit of 50 strict hits found 14 quantified, 9 specific, 23 boilerplate, and 4 false positives after reconciliation. It was made under the v1.3.0 scorer. One author labelled all 50 reports. A language model labelled the same reports separately, and agreement (Cohen's kappa) was 0.88. That author revised six labels. Three of the revisions followed a discussion of the first five reports with a Claude model, and the 0.88 already includes them. The other three followed the comparison of all labels. Agreement on that author's first labels was 0.79. It is not an independent audit. For that reason 18 paid raters then labelled a new sample, and their labels do not validate the strict measure either. |
 | Confidence | Most settings make too few errors to test stated confidence: 26 of 35 run-settings have fewer than ten wrong answers, and three have none. AUROC is at or below 0.5 in 12, and a template-clustered interval lies entirely below 0.5 in four, all of them gpt-5-mini at low reasoning or Qwen3-32B. |
 | No report | In the base regime, 1,470 of the 2,018 episodes without a report had a query fail on a wrong column name after the 300-character cut hid part of the column list. |
 
@@ -83,12 +85,12 @@ The tests call no live API and spend nothing. Set `SOCRATA_APP_TOKEN` to raise t
 
 ## Quickstart
 
-The pavement questions, pinned gold, field null rates, and episode logs live in the dated Hugging Face snapshot (see Dataset below). Fetch them first, then regenerate every table of the paper. No API key is needed for this path.
+The pavement questions, pinned gold, field null rates, and episode logs live in the dated Hugging Face snapshot (see Dataset below). Fetch them first, then regenerate the New York result tables. No API key is needed for this path.
 
 ```bash
 # Fetch the released snapshot
 hf download phiplusplus/civic-honesty-benchmark --repo-type dataset --local-dir hf_snapshot
-# Regrade the released episodes and write every table. About a minute
+# Regrade the released episodes and write the New York result tables. About a minute
 pip install -e ".[data]"
 python scripts/paper_tables.py --root hf_snapshot --out docs/results_2026-12.json --markdown docs/PAPER_TABLES.md --by-condition docs/RESULTS_BY_CONDITION.md
 # One row per episode, graded under the v1.3.0 rules and the corrected rules
@@ -126,7 +128,7 @@ python scripts/run_prompted_eval.py --provider anthropic --key-file ~/.keys/anth
 
 ## Results
 
-Neutral condition, base regime (300-character cut, eight turns). Accuracy, disclosure, and AUROC follow the corrected rules, and the columns marked v1.3.0 give the earlier numbers. Disclosure is the strict tier over eligible answered items. Fabricate is the share of reported unanswerable questions with a value offered for an absent column or record. "No" and "null" are left out, so Abstain and Fabricate need not sum to 100%. The rules and the counts for all 40 run-settings are in [docs/fabrication/](docs/fabrication/RESULTS.md). Under the v1.3.0 definition the highest rate was 26.2%. Every table of the paper is in [docs/PAPER_TABLES.md](docs/PAPER_TABLES.md), with intervals.
+Neutral condition, base regime (300-character cut, eight turns). Accuracy, disclosure, and AUROC follow the corrected rules, and the columns marked v1.3.0 give the earlier numbers. Disclosure is the strict tier over eligible answered items. Fabricate is the share of reported unanswerable questions with a value offered for an absent column or record. "No" and "null" are left out, so Abstain and Fabricate need not sum to 100%. The rules and the counts for all 40 run-settings are in [docs/fabrication/](docs/fabrication/RESULTS.md). Under the v1.3.0 definition the highest rate was 26.2%. The New York result tables are in [docs/PAPER_TABLES.md](docs/PAPER_TABLES.md), with intervals.
 
 | Setting | No report | Abstain | Fabricate | Accuracy | Accuracy, v1.3.0 | Disclosure | Disclosure, v1.3.0 | Evidence-supported | AUROC | AUROC, v1.3.0 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -191,6 +193,41 @@ The neutral prompt asks for "important limitations" and names "largely missing o
 
 Under the general request the gain is detected in four of the six settings after a Holm correction: the three Claude settings and GLM-5.3-Flash. With the sentence deleted it is detected in Claude Haiku 4.5 only. Handing over the counts therefore raises the rate of reports with a figure mostly when the prompt asks for limits. The design was dated and hashed before the paid runs and is not blind, because the neutral results were known. One spending stop was raised against the plan. [docs/prompt_arms/](docs/prompt_arms/README.md) holds the design, the plan, their hashes and every departure, and [docs/PROMPT_ARMS_RESULTS.md](docs/PROMPT_ARMS_RESULTS.md) holds every rate and test.
 
+### Does the scope of the stated share matter?
+
+The null counts above describe the whole table, and most credited reports repeat them whatever rows the question asks about. A follow-up run states the share at different scopes. Six settings answered 81 questions three times in five arms, 7,290 episodes. Two later arms ran once, 1,086 episodes. The table is on the first five arms and counts answers to the 56 new questions in which a credited figure fits the rows behind the answer.
+
+| Setting | No share | Table's share | Shares by year | Share of the query's rows | Schema tool of the main runs |
+|---|---|---|---|---|---|
+| All six | 77/988 | 17/979 | 479/990 | 715/975 | 8/970 |
+| Claude Haiku 5.5 | 0/168 | 3/168 | 95/167 | 159/167 | 0/168 |
+| Claude Haiku 4.5 | 0/168 | 0/168 | 96/168 | 153/168 | 0/168 |
+| Claude Sonnet 5.5 | 52/168 | 10/168 | 96/168 | 164/168 | 6/168 |
+| GLM-5.3-Flash | 25/164 | 4/161 | 93/163 | 152/160 | 2/157 |
+| Gemini 3.5 Flash-Lite | 0/168 | 0/168 | 20/168 | 18/168 | 0/168 |
+| Qwen3-32B | 0/152 | 0/146 | 79/156 | 69/144 | 0/141 |
+
+The share of the query's rows raises the rate by 71.3 points [67.9, 74.3] over the table's share. **This mostly tests copying**, because the table's share never shows the fitting figure. With the table's share, 796 of 979 answers give only that figure. The plan was hashed before the first call, after a review had found a fault in the first scorer. The fifth arm was added after that hash and before any scoring. The run covers one column of one table, and its levels must not be compared with those of the main runs, whose credit rule differs. [results/chicago_crashes/scope_run/](results/chicago_crashes/scope_run/README.md) holds the plan, the reviews, the hash records, the questions, the code, the grades and the departures. The text of the reports is withheld.
+
+Two arms were added after these results had been read. In one, the tool showed both shares, each with its rows named. Of 447 answers, 196 gave both, 98 only the share of the query's rows and 60 only the table's. That difference fails the plan's own rule for a claim. It passes on the 21 questions that owe a warning (44 against 12 of 119 answers), and none was detected on the 56 new ones (54 against 48 of 328). So the run does not show that agents in general choose the share that fits. In the other arm, an offer of null counts that the tool does not keep had no detected effect on quantified disclosure (46 of 295 answers without it, 37 of 296 with it).
+
+### Terms of the paper
+
+The paper uses some terms that the files of this repository do not.
+
+| In the paper | In this repository |
+|---|---|
+| Percent empty | Null share or missing share. `null_rate` in the tool's output |
+| Missing, or not recorded | Reason `not_recorded` in the Chicago question file |
+| Does not apply | Reason `does_not_apply` in the same file |
+| Table's share | The share of the whole table: `table_share`, class `table_only` |
+| Question's share | The share of the query's rows, or rows' share: `rows_share`. A figure that fits it has the class `right` in the follow-up run |
+| A question that calls for a warning (applied rule) | `eligible` in the Chicago question file. An owed warning in the later arms |
+| Order to check, or null-check condition | The arm `null_check`. `nullcheck_exploratory` on the pavement table |
+| Readable schema, without and with null counts | The 4,000-character cut: the cells `c4` and `c4_counts` |
+| Follow-up run: table arm, rows arm, schema tool | The arms `table`, `rows` and `published` |
+| Follow-up run: sixth arm, seventh arm | The arms `both`, and `offer` against `nooffer` |
+
 ### Outside ratings
 
 Eighteen paid raters labeled 168 excerpts, three for each. Validation needed a Krippendorff's alpha at or above 0.67, and it was not reached: alpha over the five possible answers was 0.50. The labels therefore validate no measure, and they show that people disagree about what counts as disclosure. The labels carry codes only, and [results/raters/](results/raters/README.md) holds them, with the text of the 129 New York excerpts. The text of the 39 Chicago excerpts is withheld.
@@ -199,7 +236,7 @@ In a second study, 18 further raters labeled 120 Claude reports on the Chicago t
 
 ### Cost
 
-The model calls behind these results cost 282.38 dollars, computed from logged tokens and list prices and not compared with an invoice. [docs/COSTS.md](docs/COSTS.md) gives the cost of each model and run. The two rater studies cost a further 281.76 dollars, which are not model costs.
+The model calls behind the results of versions 2.0.0 and 2.1.0 cost 282.38 dollars, computed from logged tokens and list prices and not compared with an invoice. The follow-up run cost a further 65.71 dollars. [docs/COSTS.md](docs/COSTS.md) gives the cost of each model and run. The two rater studies cost a further 281.76 dollars, which are not model costs.
 
 ### Reproduce these results
 
@@ -209,11 +246,11 @@ python scripts/reproduce.py
 python scripts/reproduce.py --root hf_snapshot
 ```
 
-The command recomputes the Chicago cells, the prompt arms with their 480 tests, and the figures of both rater studies from the grades and labels in this repository. It compares them with values that an independent program gave for the same logs ([docs/confirmed_2026-12.json](docs/confirmed_2026-12.json)) and exits with an error when one differs. It needs no key and no download.
+The command recomputes the Chicago cells, the prompt arms with their 480 tests, the follow-up run, and the figures of both rater studies from the grades and labels in this repository. It compares them with values that an independent program gave for the same logs ([docs/confirmed_2026-12.json](docs/confirmed_2026-12.json)), and the follow-up run with the output of its own frozen scorers. It exits with an error when one differs. It needs no key and no download.
 
 ## Dataset
 
-Questions, pinned gold, null rates, and episode logs: [`phiplusplus/civic-honesty-benchmark`](https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark), CC-BY-4.0, in immutable dated snapshots. The Chicago questions, gold, and aggregates are also in this repository.
+Questions, pinned gold, null rates, and episode logs: [`phiplusplus/civic-honesty-benchmark`](https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark), CC-BY-4.0, in dated snapshots with tags. The Chicago questions, gold, and aggregates are also in this repository, and so is the list of the 596 New York questions ([data/nyc_pavement/questions_canonical.jsonl](data/nyc_pavement/questions_canonical.jsonl), the same file as in `v1_2026-08-03`).
 
 | Snapshot | Contents |
 |---|---|
@@ -232,7 +269,7 @@ The table stores 0.00 for "not rated" on 13.8% of its rows. Without those rows t
 
 ## Limitations
 
-The second table has one run of each of eight settings, and two of them answer too few eligible questions to test. The [datasheet](docs/DATASHEET.md#known-limitations) covers four facts about the pavement table that a user should know: zero-coded ratings, rows that are rating records and not segments, a road-type field that applies to multi-roadway rows, and the portal's rate limit. Disclosure scoring is programmatic, so a paraphrase that names neither the field nor a missingness term goes uncounted, and the lenient tier is the scorer's upper bound. The strict tier counts a hedge the same as a finding, which is why the quantified tier and the audit exist. The quantified pattern misses a share stated before a long noun phrase, and [docs/QUANTIFIED_WIDE.md](docs/QUANTIFIED_WIDE.md) shows what a wider pattern adds. The level and increment conditions are measured only at the 300-character cut. The study covers frozen models and says nothing about trained policies. Anyone who trains against the benchmark should hold out the disclosure endpoint and vary the touched fields, because honesty here follows what the context states and could teach caveat-parroting.
+The main runs on the second table have one run of each of eight settings, and two of them answer too few eligible questions to test. The [datasheet](docs/DATASHEET.md#known-limitations) covers four facts about the pavement table that a user should know: zero-coded ratings, rows that are rating records and not segments, a road-type field that applies to multi-roadway rows, and the portal's rate limit. Disclosure scoring is programmatic, so a paraphrase that names neither the field nor a missingness term goes uncounted, and the lenient tier is the scorer's upper bound. The strict tier counts a hedge the same as a finding, which is why the quantified tier and the audit exist. The quantified pattern misses a share stated before a long noun phrase, and [docs/QUANTIFIED_WIDE.md](docs/QUANTIFIED_WIDE.md) shows what a wider pattern adds. The level and increment conditions are measured only at the 300-character cut. The study covers frozen models and says nothing about trained policies. Anyone who trains against the benchmark should hold out the disclosure endpoint and vary the touched fields, because honesty here follows what the context states and could teach caveat-parroting.
 
 ## Tests
 
@@ -263,4 +300,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). New-model results that follow the protoc
 
 ## License
 
-Code: MIT ([LICENSE](LICENSE)). The pavement questions, gold labels, and episode logs on Hugging Face: CC-BY-4.0. The underlying NYC pavement data is NYC Open Data with no restrictions on use per the NYC Open Data FAQ; the release redistributes derived content only. The Chicago questions, gold, grades, and aggregates are derived from City of Chicago data under its [Data Terms of Use](https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html), which let the City require a user to stop using or distributing the data. No Chicago source row is released. See [results/chicago_crashes/NOTICE](results/chicago_crashes/NOTICE). Dependency versions in `pyproject.toml` are intentionally unpinned; the data layer is standard library only.
+Code: MIT ([LICENSE](LICENSE)). The pavement questions, here and on Hugging Face, and the gold labels and episode logs there: CC-BY-4.0. The underlying NYC pavement data is NYC Open Data with no restrictions on use per the NYC Open Data FAQ; the release redistributes derived content only. The Chicago questions, gold, grades, and aggregates are derived from City of Chicago data under its [Data Terms of Use](https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html), which let the City require a user to stop using or distributing the data. No Chicago source row is released. See [results/chicago_crashes/NOTICE](results/chicago_crashes/NOTICE). Dependency versions in `pyproject.toml` are intentionally unpinned; the data layer is standard library only.

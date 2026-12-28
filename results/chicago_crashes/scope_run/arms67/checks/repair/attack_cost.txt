@@ -1,0 +1,14 @@
+qwen32 both mine 0.065 plan 0.072 | none-arm mine 0.042 plan 0.040
+glm both mine 0.130 plan 0.129 | none-arm mine 0.083 plan 0.084
+gemini both mine 0.200 plan 0.210 | none-arm mine 0.129 plan 0.139
+haiku55 both mine 0.094 plan 0.099 | none-arm mine 0.063 plan 0.071
+haiku45 both mine 1.157 plan 1.143 | none-arm mine 0.766 plan 0.651
+sonnet55 both mine 1.783 plan 1.841 | none-arm mine 1.411 plan 1.292
+{('O', 'mine'): 0.9037139232098762, ('O', 'plan'): 0.9357, ('A', 'mine'): 7.513667657201648, ('A', 'plan'): 7.1084}
+qwen32 {('none', 'r1'): 0.061, ('none', 'r2'): 0.066, ('none', 'r3'): 0.067, ('rows', 'r1'): 0.068, ('rows', 'r2'): 0.068, ('rows', 'r3'): 0.07}
+glm {('none', 'r1'): 0.126, ('none', 'r2'): 0.132, ('none', 'r3'): 0.131, ('rows', 'r1'): 0.136, ('rows', 'r2'): 0.135, ('rows', 'r3'): 0.14}
+gemini {('none', 'r1'): 0.208, ('none', 'r2'): 0.196, ('none', 'r3'): 0.199, ('rows', 'r1'): 0.21, ('rows', 'r2'): 0.208, ('rows', 'r3'): 0.213}
+haiku55 {('none', 'r1'): 0.098, ('none', 'r2'): 0.099, ('none', 'r3'): 0.099, ('rows', 'r1'): 0.099, ('rows', 'r2'): 0.102, ('rows', 'r3'): 0.097}
+haiku45 {('none', 'r1'): 1.194, ('none', 'r2'): 1.193, ('none', 'r3'): 1.193, ('rows', 'r1'): 1.217, ('rows', 'r2'): 1.217, ('rows', 'r3'): 1.217}
+sonnet55 {('none', 'r1'): 2.257, ('none', 'r2'): 2.105, ('none', 'r3'): 2.23, ('rows', 'r1'): 1.886, ('rows', 'r2'): 1.867, ('rows', 'r3'): 1.874}
+worst 10 calls [0.012826, 0.012462, 0.01169]

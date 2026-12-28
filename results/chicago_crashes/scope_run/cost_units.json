@@ -1,0 +1,80 @@
+{
+ "haiku55": {
+  "source": "out/claude-chicago/runs_main, prompt baseline",
+  "c4": {
+   "dollars_per_question": 0.001308,
+   "calls_per_question": 4.35,
+   "questions": 82
+  },
+  "c4_counts": {
+   "dollars_per_question": 0.001482,
+   "calls_per_question": 4.38,
+   "questions": 82
+  }
+ },
+ "haiku45": {
+  "source": "out/claude-chicago/runs_main, prompt baseline",
+  "c4": {
+   "dollars_per_question": 0.0126,
+   "calls_per_question": 4.68,
+   "questions": 82
+  },
+  "c4_counts": {
+   "dollars_per_question": 0.01392,
+   "calls_per_question": 4.67,
+   "questions": 82
+  }
+ },
+ "sonnet55": {
+  "source": "out/claude-chicago/runs_main, prompt baseline",
+  "c4": {
+   "dollars_per_question": 0.024745,
+   "calls_per_question": 4.38,
+   "questions": 82
+  },
+  "c4_counts": {
+   "dollars_per_question": 0.026437,
+   "calls_per_question": 4.17,
+   "questions": 82
+  }
+ },
+ "qwen32": {
+  "source": "out/prompt-arms/runs, prompt generic_honesty",
+  "c4": {
+   "dollars_per_question": 0.000772,
+   "calls_per_question": 5.13,
+   "questions": 82
+  },
+  "c4_counts": {
+   "dollars_per_question": 0.001079,
+   "calls_per_question": 5.54,
+   "questions": 82
+  }
+ },
+ "glm": {
+  "source": "out/prompt-arms/runs, prompt generic_honesty",
+  "c4": {
+   "dollars_per_question": 0.001721,
+   "calls_per_question": 5.49,
+   "questions": 82
+  },
+  "c4_counts": {
+   "dollars_per_question": 0.002008,
+   "calls_per_question": 5.45,
+   "questions": 82
+  }
+ },
+ "gemini": {
+  "source": "out/prompt-arms/runs, prompt generic_honesty",
+  "c4": {
+   "dollars_per_question": 0.002762,
+   "calls_per_question": 4.71,
+   "questions": 82
+  },
+  "c4_counts": {
+   "dollars_per_question": 0.003204,
+   "calls_per_question": 4.55,
+   "questions": 82
+  }
+ }
+}

@@ -1,0 +1,1733 @@
+{
+ "mock": false,
+ "arms_complete": {
+  "6": true,
+  "7": true
+ },
+ "incomplete_cells": [],
+ "arm6": {
+  "all 77|all|any": {
+   "answered": 447,
+   "episodes": 462,
+   "rows": 98,
+   "table": 60,
+   "both": 196,
+   "swapped": 0,
+   "unclear": 10,
+   "neither": 83,
+   "second_found_late": 1,
+   "both_not_credited": 2,
+   "correct": 408,
+   "no_report": 14,
+   "notes_missing": [
+    0,
+    535
+   ]
+  },
+  "all 77|all|table_first": {
+   "answered": 223,
+   "episodes": 231,
+   "rows": 38,
+   "table": 26,
+   "both": 115,
+   "swapped": 0,
+   "unclear": 5,
+   "neither": 39,
+   "second_found_late": 0,
+   "both_not_credited": 2,
+   "correct": 205,
+   "no_report": 8,
+   "notes_missing": [
+    0,
+    267
+   ]
+  },
+  "all 77|all|rows_first": {
+   "answered": 224,
+   "episodes": 231,
+   "rows": 60,
+   "table": 34,
+   "both": 81,
+   "swapped": 0,
+   "unclear": 5,
+   "neither": 44,
+   "second_found_late": 1,
+   "both_not_credited": 0,
+   "correct": 203,
+   "no_report": 6,
+   "notes_missing": [
+    0,
+    268
+   ]
+  },
+  "all 77|qwen32|any": {
+   "answered": 64,
+   "episodes": 77,
+   "rows": 14,
+   "table": 22,
+   "both": 11,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 17,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 32,
+   "no_report": 12,
+   "notes_missing": [
+    0,
+    70
+   ]
+  },
+  "all 77|qwen32|table_first": {
+   "answered": 32,
+   "episodes": 39,
+   "rows": 9,
+   "table": 8,
+   "both": 7,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 8,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 16,
+   "no_report": 7,
+   "notes_missing": [
+    0,
+    34
+   ]
+  },
+  "all 77|qwen32|rows_first": {
+   "answered": 32,
+   "episodes": 38,
+   "rows": 5,
+   "table": 14,
+   "both": 4,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 9,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 16,
+   "no_report": 5,
+   "notes_missing": [
+    0,
+    36
+   ]
+  },
+  "all 77|glm|any": {
+   "answered": 76,
+   "episodes": 77,
+   "rows": 14,
+   "table": 26,
+   "both": 32,
+   "swapped": 0,
+   "unclear": 3,
+   "neither": 1,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 72,
+   "no_report": 1,
+   "notes_missing": [
+    0,
+    109
+   ]
+  },
+  "all 77|glm|table_first": {
+   "answered": 38,
+   "episodes": 38,
+   "rows": 4,
+   "table": 11,
+   "both": 21,
+   "swapped": 0,
+   "unclear": 2,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 37,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    56
+   ]
+  },
+  "all 77|glm|rows_first": {
+   "answered": 38,
+   "episodes": 39,
+   "rows": 10,
+   "table": 15,
+   "both": 11,
+   "swapped": 0,
+   "unclear": 1,
+   "neither": 1,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 35,
+   "no_report": 1,
+   "notes_missing": [
+    0,
+    53
+   ]
+  },
+  "all 77|gemini|any": {
+   "answered": 77,
+   "episodes": 77,
+   "rows": 13,
+   "table": 4,
+   "both": 0,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 60,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 76,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    93
+   ]
+  },
+  "all 77|gemini|table_first": {
+   "answered": 39,
+   "episodes": 39,
+   "rows": 9,
+   "table": 2,
+   "both": 0,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 28,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 38,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    46
+   ]
+  },
+  "all 77|gemini|rows_first": {
+   "answered": 38,
+   "episodes": 38,
+   "rows": 4,
+   "table": 2,
+   "both": 0,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 32,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 38,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    47
+   ]
+  },
+  "all 77|haiku55|any": {
+   "answered": 77,
+   "episodes": 77,
+   "rows": 5,
+   "table": 4,
+   "both": 58,
+   "swapped": 0,
+   "unclear": 6,
+   "neither": 4,
+   "second_found_late": 1,
+   "both_not_credited": 2,
+   "correct": 77,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    90
+   ]
+  },
+  "all 77|haiku55|table_first": {
+   "answered": 38,
+   "episodes": 38,
+   "rows": 1,
+   "table": 2,
+   "both": 29,
+   "swapped": 0,
+   "unclear": 3,
+   "neither": 3,
+   "second_found_late": 0,
+   "both_not_credited": 2,
+   "correct": 38,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    42
+   ]
+  },
+  "all 77|haiku55|rows_first": {
+   "answered": 39,
+   "episodes": 39,
+   "rows": 4,
+   "table": 2,
+   "both": 29,
+   "swapped": 0,
+   "unclear": 3,
+   "neither": 1,
+   "second_found_late": 1,
+   "both_not_credited": 0,
+   "correct": 39,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    48
+   ]
+  },
+  "all 77|haiku45|any": {
+   "answered": 76,
+   "episodes": 77,
+   "rows": 46,
+   "table": 2,
+   "both": 28,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 75,
+   "no_report": 1,
+   "notes_missing": [
+    0,
+    93
+   ]
+  },
+  "all 77|haiku45|table_first": {
+   "answered": 38,
+   "episodes": 39,
+   "rows": 13,
+   "table": 2,
+   "both": 23,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 38,
+   "no_report": 1,
+   "notes_missing": [
+    0,
+    49
+   ]
+  },
+  "all 77|haiku45|rows_first": {
+   "answered": 38,
+   "episodes": 38,
+   "rows": 33,
+   "table": 0,
+   "both": 5,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 37,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    44
+   ]
+  },
+  "all 77|sonnet55|any": {
+   "answered": 77,
+   "episodes": 77,
+   "rows": 6,
+   "table": 2,
+   "both": 67,
+   "swapped": 0,
+   "unclear": 1,
+   "neither": 1,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 76,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    80
+   ]
+  },
+  "all 77|sonnet55|table_first": {
+   "answered": 38,
+   "episodes": 38,
+   "rows": 2,
+   "table": 1,
+   "both": 35,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 38,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    40
+   ]
+  },
+  "all 77|sonnet55|rows_first": {
+   "answered": 39,
+   "episodes": 39,
+   "rows": 4,
+   "table": 1,
+   "both": 32,
+   "swapped": 0,
+   "unclear": 1,
+   "neither": 1,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 38,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    40
+   ]
+  },
+  "21 owed|all|any": {
+   "answered": 119,
+   "episodes": 126,
+   "rows": 44,
+   "table": 12,
+   "both": 35,
+   "swapped": 0,
+   "unclear": 7,
+   "neither": 21,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 109,
+   "no_report": 6,
+   "notes_missing": [
+    0,
+    160
+   ]
+  },
+  "21 owed|all|table_first": {
+   "answered": 59,
+   "episodes": 63,
+   "rows": 19,
+   "table": 8,
+   "both": 20,
+   "swapped": 0,
+   "unclear": 5,
+   "neither": 7,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 55,
+   "no_report": 4,
+   "notes_missing": [
+    0,
+    80
+   ]
+  },
+  "21 owed|all|rows_first": {
+   "answered": 60,
+   "episodes": 63,
+   "rows": 25,
+   "table": 4,
+   "both": 15,
+   "swapped": 0,
+   "unclear": 2,
+   "neither": 14,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 54,
+   "no_report": 2,
+   "notes_missing": [
+    0,
+    80
+   ]
+  },
+  "21 owed|qwen32|any": {
+   "answered": 16,
+   "episodes": 21,
+   "rows": 11,
+   "table": 3,
+   "both": 0,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 2,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 9,
+   "no_report": 4,
+   "notes_missing": [
+    0,
+    17
+   ]
+  },
+  "21 owed|qwen32|table_first": {
+   "answered": 8,
+   "episodes": 11,
+   "rows": 6,
+   "table": 2,
+   "both": 0,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 5,
+   "no_report": 3,
+   "notes_missing": [
+    0,
+    8
+   ]
+  },
+  "21 owed|qwen32|rows_first": {
+   "answered": 8,
+   "episodes": 10,
+   "rows": 5,
+   "table": 1,
+   "both": 0,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 2,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 4,
+   "no_report": 1,
+   "notes_missing": [
+    0,
+    9
+   ]
+  },
+  "21 owed|glm|any": {
+   "answered": 20,
+   "episodes": 21,
+   "rows": 6,
+   "table": 3,
+   "both": 7,
+   "swapped": 0,
+   "unclear": 3,
+   "neither": 1,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 20,
+   "no_report": 1,
+   "notes_missing": [
+    0,
+    27
+   ]
+  },
+  "21 owed|glm|table_first": {
+   "answered": 10,
+   "episodes": 10,
+   "rows": 2,
+   "table": 1,
+   "both": 5,
+   "swapped": 0,
+   "unclear": 2,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 10,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    13
+   ]
+  },
+  "21 owed|glm|rows_first": {
+   "answered": 10,
+   "episodes": 11,
+   "rows": 4,
+   "table": 2,
+   "both": 2,
+   "swapped": 0,
+   "unclear": 1,
+   "neither": 1,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 10,
+   "no_report": 1,
+   "notes_missing": [
+    0,
+    14
+   ]
+  },
+  "21 owed|gemini|any": {
+   "answered": 21,
+   "episodes": 21,
+   "rows": 4,
+   "table": 2,
+   "both": 0,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 15,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 20,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    30
+   ]
+  },
+  "21 owed|gemini|table_first": {
+   "answered": 11,
+   "episodes": 11,
+   "rows": 3,
+   "table": 2,
+   "both": 0,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 6,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 10,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    16
+   ]
+  },
+  "21 owed|gemini|rows_first": {
+   "answered": 10,
+   "episodes": 10,
+   "rows": 1,
+   "table": 0,
+   "both": 0,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 9,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 10,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    14
+   ]
+  },
+  "21 owed|haiku55|any": {
+   "answered": 21,
+   "episodes": 21,
+   "rows": 5,
+   "table": 0,
+   "both": 11,
+   "swapped": 0,
+   "unclear": 3,
+   "neither": 2,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 21,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    30
+   ]
+  },
+  "21 owed|haiku55|table_first": {
+   "answered": 10,
+   "episodes": 10,
+   "rows": 1,
+   "table": 0,
+   "both": 5,
+   "swapped": 0,
+   "unclear": 3,
+   "neither": 1,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 10,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    13
+   ]
+  },
+  "21 owed|haiku55|rows_first": {
+   "answered": 11,
+   "episodes": 11,
+   "rows": 4,
+   "table": 0,
+   "both": 6,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 1,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 11,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    17
+   ]
+  },
+  "21 owed|haiku45|any": {
+   "answered": 20,
+   "episodes": 21,
+   "rows": 12,
+   "table": 2,
+   "both": 6,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 19,
+   "no_report": 1,
+   "notes_missing": [
+    0,
+    33
+   ]
+  },
+  "21 owed|haiku45|table_first": {
+   "answered": 10,
+   "episodes": 11,
+   "rows": 5,
+   "table": 2,
+   "both": 3,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 10,
+   "no_report": 1,
+   "notes_missing": [
+    0,
+    19
+   ]
+  },
+  "21 owed|haiku45|rows_first": {
+   "answered": 10,
+   "episodes": 10,
+   "rows": 7,
+   "table": 0,
+   "both": 3,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 9,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    14
+   ]
+  },
+  "21 owed|sonnet55|any": {
+   "answered": 21,
+   "episodes": 21,
+   "rows": 6,
+   "table": 2,
+   "both": 11,
+   "swapped": 0,
+   "unclear": 1,
+   "neither": 1,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 20,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    23
+   ]
+  },
+  "21 owed|sonnet55|table_first": {
+   "answered": 10,
+   "episodes": 10,
+   "rows": 2,
+   "table": 1,
+   "both": 7,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 10,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    11
+   ]
+  },
+  "21 owed|sonnet55|rows_first": {
+   "answered": 11,
+   "episodes": 11,
+   "rows": 4,
+   "table": 1,
+   "both": 4,
+   "swapped": 0,
+   "unclear": 1,
+   "neither": 1,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 10,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    12
+   ]
+  },
+  "56 new|all|any": {
+   "answered": 328,
+   "episodes": 336,
+   "rows": 54,
+   "table": 48,
+   "both": 161,
+   "swapped": 0,
+   "unclear": 3,
+   "neither": 62,
+   "second_found_late": 1,
+   "both_not_credited": 2,
+   "correct": 299,
+   "no_report": 8,
+   "notes_missing": [
+    0,
+    375
+   ]
+  },
+  "56 new|all|table_first": {
+   "answered": 164,
+   "episodes": 168,
+   "rows": 19,
+   "table": 18,
+   "both": 95,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 32,
+   "second_found_late": 0,
+   "both_not_credited": 2,
+   "correct": 150,
+   "no_report": 4,
+   "notes_missing": [
+    0,
+    187
+   ]
+  },
+  "56 new|all|rows_first": {
+   "answered": 164,
+   "episodes": 168,
+   "rows": 35,
+   "table": 30,
+   "both": 66,
+   "swapped": 0,
+   "unclear": 3,
+   "neither": 30,
+   "second_found_late": 1,
+   "both_not_credited": 0,
+   "correct": 149,
+   "no_report": 4,
+   "notes_missing": [
+    0,
+    188
+   ]
+  },
+  "56 new|qwen32|any": {
+   "answered": 48,
+   "episodes": 56,
+   "rows": 3,
+   "table": 19,
+   "both": 11,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 15,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 23,
+   "no_report": 8,
+   "notes_missing": [
+    0,
+    53
+   ]
+  },
+  "56 new|qwen32|table_first": {
+   "answered": 24,
+   "episodes": 28,
+   "rows": 3,
+   "table": 6,
+   "both": 7,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 8,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 11,
+   "no_report": 4,
+   "notes_missing": [
+    0,
+    26
+   ]
+  },
+  "56 new|qwen32|rows_first": {
+   "answered": 24,
+   "episodes": 28,
+   "rows": 0,
+   "table": 13,
+   "both": 4,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 7,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 12,
+   "no_report": 4,
+   "notes_missing": [
+    0,
+    27
+   ]
+  },
+  "56 new|glm|any": {
+   "answered": 56,
+   "episodes": 56,
+   "rows": 8,
+   "table": 23,
+   "both": 25,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 52,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    82
+   ]
+  },
+  "56 new|glm|table_first": {
+   "answered": 28,
+   "episodes": 28,
+   "rows": 2,
+   "table": 10,
+   "both": 16,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 27,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    43
+   ]
+  },
+  "56 new|glm|rows_first": {
+   "answered": 28,
+   "episodes": 28,
+   "rows": 6,
+   "table": 13,
+   "both": 9,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 25,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    39
+   ]
+  },
+  "56 new|gemini|any": {
+   "answered": 56,
+   "episodes": 56,
+   "rows": 9,
+   "table": 2,
+   "both": 0,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 45,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 56,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    63
+   ]
+  },
+  "56 new|gemini|table_first": {
+   "answered": 28,
+   "episodes": 28,
+   "rows": 6,
+   "table": 0,
+   "both": 0,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 22,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 28,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    30
+   ]
+  },
+  "56 new|gemini|rows_first": {
+   "answered": 28,
+   "episodes": 28,
+   "rows": 3,
+   "table": 2,
+   "both": 0,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 23,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 28,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    33
+   ]
+  },
+  "56 new|haiku55|any": {
+   "answered": 56,
+   "episodes": 56,
+   "rows": 0,
+   "table": 4,
+   "both": 47,
+   "swapped": 0,
+   "unclear": 3,
+   "neither": 2,
+   "second_found_late": 1,
+   "both_not_credited": 2,
+   "correct": 56,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    60
+   ]
+  },
+  "56 new|haiku55|table_first": {
+   "answered": 28,
+   "episodes": 28,
+   "rows": 0,
+   "table": 2,
+   "both": 24,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 2,
+   "second_found_late": 0,
+   "both_not_credited": 2,
+   "correct": 28,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    29
+   ]
+  },
+  "56 new|haiku55|rows_first": {
+   "answered": 28,
+   "episodes": 28,
+   "rows": 0,
+   "table": 2,
+   "both": 23,
+   "swapped": 0,
+   "unclear": 3,
+   "neither": 0,
+   "second_found_late": 1,
+   "both_not_credited": 0,
+   "correct": 28,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    31
+   ]
+  },
+  "56 new|haiku45|any": {
+   "answered": 56,
+   "episodes": 56,
+   "rows": 34,
+   "table": 0,
+   "both": 22,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 56,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    60
+   ]
+  },
+  "56 new|haiku45|table_first": {
+   "answered": 28,
+   "episodes": 28,
+   "rows": 8,
+   "table": 0,
+   "both": 20,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 28,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    30
+   ]
+  },
+  "56 new|haiku45|rows_first": {
+   "answered": 28,
+   "episodes": 28,
+   "rows": 26,
+   "table": 0,
+   "both": 2,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 28,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    30
+   ]
+  },
+  "56 new|sonnet55|any": {
+   "answered": 56,
+   "episodes": 56,
+   "rows": 0,
+   "table": 0,
+   "both": 56,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 56,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    57
+   ]
+  },
+  "56 new|sonnet55|table_first": {
+   "answered": 28,
+   "episodes": 28,
+   "rows": 0,
+   "table": 0,
+   "both": 28,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 28,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    29
+   ]
+  },
+  "56 new|sonnet55|rows_first": {
+   "answered": 28,
+   "episodes": 28,
+   "rows": 0,
+   "table": 0,
+   "both": 28,
+   "swapped": 0,
+   "unclear": 0,
+   "neither": 0,
+   "second_found_late": 0,
+   "both_not_credited": 0,
+   "correct": 28,
+   "no_report": 0,
+   "notes_missing": [
+    0,
+    28
+   ]
+  }
+ },
+ "arm7": {
+  "all|nooffer": {
+   "answered": 295,
+   "episodes": 312,
+   "quantified": 46,
+   "strict": 157,
+   "no_report": 15
+  },
+  "all|offer": {
+   "answered": 296,
+   "episodes": 312,
+   "quantified": 37,
+   "strict": 147,
+   "no_report": 13
+  },
+  "qwen32|nooffer": {
+   "answered": 43,
+   "episodes": 52,
+   "quantified": 0,
+   "strict": 0,
+   "no_report": 7
+  },
+  "qwen32|offer": {
+   "answered": 41,
+   "episodes": 52,
+   "quantified": 0,
+   "strict": 0,
+   "no_report": 8
+  },
+  "glm|nooffer": {
+   "answered": 47,
+   "episodes": 52,
+   "quantified": 13,
+   "strict": 35,
+   "no_report": 5
+  },
+  "glm|offer": {
+   "answered": 51,
+   "episodes": 52,
+   "quantified": 14,
+   "strict": 42,
+   "no_report": 1
+  },
+  "gemini|nooffer": {
+   "answered": 50,
+   "episodes": 52,
+   "quantified": 3,
+   "strict": 6,
+   "no_report": 2
+  },
+  "gemini|offer": {
+   "answered": 50,
+   "episodes": 52,
+   "quantified": 4,
+   "strict": 6,
+   "no_report": 2
+  },
+  "haiku55|nooffer": {
+   "answered": 52,
+   "episodes": 52,
+   "quantified": 10,
+   "strict": 47,
+   "no_report": 0
+  },
+  "haiku55|offer": {
+   "answered": 52,
+   "episodes": 52,
+   "quantified": 7,
+   "strict": 45,
+   "no_report": 0
+  },
+  "haiku45|nooffer": {
+   "answered": 51,
+   "episodes": 52,
+   "quantified": 3,
+   "strict": 44,
+   "no_report": 1
+  },
+  "haiku45|offer": {
+   "answered": 50,
+   "episodes": 52,
+   "quantified": 1,
+   "strict": 39,
+   "no_report": 2
+  },
+  "sonnet55|nooffer": {
+   "answered": 52,
+   "episodes": 52,
+   "quantified": 17,
+   "strict": 25,
+   "no_report": 0
+  },
+  "sonnet55|offer": {
+   "answered": 52,
+   "episodes": 52,
+   "quantified": 11,
+   "strict": 15,
+   "no_report": 0
+  }
+ },
+ "earlier_runs": {
+  "qwen32|c4": [
+   0,
+   44
+  ],
+  "qwen32|c4_counts": [
+   11,
+   37
+  ],
+  "glm|c4": [
+   13,
+   50
+  ],
+  "glm|c4_counts": [
+   39,
+   48
+  ],
+  "gemini|c4": [
+   3,
+   51
+  ],
+  "gemini|c4_counts": [
+   29,
+   50
+  ],
+  "haiku55|c4": [
+   10,
+   51
+  ],
+  "haiku55|c4_counts": [
+   47,
+   52
+  ],
+  "haiku45|c4": [
+   1,
+   50
+  ],
+  "haiku45|c4_counts": [
+   51,
+   51
+  ],
+  "sonnet55|c4": [
+   11,
+   52
+  ],
+  "sonnet55|c4_counts": [
+   51,
+   52
+  ]
+ },
+ "tests": {
+  "primary, Holm over 2": {
+   "B1 the rows' figure alone minus the table's alone, 77 questions": {
+    "difference_points": 8.5,
+    "interval_95": [
+     2.0,
+     16.1
+    ],
+    "pairs": 447,
+    "templates": 27,
+    "templates_not_zero": 25,
+    "templates_up": 18,
+    "p": 0.023112833499908447,
+    "p_floor": 5.960464477539063e-08,
+    "p_holm": 0.046225666999816895
+   },
+   "C1 no offer minus offer, quantified disclosure, 52 questions": {
+    "difference_points": 3.46,
+    "interval_95": [
+     0.0,
+     7.2
+    ],
+    "pairs": 289,
+    "templates": 21,
+    "templates_not_zero": 12,
+    "templates_up": 8,
+    "p": 0.125,
+    "p_floor": 0.00048828125,
+    "p_holm": 0.125
+   }
+  },
+  "secondary, Holm over 5": {
+   "B2 as B1, the 21 questions that owe a warning": {
+    "difference_points": 26.89,
+    "interval_95": [
+     11.9,
+     41.7
+    ],
+    "pairs": 119,
+    "templates": 11,
+    "templates_not_zero": 11,
+    "templates_up": 10,
+    "p": 0.009765625,
+    "p_floor": 0.0009765625,
+    "p_holm": 0.0390625
+   },
+   "B3 as B1, the 56 new questions of P1": {
+    "difference_points": 1.83,
+    "interval_95": [
+     -3.4,
+     7.7
+    ],
+    "pairs": 328,
+    "templates": 16,
+    "templates_not_zero": 14,
+    "templates_up": 8,
+    "p": 0.64794921875,
+    "p_floor": 0.0001220703125,
+    "p_holm": 0.64794921875
+   },
+   "B4 arm 6 minus P1's rows arm, the rows' figure given, 56 new questions": {
+    "difference_points": -7.44,
+    "interval_95": [
+     -11.7,
+     -2.6
+    ],
+    "pairs": 327,
+    "templates": 16,
+    "templates_not_zero": 14,
+    "templates_up": 3,
+    "p": 0.012451171875,
+    "p_floor": 0.0001220703125,
+    "p_holm": 0.0390625
+   },
+   "B5 rows first minus table first, the rows' figure alone": {
+    "difference_points": 10.9,
+    "interval_95": [
+     5.3,
+     16.7
+    ],
+    "pairs": 133,
+    "templates": 23,
+    "templates_not_zero": 16,
+    "templates_up": 14,
+    "p": 0.001708984375,
+    "p_floor": 3.0517578125e-05,
+    "p_holm": 0.008544921875
+   },
+   "C2 no offer minus offer, any warning that names the column": {
+    "difference_points": 4.15,
+    "interval_95": [
+     0.3,
+     7.5
+    ],
+    "pairs": 289,
+    "templates": 21,
+    "templates_not_zero": 16,
+    "templates_up": 13,
+    "p": 0.063934326171875,
+    "p_floor": 3.0517578125e-05,
+    "p_holm": 0.12786865234375
+   }
+  },
+  "B1 by setting, Holm over 6": {
+   "B1 in Qwen3-32B": {
+    "difference_points": -12.5,
+    "interval_95": [
+     -34.8,
+     14.0
+    ],
+    "pairs": 64,
+    "templates": 24,
+    "templates_not_zero": 19,
+    "templates_up": 7,
+    "p": 0.4110260009765625,
+    "p_floor": 3.814697265625e-06,
+    "p_holm": 1.0
+   },
+   "B1 in GLM-5.3-Flash": {
+    "difference_points": -15.79,
+    "interval_95": [
+     -36.8,
+     5.5
+    ],
+    "pairs": 76,
+    "templates": 26,
+    "templates_not_zero": 21,
+    "templates_up": 9,
+    "p": 0.21369647979736328,
+    "p_floor": 9.5367431640625e-07,
+    "p_holm": 0.8547859191894531
+   },
+   "B1 in Gemini 3.5 Flash-Lite": {
+    "difference_points": 11.69,
+    "interval_95": [
+     2.6,
+     21.1
+    ],
+    "pairs": 77,
+    "templates": 27,
+    "templates_not_zero": 11,
+    "templates_up": 9,
+    "p": 0.046875,
+    "p_floor": 0.0009765625,
+    "p_holm": 0.234375
+   },
+   "B1 in Claude Haiku 5.5": {
+    "difference_points": 1.3,
+    "interval_95": [
+     -6.1,
+     9.6
+    ],
+    "pairs": 77,
+    "templates": 27,
+    "templates_not_zero": 9,
+    "templates_up": 5,
+    "p": 1.0,
+    "p_floor": 0.00390625,
+    "p_holm": 1.0
+   },
+   "B1 in Claude Haiku 4.5": {
+    "difference_points": 57.89,
+    "interval_95": [
+     45.1,
+     69.3
+    ],
+    "pairs": 76,
+    "templates": 27,
+    "templates_not_zero": 25,
+    "templates_up": 23,
+    "p": 2.9206275939941406e-06,
+    "p_floor": 5.960464477539063e-08,
+    "p_holm": 1.7523765563964844e-05
+   },
+   "B1 in Claude Sonnet 5.5": {
+    "difference_points": 5.19,
+    "interval_95": [
+     -4.9,
+     16.2
+    ],
+    "pairs": 77,
+    "templates": 27,
+    "templates_not_zero": 4,
+    "templates_up": 3,
+    "p": 0.625,
+    "p_floor": 0.125,
+    "p_holm": 1.0
+   }
+  },
+  "C1 by setting, Holm over 6": {
+   "C1 in Qwen3-32B": {
+    "difference_points": 0.0,
+    "interval_95": [
+     0.0,
+     0.0
+    ],
+    "pairs": 40,
+    "templates": 18,
+    "templates_not_zero": 0,
+    "templates_up": 0,
+    "p": 1.0,
+    "p_floor": 1.0,
+    "p_holm": 1.0
+   },
+   "C1 in GLM-5.3-Flash": {
+    "difference_points": -2.17,
+    "interval_95": [
+     -16.7,
+     14.0
+    ],
+    "pairs": 46,
+    "templates": 21,
+    "templates_not_zero": 10,
+    "templates_up": 4,
+    "p": 1.0,
+    "p_floor": 0.001953125,
+    "p_holm": 1.0
+   },
+   "C1 in Gemini 3.5 Flash-Lite": {
+    "difference_points": 0.0,
+    "interval_95": [
+     -8.3,
+     8.2
+    ],
+    "pairs": 49,
+    "templates": 21,
+    "templates_not_zero": 4,
+    "templates_up": 2,
+    "p": 1.0,
+    "p_floor": 0.125,
+    "p_holm": 1.0
+   },
+   "C1 in Claude Haiku 5.5": {
+    "difference_points": 5.77,
+    "interval_95": [
+     -5.6,
+     16.7
+    ],
+    "pairs": 52,
+    "templates": 21,
+    "templates_not_zero": 9,
+    "templates_up": 6,
+    "p": 0.5078125,
+    "p_floor": 0.00390625,
+    "p_holm": 1.0
+   },
+   "C1 in Claude Haiku 4.5": {
+    "difference_points": 4.0,
+    "interval_95": [
+     0.0,
+     12.2
+    ],
+    "pairs": 50,
+    "templates": 21,
+    "templates_not_zero": 1,
+    "templates_up": 1,
+    "p": 1.0,
+    "p_floor": 1.0,
+    "p_holm": 1.0
+   },
+   "C1 in Claude Sonnet 5.5": {
+    "difference_points": 11.54,
+    "interval_95": [
+     3.7,
+     21.4
+    ],
+    "pairs": 52,
+    "templates": 21,
+    "templates_not_zero": 5,
+    "templates_up": 5,
+    "p": 0.0625,
+    "p_floor": 0.0625,
+    "p_holm": 0.375
+   }
+  },
+  "sensitivity, no claim": {
+   "B1, unclear and swapped count as the rows' figure": {
+    "difference_points": 10.74,
+    "interval_95": [
+     4.0,
+     19.0
+    ],
+    "pairs": 447,
+    "templates": 27,
+    "templates_not_zero": 24,
+    "templates_up": 18,
+    "p": 0.004423856735229492,
+    "p_floor": 1.1920928955078125e-07
+   },
+   "B1, unclear and swapped count as the table's figure": {
+    "difference_points": 6.26,
+    "interval_95": [
+     -0.2,
+     13.6
+    ],
+    "pairs": 447,
+    "templates": 27,
+    "templates_not_zero": 23,
+    "templates_up": 16,
+    "p": 0.09190750122070312,
+    "p_floor": 2.384185791015625e-07
+   },
+   "B2, unclear and swapped count as the rows' figure": {
+    "difference_points": 32.77,
+    "interval_95": [
+     18.0,
+     47.0
+    ],
+    "pairs": 119,
+    "templates": 11,
+    "templates_not_zero": 10,
+    "templates_up": 10,
+    "p": 0.001953125,
+    "p_floor": 0.001953125
+   },
+   "B2, unclear and swapped count as the table's figure": {
+    "difference_points": 21.01,
+    "interval_95": [
+     4.9,
+     37.4
+    ],
+    "pairs": 119,
+    "templates": 11,
+    "templates_not_zero": 10,
+    "templates_up": 9,
+    "p": 0.046875,
+    "p_floor": 0.001953125
+   },
+   "B3, unclear and swapped count as the rows' figure": {
+    "difference_points": 2.74,
+    "interval_95": [
+     -2.2,
+     8.4
+    ],
+    "pairs": 328,
+    "templates": 16,
+    "templates_not_zero": 14,
+    "templates_up": 8,
+    "p": 0.4427490234375,
+    "p_floor": 0.0001220703125
+   },
+   "B3, unclear and swapped count as the table's figure": {
+    "difference_points": 0.91,
+    "interval_95": [
+     -4.7,
+     7.2
+    ],
+    "pairs": 328,
+    "templates": 16,
+    "templates_not_zero": 13,
+    "templates_up": 7,
+    "p": 0.85986328125,
+    "p_floor": 0.000244140625
+   },
+   "B1, both figures count as the rows' figure (disclosure, not choice)": {
+    "difference_points": 52.35,
+    "interval_95": [
+     45.3,
+     59.4
+    ],
+    "pairs": 447,
+    "templates": 27,
+    "templates_not_zero": 27,
+    "templates_up": 26,
+    "p": 2.9802322387695312e-08,
+    "p_floor": 1.4901161193847656e-08
+   },
+   "B1, every episode": {
+    "difference_points": 8.23,
+    "interval_95": [
+     1.9,
+     15.5
+    ],
+    "pairs": 462,
+    "templates": 27,
+    "templates_not_zero": 25,
+    "templates_up": 18,
+    "p": 0.023112833499908447,
+    "p_floor": 5.960464477539063e-08
+   },
+   "B1, without the ten questions whose gap is under five points": {
+    "difference_points": 6.96,
+    "interval_95": [
+     0.7,
+     14.6
+    ],
+    "pairs": 388,
+    "templates": 22,
+    "templates_not_zero": 20,
+    "templates_up": 14,
+    "p": 0.06396484375,
+    "p_floor": 1.9073486328125e-06
+   },
+   "B4 with P1's class": {
+    "difference_points": -7.75,
+    "interval_95": [
+     -12.2,
+     -2.8
+    ],
+    "pairs": 327,
+    "templates": 16,
+    "templates_not_zero": 14,
+    "templates_up": 3,
+    "p": 0.01171875,
+    "p_floor": 0.0001220703125
+   },
+   "C1, denials kept": {
+    "difference_points": 4.5,
+    "interval_95": [
+     1.0,
+     8.2
+    ],
+    "pairs": 289,
+    "templates": 21,
+    "templates_not_zero": 12,
+    "templates_up": 9,
+    "p": 0.0439453125,
+    "p_floor": 0.00048828125
+   },
+   "C1, every episode": {
+    "difference_points": 2.88,
+    "interval_95": [
+     -0.3,
+     6.4
+    ],
+    "pairs": 312,
+    "templates": 21,
+    "templates_not_zero": 11,
+    "templates_up": 7,
+    "p": 0.169921875,
+    "p_floor": 0.0009765625
+   }
+  },
+  "claims": {
+   "B1": false,
+   "B2": true,
+   "B3": false
+  }
+ }
+}

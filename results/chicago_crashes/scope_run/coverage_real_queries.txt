@@ -1,0 +1,1 @@
+{'queries': 5520, 'filter': 5221, 'whole table': 285, 'undetermined': 14} {'lane_cnt or another column': 14} distinct 2899

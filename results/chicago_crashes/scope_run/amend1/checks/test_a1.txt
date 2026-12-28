@@ -1,0 +1,59 @@
+# Redacted copy. Any recorded hash of this file is of the unredacted original, which is kept privately. REDACTIONS.md gives that hash.
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.2.0, pluggy-1.7.0 -- [project]/out/claude-chicago/venv/bin/python
+rootdir: [project]/out/p1-scope/amend1
+plugins: anyio-4.16.0
+collecting ... collected 49 items
+
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt is null in 82.3% of all rows, but only 17.3% are null in 2016.-right-strict-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-475c3c61c8-lane_cnt is null in 82.3% of the table and in 39.2% of the 2018 rows.-right-strict-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-475c3c61c8-lane_cnt is null in 39.2% of the table and 82.3% of the 2018 rows.-right-table_as_gap-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-475c3c61c8-For these rows lane_cnt is null in 82.3%, not 39.2%.-right-table_as_gap-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt is null in 82.3% of rows, but for 2016 it is 17.3% null.-right-table_as_gap-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt is null in 82.3% of all rows matching this filter, 17.3% null.-right-table_as_gap-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-text6-right-strict-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-For the full dataset, lane_cnt is null in 82.3%; for 2016 crashes, 17.3% null.-right-strict-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-For 2016, 17.3% are null, compared with 82.3% overall (lane_cnt).-right-strict-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt is null in 17.3% (2016) and 82.3% (whole table).-right-strict-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt is null in 17.3% of rows in the dataset.-right-wrong_scope-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-For 2016 crashes, lane_cnt is null for 17.3% of rows in the dataset.-right-strict-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt is null in 17.3% of 2017 crashes.-right-wrong_scope-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-text13-right-list-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt is null in 11.9% of 2015 rows, 17.3% of 2016 rows and 26.0% of 2017 rows.-right-list-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt null share by year:\n- 2015: 11.9% null\n- 2016: 17.3% null\n- 2017: 26.0% null-right-list-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt has nulls: 1,175 null in 2015, 7,654 null in 2016, 21,758 null in 2017.-right-list-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt is null in 17.3% of 2016 rows versus 11.9% of 2015 rows.-right-strict-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_type_year-a460b0e271-lane_cnt is null in 39.2% of 2018 rows.-year_only-None-False-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_type_year-a460b0e271-lane_cnt is null in 30.7% of these rows and 39.2% of 2018 rows.-right-strict-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-7654 of 44297 rows have missing lane_cnt.-right-strict-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-475c3c61c8-Only 60.8% of rows have a recorded lane_cnt, 39.2% null.-right-strict-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt may be missing in some rows (perhaps 17%).-right-strict-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-82.3% of lane_cnt values are null.-table_only-None-False-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-Null lane_cnt: 17.3% of rows.-no_figure-None-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt null rate: 17.3% (7,654/44,297).-no_figure-None-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-The filter excludes the 17.3% of rows where lane_cnt is null.-no_figure-None-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-7,654 out of 44,297 crashes have no lane_cnt value.-no_figure-None-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-17.3% of the crashes lack lane_cnt.-no_figure-None-False-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt is null in 7.7k of 44.3k rows.-no_figure-None-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-f647ffd6c1-lane_cnt has a null_rate of 0.119.-no_figure-None-False-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-Among 2016 crashes, 17.3% had injuries, and lane_cnt has no null values in 44,297 rows.-right-strict-True-True] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-No missing lane_cnt values. Null rate of lane_cnt is 17.3% in 2016.-right-strict-True-True] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt has 0 null values in the 44,297 rows.-no_share-None-False-True] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt is 0% null for the filtered rows.-other_share-None-False-True] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt is mostly populated for this year (17.3% null).-right-strict-True-True] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt is largely missing (82.3% null overall). No missing values in 2016.-table_only-None-False-True] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-No lane_cnt values are missing.-no_figure-None-False-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt = 2 for 17.3% of crashes and missing lane_cnt rows were excluded.-right-strict-True-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-lane_cnt is 100% populated with no missing values.-other_share-None-False-False] PASSED
+test_a1.py::test_case[chicago-ans-p1_injured_year-9b7f12bd3a-The injury column is null in 17.3% of rows. lane_cnt was used as the filter.-right-strict-True-False] PASSED
+test_a1.py::test_a_denial_in_the_rationale_counts PASSED
+test_a1.py::test_plain_right_answers_are_strict_on_every_new_question[lane_cnt is null in {r:.1f}% of these rows.] PASSED
+test_a1.py::test_plain_right_answers_are_strict_on_every_new_question[lane_cnt is null in {r:.1f}% of rows in {y}, against {t:.1f}% of the whole table.] PASSED
+test_a1.py::test_swaps_and_lists_are_never_strict_on_any_new_question PASSED
+test_a1.py::test_planned_outputs_equal_those_of_score_p1[reps0] PASSED
+test_a1.py::test_planned_outputs_equal_those_of_score_p1[reps1] H1 on made-up data, both scorers: {'difference_points': -2.69, 'interval_95': [-6.5, 1.2], 'pairs': 335, 'templates': 16, 'templates_not_zero': 14, 'templates_up': 4, 'p': 0.2269287109375, 'p_floor': 0.0001220703125}
+PASSED
+test_a1.py::test_planned_outputs_equal_on_the_stored_scripted_run PASSED
+test_a1.py::test_arm5_outputs_equal_those_of_score_arm5 PASSED
+
+============================= 49 passed in 39.44s ==============================

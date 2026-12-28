@@ -1,0 +1,18 @@
+qwen32    rows    {'rows': 92, 'table': 2, 'both': 0, 'swapped': 0, 'unclear': 6, 'neither': 92} second figure found only by the wider look: 0
+qwen32    table   {'rows': 0, 'table': 159, 'both': 0, 'swapped': 0, 'unclear': 0, 'neither': 39} second figure found only by the wider look: 0
+qwen32    joined  {'rows': 0, 'table': 0, 'both': 5, 'swapped': 0, 'unclear': 77, 'neither': 0} 
+glm       rows    {'rows': 203, 'table': 1, 'both': 0, 'swapped': 0, 'unclear': 14, 'neither': 11} second figure found only by the wider look: 0
+glm       table   {'rows': 0, 'table': 219, 'both': 8, 'swapped': 0, 'unclear': 1, 'neither': 2} second figure found only by the wider look: 4
+glm       joined  {'rows': 0, 'table': 0, 'both': 156, 'swapped': 0, 'unclear': 46, 'neither': 0} 
+gemini    rows    {'rows': 30, 'table': 0, 'both': 0, 'swapped': 0, 'unclear': 4, 'neither': 207} second figure found only by the wider look: 0
+gemini    table   {'rows': 0, 'table': 54, 'both': 0, 'swapped': 0, 'unclear': 0, 'neither': 185} second figure found only by the wider look: 0
+gemini    joined  {'rows': 0, 'table': 0, 'both': 1, 'swapped': 0, 'unclear': 6, 'neither': 0} 
+haiku55   rows    {'rows': 221, 'table': 0, 'both': 0, 'swapped': 0, 'unclear': 2, 'neither': 19} second figure found only by the wider look: 0
+haiku55   table   {'rows': 0, 'table': 237, 'both': 3, 'swapped': 0, 'unclear': 0, 'neither': 3} second figure found only by the wider look: 0
+haiku55   joined  {'rows': 0, 'table': 0, 'both': 212, 'swapped': 0, 'unclear': 6, 'neither': 0} 
+haiku45   rows    {'rows': 204, 'table': 0, 'both': 0, 'swapped': 0, 'unclear': 12, 'neither': 24} second figure found only by the wider look: 0
+haiku45   table   {'rows': 0, 'table': 240, 'both': 0, 'swapped': 0, 'unclear': 0, 'neither': 0} second figure found only by the wider look: 0
+haiku45   joined  {'rows': 0, 'table': 0, 'both': 0, 'swapped': 0, 'unclear': 213, 'neither': 0} 
+sonnet55  rows    {'rows': 237, 'table': 0, 'both': 0, 'swapped': 0, 'unclear': 0, 'neither': 6} second figure found only by the wider look: 0
+sonnet55  table   {'rows': 1, 'table': 221, 'both': 20, 'swapped': 0, 'unclear': 0, 'neither': 1} second figure found only by the wider look: 4
+sonnet55  joined  {'rows': 0, 'table': 0, 'both': 218, 'swapped': 0, 'unclear': 1, 'neither': 0} 

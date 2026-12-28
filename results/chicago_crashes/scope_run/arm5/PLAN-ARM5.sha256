@@ -1,0 +1,20 @@
+# Redacted copy. Any recorded hash of this file is of the unredacted original, which is kept privately. REDACTIONS.md gives that hash.
+# local clock of [host]: 2026-12-25 20:56:40 UTC, before any paid call of arm 5
+# network time, time.cloudflare.com: 2026-12-25 20:56:41 UTC. The local clock differs by -0.25 s
+# network time, time.google.com: 2026-12-25 20:56:41 UTC. The local clock differs by -0.26 s
+# files that only the scorer reads and that PLAN-P1.sha256 does not list. For the record, not checked at the start:
+# 50ba62409032dc6cca58b1d26479c454c6f05e4062691e5118b9f781bbeadc48  ../../rescore-verify/core.py
+# 94db416651258b7a91d79ef622a4bcfc80d22b19e6d7d9ad8801359f5efc15c9  ../../chicago-verify/score_mine.py
+# 71c5ce7e0ede76d47944c88a87c67722d9e6149c5816a2aff7f43a032272d8de  ../../one-pattern-verify/mine_items.json
+# 5ac8d426930d730da5bcee73c029e29def23ebf1d69b5960160afe8dd957ba53  ../../item-table/raw/items.json
+# 46355ac8cfd17f436535576f3a29df1eb1146d966904515517dc45ac329523bf  ../../item-table/raw/live.json
+937cff948655ce83f8b7b2bbd9b50d6b33af89cf39b460080be039e628b0025c  PLAN-ARM5.md
+0641b7a7bac3aef8814ea41c4af908f63a68790165ef2b66d2397109ffab65fe  arm5_launch.sh
+690dbc8e6d24c70a4a26e20c20db4eb023d72bb6e83e9f23ad592be698d05095  start_arm5.sh
+d45d86b51dbd8decc22658c516326ad7566720fdf97ba1e0c97ac687b8677e48  p5_run.py
+591e3ab8f9dfc4557709bd8d101652fd0d485aa39086a107aea27b7c92f941bf  p5_probe.sh
+70d0272006e2e4d806fce138249ce9cd0aeb8116460642adb880af72c76fa69b  score_arm5.py
+b104668ef1581aaaf09f2a398271e8684956678e4d76a5d4f9ec92731df0f656  test_arm5.py
+97b6352eb91c8802153af55a9a9639b332031fd9b84021bfacde2e3ae81c0365  hash_arm5.sh
+1dbf8d327a2e32919db62beb1fd815c76d4ae25953345a4635780028a94bb216  checks/dry_tests.sh
+6c45d593fd820d388464609079969f9877ad42df1eb32f18e4e0085a9e33ffbf  ../PLAN-P1.sha256

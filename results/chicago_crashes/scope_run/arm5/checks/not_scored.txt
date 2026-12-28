@@ -1,0 +1,16 @@
+# Redacted copy. Any recorded hash of this file is of the unredacted original, which is kept privately. REDACTIONS.md gives that hash.
+# Has P1 been scored? Names, times and sizes only. No episode, log or answer was opened.
+asked at 2026-12-25 20:54:11 UTC (local clock)
+== P1's run folder made:
+2026-12-25 15:25:24.850478816 -0500 [project]/out/p1-scope/runs
+2026-12-25 15:25:24.850478816 -0500 [project]/out/p1-scope/runs/r1
+== files that a scorer would write (results_p1*, *_grades.jsonl) under the revision folder, changed since the run started:
+found [project]/out/p1-scope/arm5/checks/not_scored.txt
+end of list
+== all scorer outputs in p1-scope:
+2026-12-25 15:24:30.142747045 -0500 [project]/out/p1-scope/checks/mock_scored.md
+2026-12-25 15:24:30.142747045 -0500 [project]/out/p1-scope/checks/mock_scored.json
+2026-12-25 15:24:30.187633870 -0500 [project]/out/p1-scope/checks/mock_scored_grades.jsonl
+2026-12-25 15:54:11.458297662 -0500 [project]/out/p1-scope/arm5/checks/not_scored.txt
+== scorer processes now:
+none

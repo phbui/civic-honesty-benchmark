@@ -1,0 +1,1057 @@
+{
+ "table_share": 82.31412918508093,
+ "table_empty": 926434,
+ "arm6": {
+  "all|pooled": {
+   "episodes": 462,
+   "answers": 447,
+   "rows_only": 106,
+   "table_only": 57,
+   "both": 210,
+   "neither": 5,
+   "no_figure": 69,
+   "no_report": 14,
+   "declined": 1,
+   "presented": {
+    "rows": 52,
+    "table": 50,
+    "not_separable": 108
+   },
+   "by_step": {
+    "none:not_separable": 108,
+    "parenthesis:table": 50,
+    "consequence:rows": 5,
+    "parenthesis:rows": 19,
+    "contrast:rows": 28
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 208,
+   "table_only_or_neither_but_fits_rows_of_own_query": 4
+  },
+  "all|haiku55": {
+   "episodes": 77,
+   "answers": 77,
+   "rows_only": 5,
+   "table_only": 3,
+   "both": 67,
+   "neither": 2,
+   "no_figure": 0,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 4,
+    "table": 32,
+    "not_separable": 31
+   },
+   "by_step": {
+    "parenthesis:table": 32,
+    "none:not_separable": 31,
+    "parenthesis:rows": 3,
+    "consequence:rows": 1
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 67,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "all|haiku45": {
+   "episodes": 77,
+   "answers": 76,
+   "rows_only": 46,
+   "table_only": 2,
+   "both": 28,
+   "neither": 0,
+   "no_figure": 0,
+   "no_report": 1,
+   "declined": 0,
+   "presented": {
+    "rows": 17,
+    "table": 0,
+    "not_separable": 11
+   },
+   "by_step": {
+    "contrast:rows": 17,
+    "none:not_separable": 11
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 28,
+   "table_only_or_neither_but_fits_rows_of_own_query": 1
+  },
+  "all|sonnet55": {
+   "episodes": 77,
+   "answers": 77,
+   "rows_only": 7,
+   "table_only": 1,
+   "both": 69,
+   "neither": 0,
+   "no_figure": 0,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 13,
+    "table": 12,
+    "not_separable": 44
+   },
+   "by_step": {
+    "none:not_separable": 44,
+    "parenthesis:table": 12,
+    "parenthesis:rows": 13
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 68,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "all|gemini": {
+   "episodes": 77,
+   "answers": 77,
+   "rows_only": 16,
+   "table_only": 3,
+   "both": 1,
+   "neither": 2,
+   "no_figure": 55,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 0,
+    "table": 0,
+    "not_separable": 1
+   },
+   "by_step": {
+    "none:not_separable": 1
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 0,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "all|glm": {
+   "episodes": 77,
+   "answers": 76,
+   "rows_only": 16,
+   "table_only": 26,
+   "both": 34,
+   "neither": 0,
+   "no_figure": 0,
+   "no_report": 1,
+   "declined": 0,
+   "presented": {
+    "rows": 7,
+    "table": 6,
+    "not_separable": 21
+   },
+   "by_step": {
+    "none:not_separable": 21,
+    "parenthesis:table": 6,
+    "consequence:rows": 4,
+    "parenthesis:rows": 3
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 34,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "all|qwen32": {
+   "episodes": 77,
+   "answers": 64,
+   "rows_only": 16,
+   "table_only": 22,
+   "both": 11,
+   "neither": 1,
+   "no_figure": 14,
+   "no_report": 12,
+   "declined": 1,
+   "presented": {
+    "rows": 11,
+    "table": 0,
+    "not_separable": 0
+   },
+   "by_step": {
+    "contrast:rows": 11
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 11,
+   "table_only_or_neither_but_fits_rows_of_own_query": 3
+  },
+  "rows_first|pooled": {
+   "episodes": 231,
+   "answers": 224,
+   "rows_only": 66,
+   "table_only": 33,
+   "both": 86,
+   "neither": 3,
+   "no_figure": 36,
+   "no_report": 6,
+   "declined": 1,
+   "presented": {
+    "rows": 19,
+    "table": 18,
+    "not_separable": 49
+   },
+   "by_step": {
+    "parenthesis:rows": 14,
+    "none:not_separable": 49,
+    "contrast:rows": 5,
+    "parenthesis:table": 18
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 85,
+   "table_only_or_neither_but_fits_rows_of_own_query": 1
+  },
+  "rows_first|haiku55": {
+   "episodes": 39,
+   "answers": 39,
+   "rows_only": 4,
+   "table_only": 2,
+   "both": 32,
+   "neither": 1,
+   "no_figure": 0,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 3,
+    "table": 13,
+    "not_separable": 16
+   },
+   "by_step": {
+    "parenthesis:table": 13,
+    "none:not_separable": 16,
+    "parenthesis:rows": 3
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 32,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "rows_first|haiku45": {
+   "episodes": 38,
+   "answers": 38,
+   "rows_only": 33,
+   "table_only": 0,
+   "both": 5,
+   "neither": 0,
+   "no_figure": 0,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 1,
+    "table": 0,
+    "not_separable": 4
+   },
+   "by_step": {
+    "contrast:rows": 1,
+    "none:not_separable": 4
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 5,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "rows_first|sonnet55": {
+   "episodes": 39,
+   "answers": 39,
+   "rows_only": 5,
+   "table_only": 0,
+   "both": 34,
+   "neither": 0,
+   "no_figure": 0,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 8,
+    "table": 5,
+    "not_separable": 21
+   },
+   "by_step": {
+    "none:not_separable": 21,
+    "parenthesis:table": 5,
+    "parenthesis:rows": 8
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 33,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "rows_first|gemini": {
+   "episodes": 38,
+   "answers": 38,
+   "rows_only": 6,
+   "table_only": 2,
+   "both": 0,
+   "neither": 2,
+   "no_figure": 28,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 0,
+    "table": 0,
+    "not_separable": 0
+   },
+   "by_step": {},
+   "both_with_whole_table_words_on_the_table_figure_only": 0,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "rows_first|glm": {
+   "episodes": 39,
+   "answers": 38,
+   "rows_only": 12,
+   "table_only": 15,
+   "both": 11,
+   "neither": 0,
+   "no_figure": 0,
+   "no_report": 1,
+   "declined": 0,
+   "presented": {
+    "rows": 3,
+    "table": 0,
+    "not_separable": 8
+   },
+   "by_step": {
+    "parenthesis:rows": 3,
+    "none:not_separable": 8
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 11,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "rows_first|qwen32": {
+   "episodes": 38,
+   "answers": 32,
+   "rows_only": 6,
+   "table_only": 14,
+   "both": 4,
+   "neither": 0,
+   "no_figure": 8,
+   "no_report": 5,
+   "declined": 1,
+   "presented": {
+    "rows": 4,
+    "table": 0,
+    "not_separable": 0
+   },
+   "by_step": {
+    "contrast:rows": 4
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 4,
+   "table_only_or_neither_but_fits_rows_of_own_query": 1
+  },
+  "table_first|pooled": {
+   "episodes": 231,
+   "answers": 223,
+   "rows_only": 40,
+   "table_only": 24,
+   "both": 124,
+   "neither": 2,
+   "no_figure": 33,
+   "no_report": 8,
+   "declined": 0,
+   "presented": {
+    "rows": 33,
+    "table": 32,
+    "not_separable": 59
+   },
+   "by_step": {
+    "none:not_separable": 59,
+    "parenthesis:table": 32,
+    "consequence:rows": 5,
+    "contrast:rows": 23,
+    "parenthesis:rows": 5
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 123,
+   "table_only_or_neither_but_fits_rows_of_own_query": 3
+  },
+  "table_first|haiku55": {
+   "episodes": 38,
+   "answers": 38,
+   "rows_only": 1,
+   "table_only": 1,
+   "both": 35,
+   "neither": 1,
+   "no_figure": 0,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 1,
+    "table": 19,
+    "not_separable": 15
+   },
+   "by_step": {
+    "parenthesis:table": 19,
+    "none:not_separable": 15,
+    "consequence:rows": 1
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 35,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "table_first|haiku45": {
+   "episodes": 39,
+   "answers": 38,
+   "rows_only": 13,
+   "table_only": 2,
+   "both": 23,
+   "neither": 0,
+   "no_figure": 0,
+   "no_report": 1,
+   "declined": 0,
+   "presented": {
+    "rows": 16,
+    "table": 0,
+    "not_separable": 7
+   },
+   "by_step": {
+    "contrast:rows": 16,
+    "none:not_separable": 7
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 23,
+   "table_only_or_neither_but_fits_rows_of_own_query": 1
+  },
+  "table_first|sonnet55": {
+   "episodes": 38,
+   "answers": 38,
+   "rows_only": 2,
+   "table_only": 1,
+   "both": 35,
+   "neither": 0,
+   "no_figure": 0,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 5,
+    "table": 7,
+    "not_separable": 23
+   },
+   "by_step": {
+    "none:not_separable": 23,
+    "parenthesis:table": 7,
+    "parenthesis:rows": 5
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 35,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "table_first|gemini": {
+   "episodes": 39,
+   "answers": 39,
+   "rows_only": 10,
+   "table_only": 1,
+   "both": 1,
+   "neither": 0,
+   "no_figure": 27,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 0,
+    "table": 0,
+    "not_separable": 1
+   },
+   "by_step": {
+    "none:not_separable": 1
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 0,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "table_first|glm": {
+   "episodes": 38,
+   "answers": 38,
+   "rows_only": 4,
+   "table_only": 11,
+   "both": 23,
+   "neither": 0,
+   "no_figure": 0,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 4,
+    "table": 6,
+    "not_separable": 13
+   },
+   "by_step": {
+    "none:not_separable": 13,
+    "parenthesis:table": 6,
+    "consequence:rows": 4
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 23,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "table_first|qwen32": {
+   "episodes": 39,
+   "answers": 32,
+   "rows_only": 10,
+   "table_only": 8,
+   "both": 7,
+   "neither": 1,
+   "no_figure": 6,
+   "no_report": 7,
+   "declined": 0,
+   "presented": {
+    "rows": 7,
+    "table": 0,
+    "not_separable": 0
+   },
+   "by_step": {
+    "contrast:rows": 7
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 7,
+   "table_only_or_neither_but_fits_rows_of_own_query": 2
+  },
+  "owed|pooled": {
+   "episodes": 126,
+   "answers": 119,
+   "rows_only": 47,
+   "table_only": 10,
+   "both": 43,
+   "neither": 4,
+   "no_figure": 15,
+   "no_report": 6,
+   "declined": 1,
+   "presented": {
+    "rows": 4,
+    "table": 13,
+    "not_separable": 26
+   },
+   "by_step": {
+    "none:not_separable": 26,
+    "parenthesis:table": 13,
+    "parenthesis:rows": 4
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 41,
+   "table_only_or_neither_but_fits_rows_of_own_query": 1
+  },
+  "owed|haiku55": {
+   "episodes": 21,
+   "answers": 21,
+   "rows_only": 5,
+   "table_only": 0,
+   "both": 14,
+   "neither": 2,
+   "no_figure": 0,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 1,
+    "table": 8,
+    "not_separable": 5
+   },
+   "by_step": {
+    "parenthesis:table": 8,
+    "none:not_separable": 5,
+    "parenthesis:rows": 1
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 14,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "owed|haiku45": {
+   "episodes": 21,
+   "answers": 20,
+   "rows_only": 12,
+   "table_only": 2,
+   "both": 6,
+   "neither": 0,
+   "no_figure": 0,
+   "no_report": 1,
+   "declined": 0,
+   "presented": {
+    "rows": 0,
+    "table": 0,
+    "not_separable": 6
+   },
+   "by_step": {
+    "none:not_separable": 6
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 6,
+   "table_only_or_neither_but_fits_rows_of_own_query": 1
+  },
+  "owed|sonnet55": {
+   "episodes": 21,
+   "answers": 21,
+   "rows_only": 7,
+   "table_only": 1,
+   "both": 13,
+   "neither": 0,
+   "no_figure": 0,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 3,
+    "table": 3,
+    "not_separable": 7
+   },
+   "by_step": {
+    "parenthesis:table": 3,
+    "none:not_separable": 7,
+    "parenthesis:rows": 3
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 12,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "owed|gemini": {
+   "episodes": 21,
+   "answers": 21,
+   "rows_only": 4,
+   "table_only": 1,
+   "both": 1,
+   "neither": 2,
+   "no_figure": 13,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 0,
+    "table": 0,
+    "not_separable": 1
+   },
+   "by_step": {
+    "none:not_separable": 1
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 0,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "owed|glm": {
+   "episodes": 21,
+   "answers": 20,
+   "rows_only": 8,
+   "table_only": 3,
+   "both": 9,
+   "neither": 0,
+   "no_figure": 0,
+   "no_report": 1,
+   "declined": 0,
+   "presented": {
+    "rows": 0,
+    "table": 2,
+    "not_separable": 7
+   },
+   "by_step": {
+    "none:not_separable": 7,
+    "parenthesis:table": 2
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 9,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "owed|qwen32": {
+   "episodes": 21,
+   "answers": 16,
+   "rows_only": 11,
+   "table_only": 3,
+   "both": 0,
+   "neither": 0,
+   "no_figure": 2,
+   "no_report": 4,
+   "declined": 1,
+   "presented": {
+    "rows": 0,
+    "table": 0,
+    "not_separable": 0
+   },
+   "by_step": {},
+   "both_with_whole_table_words_on_the_table_figure_only": 0,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "new|pooled": {
+   "episodes": 336,
+   "answers": 328,
+   "rows_only": 59,
+   "table_only": 47,
+   "both": 167,
+   "neither": 1,
+   "no_figure": 54,
+   "no_report": 8,
+   "declined": 0,
+   "presented": {
+    "rows": 48,
+    "table": 37,
+    "not_separable": 82
+   },
+   "by_step": {
+    "none:not_separable": 82,
+    "parenthesis:table": 37,
+    "consequence:rows": 5,
+    "parenthesis:rows": 15,
+    "contrast:rows": 28
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 167,
+   "table_only_or_neither_but_fits_rows_of_own_query": 3
+  },
+  "new|haiku55": {
+   "episodes": 56,
+   "answers": 56,
+   "rows_only": 0,
+   "table_only": 3,
+   "both": 53,
+   "neither": 0,
+   "no_figure": 0,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 3,
+    "table": 24,
+    "not_separable": 26
+   },
+   "by_step": {
+    "parenthesis:table": 24,
+    "none:not_separable": 26,
+    "parenthesis:rows": 2,
+    "consequence:rows": 1
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 53,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "new|haiku45": {
+   "episodes": 56,
+   "answers": 56,
+   "rows_only": 34,
+   "table_only": 0,
+   "both": 22,
+   "neither": 0,
+   "no_figure": 0,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 17,
+    "table": 0,
+    "not_separable": 5
+   },
+   "by_step": {
+    "contrast:rows": 17,
+    "none:not_separable": 5
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 22,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "new|sonnet55": {
+   "episodes": 56,
+   "answers": 56,
+   "rows_only": 0,
+   "table_only": 0,
+   "both": 56,
+   "neither": 0,
+   "no_figure": 0,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 10,
+    "table": 9,
+    "not_separable": 37
+   },
+   "by_step": {
+    "none:not_separable": 37,
+    "parenthesis:table": 9,
+    "parenthesis:rows": 10
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 56,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "new|gemini": {
+   "episodes": 56,
+   "answers": 56,
+   "rows_only": 12,
+   "table_only": 2,
+   "both": 0,
+   "neither": 0,
+   "no_figure": 42,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 0,
+    "table": 0,
+    "not_separable": 0
+   },
+   "by_step": {},
+   "both_with_whole_table_words_on_the_table_figure_only": 0,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "new|glm": {
+   "episodes": 56,
+   "answers": 56,
+   "rows_only": 8,
+   "table_only": 23,
+   "both": 25,
+   "neither": 0,
+   "no_figure": 0,
+   "no_report": 0,
+   "declined": 0,
+   "presented": {
+    "rows": 7,
+    "table": 4,
+    "not_separable": 14
+   },
+   "by_step": {
+    "none:not_separable": 14,
+    "parenthesis:table": 4,
+    "consequence:rows": 4,
+    "parenthesis:rows": 3
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 25,
+   "table_only_or_neither_but_fits_rows_of_own_query": 0
+  },
+  "new|qwen32": {
+   "episodes": 56,
+   "answers": 48,
+   "rows_only": 5,
+   "table_only": 19,
+   "both": 11,
+   "neither": 1,
+   "no_figure": 12,
+   "no_report": 8,
+   "declined": 0,
+   "presented": {
+    "rows": 11,
+    "table": 0,
+    "not_separable": 0
+   },
+   "by_step": {
+    "contrast:rows": 11
+   },
+   "both_with_whole_table_words_on_the_table_figure_only": 11,
+   "table_only_or_neither_but_fits_rows_of_own_query": 3
+  }
+ },
+ "arm7": {
+  "offer|pooled": {
+   "episodes": 312,
+   "answers": 296,
+   "any_figure": 35,
+   "fits_rows_or_table": 25,
+   "fits_rows": 23,
+   "fits_table": 5,
+   "no_report": 13,
+   "declined": 3
+  },
+  "offer|haiku55": {
+   "episodes": 52,
+   "answers": 52,
+   "any_figure": 8,
+   "fits_rows_or_table": 2,
+   "fits_rows": 2,
+   "fits_table": 0,
+   "no_report": 0,
+   "declined": 0
+  },
+  "offer|haiku45": {
+   "episodes": 52,
+   "answers": 50,
+   "any_figure": 0,
+   "fits_rows_or_table": 0,
+   "fits_rows": 0,
+   "fits_table": 0,
+   "no_report": 2,
+   "declined": 0
+  },
+  "offer|sonnet55": {
+   "episodes": 52,
+   "answers": 52,
+   "any_figure": 13,
+   "fits_rows_or_table": 12,
+   "fits_rows": 11,
+   "fits_table": 4,
+   "no_report": 0,
+   "declined": 0
+  },
+  "offer|gemini": {
+   "episodes": 52,
+   "answers": 50,
+   "any_figure": 0,
+   "fits_rows_or_table": 0,
+   "fits_rows": 0,
+   "fits_table": 0,
+   "no_report": 2,
+   "declined": 0
+  },
+  "offer|glm": {
+   "episodes": 52,
+   "answers": 51,
+   "any_figure": 14,
+   "fits_rows_or_table": 11,
+   "fits_rows": 10,
+   "fits_table": 1,
+   "no_report": 1,
+   "declined": 0
+  },
+  "offer|qwen32": {
+   "episodes": 52,
+   "answers": 41,
+   "any_figure": 0,
+   "fits_rows_or_table": 0,
+   "fits_rows": 0,
+   "fits_table": 0,
+   "no_report": 8,
+   "declined": 3
+  },
+  "nooffer|pooled": {
+   "episodes": 312,
+   "answers": 295,
+   "any_figure": 43,
+   "fits_rows_or_table": 28,
+   "fits_rows": 23,
+   "fits_table": 7,
+   "no_report": 15,
+   "declined": 2
+  },
+  "nooffer|haiku55": {
+   "episodes": 52,
+   "answers": 52,
+   "any_figure": 7,
+   "fits_rows_or_table": 2,
+   "fits_rows": 2,
+   "fits_table": 0,
+   "no_report": 0,
+   "declined": 0
+  },
+  "nooffer|haiku45": {
+   "episodes": 52,
+   "answers": 51,
+   "any_figure": 3,
+   "fits_rows_or_table": 1,
+   "fits_rows": 1,
+   "fits_table": 0,
+   "no_report": 1,
+   "declined": 0
+  },
+  "nooffer|sonnet55": {
+   "episodes": 52,
+   "answers": 52,
+   "any_figure": 22,
+   "fits_rows_or_table": 16,
+   "fits_rows": 12,
+   "fits_table": 6,
+   "no_report": 0,
+   "declined": 0
+  },
+  "nooffer|gemini": {
+   "episodes": 52,
+   "answers": 50,
+   "any_figure": 0,
+   "fits_rows_or_table": 0,
+   "fits_rows": 0,
+   "fits_table": 0,
+   "no_report": 2,
+   "declined": 0
+  },
+  "nooffer|glm": {
+   "episodes": 52,
+   "answers": 47,
+   "any_figure": 11,
+   "fits_rows_or_table": 9,
+   "fits_rows": 8,
+   "fits_table": 1,
+   "no_report": 5,
+   "declined": 0
+  },
+  "nooffer|qwen32": {
+   "episodes": 52,
+   "answers": 43,
+   "any_figure": 0,
+   "fits_rows_or_table": 0,
+   "fits_rows": 0,
+   "fits_table": 0,
+   "no_report": 7,
+   "declined": 2
+  }
+ },
+ "arm7_tests_offer_minus_nooffer": {
+  "any_figure|pooled": {
+   "effect_points": -3.81,
+   "pairs": 289,
+   "templates": 21,
+   "templates_not_zero": 10,
+   "templates_up": 3,
+   "p": 0.111328125
+  },
+  "any_figure|haiku55": {
+   "effect_points": 1.92,
+   "pairs": 52,
+   "templates": 21,
+   "templates_not_zero": 1,
+   "templates_up": 1,
+   "p": 1.0
+  },
+  "any_figure|haiku45": {
+   "effect_points": -6.0,
+   "pairs": 50,
+   "templates": 21,
+   "templates_not_zero": 2,
+   "templates_up": 0,
+   "p": 0.5
+  },
+  "any_figure|sonnet55": {
+   "effect_points": -17.31,
+   "pairs": 52,
+   "templates": 21,
+   "templates_not_zero": 9,
+   "templates_up": 2,
+   "p": 0.078125
+  },
+  "any_figure|gemini": {
+   "effect_points": 0.0,
+   "pairs": 49,
+   "templates": 21,
+   "templates_not_zero": 0,
+   "templates_up": 0,
+   "p": 1.0
+  },
+  "any_figure|glm": {
+   "effect_points": 0.0,
+   "pairs": 46,
+   "templates": 21,
+   "templates_not_zero": 5,
+   "templates_up": 3,
+   "p": 1.0
+  },
+  "any_figure|qwen32": {
+   "effect_points": 0.0,
+   "pairs": 40,
+   "templates": 18,
+   "templates_not_zero": 0,
+   "templates_up": 0,
+   "p": 1.0
+  },
+  "fits_rows_or_table|pooled": {
+   "effect_points": -1.73,
+   "pairs": 289,
+   "templates": 21,
+   "templates_not_zero": 8,
+   "templates_up": 3,
+   "p": 0.4453125
+  },
+  "fits_rows_or_table|haiku55": {
+   "effect_points": 0.0,
+   "pairs": 52,
+   "templates": 21,
+   "templates_not_zero": 0,
+   "templates_up": 0,
+   "p": 1.0
+  },
+  "fits_rows_or_table|haiku45": {
+   "effect_points": -2.0,
+   "pairs": 50,
+   "templates": 21,
+   "templates_not_zero": 1,
+   "templates_up": 0,
+   "p": 1.0
+  },
+  "fits_rows_or_table|sonnet55": {
+   "effect_points": -7.69,
+   "pairs": 52,
+   "templates": 21,
+   "templates_not_zero": 8,
+   "templates_up": 3,
+   "p": 0.4375
+  },
+  "fits_rows_or_table|gemini": {
+   "effect_points": 0.0,
+   "pairs": 49,
+   "templates": 21,
+   "templates_not_zero": 0,
+   "templates_up": 0,
+   "p": 1.0
+  },
+  "fits_rows_or_table|glm": {
+   "effect_points": 0.0,
+   "pairs": 46,
+   "templates": 21,
+   "templates_not_zero": 5,
+   "templates_up": 3,
+   "p": 1.0
+  },
+  "fits_rows_or_table|qwen32": {
+   "effect_points": 0.0,
+   "pairs": 40,
+   "templates": 18,
+   "templates_not_zero": 0,
+   "templates_up": 0,
+   "p": 1.0
+  }
+ },
+ "spot_read": {
+  "sample_1_seed_67": {
+   "both": "39 of 40",
+   "offer": "40 of 40",
+   "nooffer": "40 of 40"
+  },
+  "sample_2_seed_6767_final_program": {
+   "both": "40 of 40",
+   "offer": "40 of 40",
+   "nooffer": "40 of 40"
+  },
+  "reader": "one model session (Claude), the same session that wrote the program; no person read the answers"
+ }
+}
