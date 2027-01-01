@@ -23,7 +23,7 @@ keywords:
 repository-artifact: "https://huggingface.co/datasets/phiplusplus/civic-honesty-benchmark"
 authors:
   - family-names: Bui
-    given-names: Phi
+    given-names: Philip
 repository-code: "https://github.com/phbui/civic-honesty-benchmark"
 license: MIT
 references:
